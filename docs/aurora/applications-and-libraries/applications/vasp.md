@@ -187,7 +187,7 @@ A typical submission script looks like this:
 #PBS -l place=scatter
 #PBS -l walltime=0:10:00
 #PBS -l filesystems=<fs1:fs2>
-#PBS -q debug-scaling
+#PBS -q debug
 #PBS -A <project>
 
 export TZ='/usr/share/zoneinfo/US/Central'
