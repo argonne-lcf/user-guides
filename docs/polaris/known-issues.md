@@ -50,7 +50,7 @@ This is a collection of known issues that have been encountered on Polaris. Docu
 
 ## Set `TMPDIR` to avoid `AF_UNIX path too long` error
 
-Software that relies on the setting of `TMPDIR` to create socket files may encouter the linux error `AF_UNIX path too long` when running in processes launched with `mpiexec` on a single node.  This issue has arisen in software using the `python` `multiprocessing` library for this purpose, including some use cases of `pytorch` and `parsl`.
+Software that relies on the setting of `TMPDIR` to create socket files may encounter the linux error `AF_UNIX path too long` when running in processes launched with `mpiexec` on a single node.  This issue has arisen in software using the `python` `multiprocessing` library for this purpose, including some use cases of `pytorch` and `parsl`.
 
 The solution for this error is to manually set `TMPDIR` before launching the application, e.g.
 
