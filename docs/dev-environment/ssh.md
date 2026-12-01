@@ -96,8 +96,8 @@ These snippets are interchangeable. Add the ones you use to the same `~/.ssh/con
 /// tab | Aurora
 ```bash linenums="1" title="~/.ssh/config — Aurora"
 # ALCF SSH config — Aurora hosts
-Host aurora aurora-login
-  HostName %h.alcf.anl.gov              # %h expands to aurora or aurora-login
+Host aurora
+  HostName aurora.alcf.anl.gov          # full hostname of the Aurora login nodes
   User <username>                       # your ALCF username
   ForwardX11 yes                        # enable X11 forwarding
   ForwardX11Trusted yes                 # trusted forwarding (recommended for ALCF)
@@ -114,8 +114,8 @@ ssh -Y aurora
 /// tab | Polaris
 ```bash linenums="1" title="~/.ssh/config — Polaris"
 # ALCF SSH config — Polaris hosts
-Host polaris polaris-login
-  HostName %h.alcf.anl.gov              # %h expands to polaris or polaris-login
+Host polaris
+  HostName polaris.alcf.anl.gov         # full hostname of the Polaris login nodes
   User <username>                       # your ALCF username
   ForwardX11 yes                        # enable X11 forwarding
   ForwardX11Trusted yes                 # trusted forwarding (recommended for ALCF)
