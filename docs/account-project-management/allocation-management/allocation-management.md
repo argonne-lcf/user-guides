@@ -180,7 +180,7 @@ See `sbank l a -h` for all the options and `sbank –f\?` for a list of fields t
  - When the suballocation has a positive balance at the time jobs are **queued** but once jobs finish running the charges exceed the balance that was available when they were queued.
  - If the **allocation** has a negative balance (regardless of whether the suballocation has a positive balance or not, as long as the allocation is still active), jobs will be routed to backfill queues.
 
-#### Q4: Why is my job getting rejected even though the alloacation has node-hours available?
+#### Q4: Why is my job getting rejected even though the allocation has node-hours available?
 **A:** Your jobs will only run if the **suballocation** has a positive balance. It will be rejected otherwise.
 
 #### Q5: I am still confused about when jobs will run and won't. Can you provide the rules in an easy-to-read format?
