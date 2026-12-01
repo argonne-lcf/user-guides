@@ -262,18 +262,21 @@ The `comment` field is your friend. Wondering why your job isn't running? Check 
 
 If you are familiar with `jq` or some other command line JSON tool, the `-F JSON` option can be quite handy. `grep` is great, but when you grep the `-f` output for something, you probably want to know which node the found lines belong to. With the JSON output that is trivial.
 
+```bash
+qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, Account_Name, qtime, stime})'
 ```
-allcock@polaris-login-02:~/.ssh>  qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, Account_Name, qtime, stime})'
+
+``` { .output .no-copy }
 {
   "349710.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov": {
     "Job_Name": "P38",
-    "Account_Name": "CompBioAffin",
+    "Account_Name": "<project>",
     "qtime": "Fri Nov  4 11:04:12 2022",
     "stime": "Fri Nov 11 07:52:12 2022"
   },
   "352220.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov": {
     "Job_Name": "mdsim_10000_run1.pbs",
-    "Account_Name": "RL-fold",
+    "Account_Name": "<project>",
     "qtime": "Thu Nov 10 22:41:55 2022",
     "stime": "Fri Nov 11 09:00:12 2022"
   },
