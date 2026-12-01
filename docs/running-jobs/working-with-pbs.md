@@ -2,6 +2,8 @@
 description: "Submit, monitor, alter, and manage PBS jobs at ALCF with qsub, qstat, qalter, qdel, and other PBS Professional commands."
 search:
   boost: 2
+authors:
+  - William Allcock
 ---
 
 # Working with PBS
