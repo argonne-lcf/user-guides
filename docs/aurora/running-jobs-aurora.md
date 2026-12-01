@@ -74,7 +74,7 @@ Recommended PBSPro options follow.
 #PBS -q <queue>
 ```
 
-More information on the PBS options above, as well as other PBS options, can be found [here](../running-jobs/index.md).
+More information on the PBS options above, as well as other PBS options, can be found in [Working with PBS](../running-jobs/working-with-pbs.md#qsub).
 
 ## Working around node failures
 

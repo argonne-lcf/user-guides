@@ -25,12 +25,14 @@ This page deals with step one: requesting and receiving allocated resources and 
 
 Here are the "Big Four" commands you will use:
 
-1. `qsub`: request resources (generally compute nodes) to run your job and start your script/executable on the head node. Here is the minimal qsub allowed at the ALCF:
-    - `qsub -A <project> -l select=<# of nodes>,walltime=HH:MM:SS,filesystems=fs1:fs2 <your job script>`
+1. `qsub`: request resources (generally compute nodes) to run your job and start your script/executable on the head node. Here is the minimal qsub allowed at the ALCF, requesting 2 nodes, where `<path>` is your job script:
+    ```bash
+    qsub -A <project> -l select=2,walltime=HH:MM:SS,filesystems=fs1:fs2 <path>
+    ```
     - The `-A`, `walltime`, and `filesystems` are mandatory. You will receive errors if they are not specified.
     - We automatically add `-k doe` for you. This streams your output back rather than spooling it and copying it back at the end of the job. It probably isn't a bad idea to specify it in your script, but we enforce that option, so if you try and change it, you will get an error.
-    - It is highly likely you will also want to add `-l place=scatter` so that each of your chunks (`<# of nodes>`) gets its own vnode.
-    - If you want to run an executable rather than a script replace `<your jobs script>` in the example above with `-- <your executable>` (that is dash dash)
+    - It is highly likely you will also want to add `-l place=scatter` so that each of your chunks (the number after `select=`) gets its own vnode.
+    - If you want to run an executable rather than a script replace the script's path in the example above with `--` (dash dash) followed by the executable's path
     - PBS Documentation: Users Guide, Chapter 2, page UG-11 and Reference Guide Chapter 2, section 2.57, page RG-216
 2. `qstat`: check on the status of your jobs or queues
     - Try these variations and see which you like best: `qstat`, `qstat -was`, `qstat -was1`, `qstat -wan`, `qstat -wan1`. Add `-x` to see jobs that have completed. We keep two weeks of history.
