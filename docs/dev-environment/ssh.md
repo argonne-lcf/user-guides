@@ -86,7 +86,7 @@ Commands run on your laptop use `<username>` as a placeholder. `$USER` there is 
     type: info
 `ControlMaster auto` reuses one authenticated connection for additional tabs to the same host so you authenticate only once. `ControlPersist 45m` keeps the master open for 45 minutes after the last session closes. `ControlPath` is where the socket lives — `%d` is your home directory, and `%C` gives each connection its own socket, named from a hash of the host, port, and username, so `ssh polaris` never reuses an open Aurora connection.
 
-If your local OpenSSH is older (notably the system OpenSSH on some Windows installs), `ControlMaster`/`ControlPersist`/`ControlPath` may be unsupported — remove those three lines and keep `ForwardX11`/`ForwardX11Trusted`. They are compatible with current macOS and Linux OpenSSH.
+The OpenSSH client built into Windows does not support `ControlMaster`/`ControlPersist`/`ControlPath` — on Windows, remove those three lines and keep `ForwardX11`/`ForwardX11Trusted`. They are compatible with current macOS and Linux OpenSSH.
 ///
 
 ## Per-System Examples
@@ -213,7 +213,11 @@ which xauth
 Use an X server implementation:
 
 - **MobaXterm** (recommended) has a built-in X server and enables X11 forwarding by default. Check **Settings > Configuration > X11 > X11 Forwarding** is enabled.
-- **VcXsrv** or **Xming** with the built-in OpenSSH client or PuTTY. In PuTTY, enable **Connection > SSH > X11 > Enable X11 forwarding**. With OpenSSH on Windows, use the same `ssh -X` flags and `~/.ssh/config` file at `C:\Users\<username>\.ssh\config`.
+- **VcXsrv** or **Xming** with the built-in OpenSSH client or PuTTY. In PuTTY, enable **Connection > SSH > X11 > Enable X11 forwarding**. With OpenSSH on Windows, use the same `ssh -X` flags and `~/.ssh/config` file at `C:\Users\<username>\.ssh\config`, without the three `Control` lines, which Windows OpenSSH does not support. Windows OpenSSH requests X11 forwarding only when `DISPLAY` is set, and the X server does not set it, so set it in PowerShell before you connect (`:0.0` is the X server's default display):
+
+    ```powershell
+    $env:DISPLAY = "127.0.0.1:0.0"
+    ```
 ///
 
 Remote side requirements are already present on ALCF login nodes: `xauth` is installed and `sshd` allows forwarding. If `ssh -v -X` reports `X11 forwarding request failed`, try a different login node and contact support with the verbose output.
@@ -223,8 +227,10 @@ Remote side requirements are already present on ALCF login nodes: `xauth` is ins
 | Mode | Command-line flag | `~/.ssh/config` setting | When to use |
 |---|---|---|---|
 | Enable trusted forwarding | `ssh -Y <username>@aurora.alcf.anl.gov` | `ForwardX11 yes` and `ForwardX11Trusted yes` | Recommended for ALCF systems. Allows full X operations. |
-| Enable untrusted forwarding | `ssh -X <username>@aurora.alcf.anl.gov` | `ForwardX11 yes` and `ForwardX11Trusted no` | Fallback if you prefer stricter X security controls. |
+| Enable untrusted forwarding | `ssh -X -o ForwardX11Trusted=no <username>@aurora.alcf.anl.gov` | `ForwardX11 yes` and `ForwardX11Trusted no` | Fallback if you prefer stricter X security controls. |
 | Disable forwarding | `ssh -x <username>@aurora.alcf.anl.gov` | `ForwardX11 no` | Override a config that enables forwarding for a single connection. |
+
+`-X` alone does not turn off `ForwardX11Trusted yes` from your config, and some Linux distributions make trusted forwarding the default, so add `-o ForwardX11Trusted=no` for untrusted forwarding. A new session through an open shared connection (`ControlMaster`) uses the `DISPLAY` and X11 settings of the session that opened it, whatever flags you pass.
 
 /// tip | Use trusted forwarding for ALCF hosts
 ALCF recommends trusted forwarding (`-Y` / `ForwardX11Trusted yes`) for ALCF login nodes. It avoids failures with some X toolkits. Scope it to ALCF hosts only — never set `ForwardX11 yes` or `ForwardX11Trusted yes` for `Host *`. A forwarded session lets the remote host interact with your local display until you disconnect.
@@ -255,7 +261,7 @@ echo $DISPLAY
 localhost:10.0
 ```
 
-If `DISPLAY` is empty, you connected without forwarding. Exit and reconnect with `-Y`, or check the `ForwardX11` line in `~/.ssh/config`.
+If `DISPLAY` is empty, you connected without forwarding. Exit and reconnect with `-Y`, or check the `ForwardX11` line in `~/.ssh/config`. If you use the `ControlMaster` settings above, first close the shared connection with `ssh -O exit aurora` (or the host you connected to); otherwise the new session reuses it and still has no forwarding.
 
 Open a simple X terminal to confirm the display forwards. Close it with the window button or `++ctrl+c++`:
 
