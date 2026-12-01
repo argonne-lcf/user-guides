@@ -2,7 +2,7 @@
 
 - [Poplar SDK](https://docs.graphcore.ai/projects/sdk-overview/en/latest/overview.html?highlight=poptorch#introduction)
 - [PyTorch for the IPU: User Guide](https://docs.graphcore.ai/projects/poptorch-user-guide/en/latest/index.html)
-- [Targetting the IPU from Tensorflow 2](https://docs.graphcore.ai/projects/tensorflow-user-guide/en/latest/index.html)
+- [Targeting the IPU from TensorFlow 2](https://docs.graphcore.ai/projects/tensorflow-user-guide/en/latest/index.html)
 - [IPU programming guide](https://docs.graphcore.ai/projects/ipu-programmers-guide/en/latest/index.html)
 - [Examples](https://docs.graphcore.ai/projects/tutorials/en/latest/intro.html)
 - [Examples Github Repo](https://github.com/graphcore/examples)
