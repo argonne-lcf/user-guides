@@ -1,8 +1,5 @@
 ---
 description: "Configure your local SSH config and use X11 forwarding to run graphical apps from ALCF login nodes."
-tags:
-  - Development Environment
-  - Debugging
 keywords:
   - ssh
   - X11
