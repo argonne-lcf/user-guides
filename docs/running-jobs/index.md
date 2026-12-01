@@ -408,7 +408,7 @@ Occasionally, the job will still show up in `qstat` after you try and `qdel` it.
 
 This is more for admins, but it can tell you what nodes are free (state), how many "CPUs" which is actually the number of threads (ncpus), how many GPUs (ngpus), and if the node is shared or not (sharing).
 
-`pbsnodes <node name>`: Everything there is to know about a node
+`pbsnodes <hostname>`: Everything there is to know about a node
 
 ```bash
 > pbsnodes x3002c0s7b1n0
