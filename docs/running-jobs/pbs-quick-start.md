@@ -47,7 +47,7 @@ Here are the "Big Four" commands you will use:
 
 /// note
 
-The page numbers in the PBS guides are unique. If you search for the specified page number it will take you directly to the relevant page.
+The page numbers in the PBS guides, the [Users Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSUserGuide2022.1.pdf) and the [Reference Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSReferenceGuide2022.1.pdf), are unique. If you search for the specified page number it will take you directly to the relevant page.
 ///
 
 ### Definitions and Notes {#Definitions-and-Notes}
