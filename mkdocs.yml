@@ -620,6 +620,7 @@ nav:
 
   - Development Environment & AI:
     - dev-environment/index.md
+    - Configure SSH and X11 Forwarding: dev-environment/ssh.md
     - Python Environments: dev-environment/python-environments.md
     - AI Guidance: dev-environment/ai-guidance.md
     - AI Coding Agents: dev-environment/ai-coding-agents.md
