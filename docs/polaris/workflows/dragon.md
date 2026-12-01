@@ -6,7 +6,7 @@ Dragon has a Python API and a C/c++ API.  The Python API is an extension of Pyth
 
 Dragon allows parallel process launching, including PMI enabled processes for MPI applications, with fine-grained control of CPU/GPU affinity.  Dragon also has a distributed data layer or distributed dictionary that allows for in-memory data sharing between processes on different nodes.
 
-Please see Dragon's [Introduction in their documenation](https://dragonhpc.github.io/dragon/doc/_build/html/start.html) for examples of how to use `dragon`.
+Please see Dragon's [Introduction in their documentation](https://dragonhpc.github.io/dragon/doc/_build/html/start.html) for examples of how to use `dragon`.
 
 ## Installation
 
@@ -171,7 +171,7 @@ For more details on how to use Dragon Dictionaries, see the Dragon [documentatio
 
 ## Running MPI applications
 
-MPI applications can be run with the Dragon `ProcessGroup`.  To enable message passing between processes in a Dragon ProcessGroup on Polais set the `pmi` flag when creating the process group like this:
+MPI applications can be run with the Dragon `ProcessGroup`.  To enable message passing between processes in a Dragon ProcessGroup on Polaris set the `pmi` flag when creating the process group like this:
 
 ```python linenums="1"
 from dragon.native.process_group import ProcessGroup
