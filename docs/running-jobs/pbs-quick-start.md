@@ -1,5 +1,8 @@
 ---
 description: "Request and manage compute resources on ALCF systems with PBS's qsub, qstat, qalter, and qdel commands."
+authors:
+  - William Allcock
+  - Sam Foreman
 ---
 
 # PBS Quick Start

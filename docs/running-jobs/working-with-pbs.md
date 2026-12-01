@@ -4,6 +4,7 @@ search:
   boost: 2
 authors:
   - William Allcock
+  - Sam Foreman
 ---
 
 # Working with PBS
