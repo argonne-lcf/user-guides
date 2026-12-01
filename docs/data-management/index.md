@@ -9,6 +9,6 @@ See the following links for information on file systems, tape storage, and SSDs.
 <div class="alcf-tile-grid" markdown>
 
 - [:symbols-storage:<span>File System and Storage</span>](../data-management/filesystem-and-storage/index.md){ .alcf-tile-link }
-- [:symbols-drive_file_move:<span>Data Transfer and Sharing</span>](../data-management/acdc/acdc.md){ .alcf-tile-link }
+- [:symbols-drive_file_move:<span>Data Transfer and Sharing</span>](../data-management/data-transfer/index.md){ .alcf-tile-link }
 
 </div>
