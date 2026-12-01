@@ -26,6 +26,7 @@ The number of times the limit has been exceeded is given in `cat /sys/fs/cgroup/
 
 ## Pages
 
+- [Configure SSH and X11 Forwarding](ssh.md)
 - [Python Environments](python-environments.md)
 - [AI Guidance](ai-guidance.md)
 - [AI Coding Agents](ai-coding-agents.md)
