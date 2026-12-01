@@ -112,9 +112,9 @@ In the future, though we don't have a timeline on this because it depends on fut
 
 ## Controlling Where Your Job Runs
 
-If you wish to have your job run on specific nodes, form your select like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>...`. Obviously, that gets tedious for large jobs.
+If you wish to have your job run on specific nodes, form your select like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>...`. Obviously, that gets tedious for large jobs.
 
-If you want to control the location of a few nodes, for example, 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>+62:system=foo`.
+If you want to control the location of a few nodes, for example, 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>+62:system=foo`.
 
 Every node has a PBS resource called `tier0` with a rack identifier and `tier1` with a dragonfly group identifier. If you want all your nodes grouped in a rack, you can add the group specifier `-l select=8:system=foo,place=scatter:group=tier0`. If you wanted everything in the same dragonfly group, replace `tier0` with `tier1`. Note that you have to also explicitly specify the place when you use group. If you wanted a specific rack or dragonfly group instead of any of them, you are back to the select: `-l select 10:tier0=x3001-g0`.
 
