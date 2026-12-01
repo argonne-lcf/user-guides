@@ -21,7 +21,7 @@ At a high level, getting computational tasks run on an HPC system is a two-step 
    This is accomplished in your job script by interacting with various system
    services (MPI, OpenMP, the HPE PALS task launch system, etc.)
 
-This page deals with step two: executing tasks on allocated resources through your job script.
+This page is the detailed reference for step one: requesting and managing resources with the PBS commands. For running tasks in a job, see [Example Job Scripts](example-job-scripts.md).
 
 
 ## Shell Commands:
