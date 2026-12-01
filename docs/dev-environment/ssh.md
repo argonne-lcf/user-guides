@@ -48,7 +48,7 @@ Host aurora polaris crux
   ForwardX11Trusted yes                 # use trusted forwarding; avoids failures with some X toolkits
   ControlMaster auto                    # reuse one authenticated connection for additional sessions
   ControlPersist 45m                    # keep the master open 45 minutes after the last session closes
-  ControlPath %d/.ssh/multiplex         # socket location for the shared connection; %d is your home directory
+  ControlPath %d/.ssh/multiplex/%C      # socket location for the shared connection; %d is your home directory
 ```
 
 Create the multiplex directory once if it does not exist (the `ControlPath` directory must exist):
@@ -80,7 +80,7 @@ Commands run on your laptop use `<username>` as a placeholder. `$USER` there is 
 
 /// details | About ControlMaster / ControlPersist
     type: info
-`ControlMaster auto` reuses one authenticated connection for additional tabs to the same host so you authenticate only once. `ControlPersist 45m` keeps the master open for 45 minutes after the last session closes. `ControlPath` is where the socket lives — `%d` is your home directory.
+`ControlMaster auto` reuses one authenticated connection for additional tabs to the same host so you authenticate only once. `ControlPersist 45m` keeps the master open for 45 minutes after the last session closes. `ControlPath` is where the socket lives — `%d` is your home directory, and `%C` gives each connection its own socket, named from a hash of the host, port, and username, so `ssh polaris` never reuses an open Aurora connection.
 
 If your local OpenSSH is older (notably the system OpenSSH on some Windows installs), `ControlMaster`/`ControlPersist`/`ControlPath` may be unsupported — remove those three lines and keep `ForwardX11`/`ForwardX11Trusted`. They are compatible with current macOS and Linux OpenSSH.
 ///
@@ -99,7 +99,7 @@ Host aurora aurora-login
   ForwardX11Trusted yes                 # trusted forwarding (recommended for ALCF)
   ControlMaster auto                    # reuse authenticated connection
   ControlPersist 45m                    # keep the master open 45 minutes after the last session closes
-  ControlPath %d/.ssh/multiplex         # socket location for the shared connection; %d is your home directory
+  ControlPath %d/.ssh/multiplex/%C      # socket location for the shared connection; %d is your home directory
 ```
 
 ```bash
@@ -117,7 +117,7 @@ Host polaris polaris-login
   ForwardX11Trusted yes                 # trusted forwarding (recommended for ALCF)
   ControlMaster auto                    # reuse authenticated connection
   ControlPersist 45m                    # keep the master open 45 minutes after the last session closes
-  ControlPath %d/.ssh/multiplex         # socket location for the shared connection; %d is your home directory
+  ControlPath %d/.ssh/multiplex/%C      # socket location for the shared connection; %d is your home directory
 ```
 
 ```bash
@@ -149,7 +149,7 @@ Host sophia crux
   ForwardX11Trusted yes                  # trusted forwarding (recommended for ALCF)
   ControlMaster auto                     # reuse authenticated connection
   ControlPersist 45m                     # keep the master open 45 minutes after the last session closes
-  ControlPath %d/.ssh/multiplex/%u@%h:%p # socket location for the shared connection
+  ControlPath %d/.ssh/multiplex/%C       # socket location for the shared connection
 ```
 ///
 
