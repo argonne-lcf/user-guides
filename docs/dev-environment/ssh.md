@@ -80,7 +80,7 @@ Commands run on your laptop use `<username>` as a placeholder. `$USER` there is 
 
 /// details | About ControlMaster / ControlPersist
     type: info
-`ControlMaster auto` reuses one authenticated connection for additional tabs to the same host so you authenticate only once. `ControlPersist 45` keeps the master open for 45 seconds after the last session closes (use `45m` for 45 minutes). `ControlPath` is where the socket lives — `%d` is your home directory.
+`ControlMaster auto` reuses one authenticated connection for additional tabs to the same host so you authenticate only once. `ControlPersist 45m` keeps the master open for 45 minutes after the last session closes. `ControlPath` is where the socket lives — `%d` is your home directory.
 
 If your local OpenSSH is older (notably the system OpenSSH on some Windows installs), `ControlMaster`/`ControlPersist`/`ControlPath` may be unsupported — remove those three lines and keep `ForwardX11`/`ForwardX11Trusted`. They are compatible with current macOS and Linux OpenSSH.
 ///
