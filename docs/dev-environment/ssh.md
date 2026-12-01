@@ -51,6 +51,10 @@ Host aurora polaris crux
   ControlPath %d/.ssh/multiplex/%C      # socket location for the shared connection; %d is your home directory
 ```
 
+/// note | Older OpenSSH
+Comments after an option need OpenSSH 8.5 or newer. On older clients, such as RHEL 8 or Windows 10's built-in OpenSSH, put each comment on its own line or delete it. Check your version with `ssh -V`.
+///
+
 Create the multiplex directory once if it does not exist (the `ControlPath` directory must exist):
 
 ```bash
