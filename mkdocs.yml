@@ -191,7 +191,7 @@ validation:
   not_found: warn
 
 extra:
-  homepage: 'https://docs.alcf.anl.gov'
+  homepage: !ENV [HOMEPAGE, 'https://docs.alcf.anl.gov']  # pr-preview.yml points it at the preview
   # Left out of the contributor names at the bottom of every page
   # (hooks/page_history.py), as `git log --format=%aN` shows them. Their
   # commits still count toward Last Updated. A page's own
@@ -384,6 +384,7 @@ nav:
             - Globus: aurora/data-management/moving_data_to_aurora/globus.md
         - Applications and Libraries:
           - Applications:
+            - GROMACS: aurora/applications-and-libraries/applications/gromacs.md
             - LAMMPS: aurora/applications-and-libraries/applications/lammps.md
             - nekRS: aurora/applications-and-libraries/applications/nekrs.md
             - VASP: aurora/applications-and-libraries/applications/vasp.md

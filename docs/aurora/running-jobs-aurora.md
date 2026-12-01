@@ -54,7 +54,7 @@ For example, a one-node interactive job requiring access to the `/flare` filesys
 qsub -l select=1 -l walltime=30:00 -l filesystems=flare -A <project> -q debug -I
 ```
 
-For DAOS access, users will need to include either `daos_user` or `daos_perf` (only for select teams approved by ALCF) as a filesystem option. More information can be found on the [DAOS](./data-management/daos/daos-overview.md) page.
+For DAOS access, users will need to include `daos_user_fs` in the `filesystems` resource (`-l filesystems=flare:daos_user_fs`). More information can be found on the [DAOS](./data-management/daos/daos-overview.md) page.
 
 /// tip
 
@@ -689,7 +689,7 @@ Users will likely find it beneficial to launch processes across CPU cores in bot
 
 ## Using the HBM on the Sapphire Rapids CPUs
 
-As mentioned about, each node on Aurora has 2 CPUs, each with 52 physical cores. Each CPU has 512 GB DDR memory and 64 GB HBM memory.  Since the CPUs on Aurora are configured in "flat" mode, the DDR and HBM are treated as separate memory regions.
+As mentioned above, each node on Aurora has 2 CPUs, each with 52 physical cores. Each CPU has 512 GB DDR memory and 64 GB HBM memory.  Since the CPUs on Aurora are configured in "flat" mode, the DDR and HBM are treated as separate memory regions. ALCF checks that nodes are in flat mode, so jobs don't need to verify it.
 
 This configuration can be seen from running `numactl -H` on an Aurora node:
 
@@ -760,9 +760,9 @@ export ftp_proxy="http://proxy.alcf.anl.gov:3128"
 In the future, though we don't have a timeline on this because it depends on future features in slingshot and internal software development, we intend to have public IP addresses be a schedulable resource.  For instance, if only your head node needed public access your select statement might looks something like: `-l select=1:pubnet=True+63`.
 
 ## Controlling Where Your Job Runs
-If you wish to have your job run on specific nodes form your select like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>...` . Obviously, that gets tedious for large jobs.
+If you wish to have your job run on specific nodes form your select like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>...` . Obviously, that gets tedious for large jobs.
 
-If you want to control the location of a few nodes, for example 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>+62:system=foo`.
+If you want to control the location of a few nodes, for example 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>+62:system=foo`.
 
 <!--
 ## Network: Rack and Dragonfly Group Mappings
@@ -824,7 +824,7 @@ resources_available.tier1 = x4000c0
 To check if a specific node is available:
 
 ```console
-> pbsnodes -Sv <node>
+> pbsnodes -Sv <hostname>
 ```
 
 Another useful shell function for querying the compute node IDs and statuses available in a given `at_queue` (use `lustre_scaling`) and (optionally) matching status type `{free, job-exclusive, down}`:

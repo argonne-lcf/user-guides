@@ -32,9 +32,9 @@ Users should acknowledge the ALCF in all publications and presentations that spe
 
 * An award of computer time was provided by the ASCR Leadership Computing Challenge (ALCC) program. This research used resources of the Argonne Leadership Computing Facility, which is a U.S. Department of Energy Office of Science User Facility operated under contract DE-AC02-06CH11357
 
-### Non-INCITE, Non-ALCC ALCF Acknowledgemt
+### Non-INCITE, Non-ALCC ALCF Acknowledgement
 
-For Directors Disretionary, Early Science Program, or other computer allocations outside of INCITE or ALCC, use the following general acknowledgement in publications and presentations:
+For Director's Discretionary, Early Science Program, or other computer allocations outside of INCITE or ALCC, use the following general acknowledgement in publications and presentations:
 
 * This research used resources of the Argonne Leadership Computing Facility, which is a U.S. Department of Energy Office of Science User Facility operated under contract DE-AC02-06CH11357.
 
