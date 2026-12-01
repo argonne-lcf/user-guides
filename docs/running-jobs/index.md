@@ -1,7 +1,5 @@
 ---
-description: "Submit, monitor, and manage jobs with PBS on ALCF systems: qsub options, node placement, and job commands."
-search:
-  boost: 2
+description: "Run jobs on ALCF systems with PBS: quick start, command reference, example job scripts, reservations, and known issues."
 ---
 
 # Running Jobs using PBS
