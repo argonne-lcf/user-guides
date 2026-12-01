@@ -185,7 +185,7 @@ echo $DISPLAY
 ```
 
 ``` { .output .no-copy }
-`/private/tmp/com.apple.launchd..../org.xquartz:0`
+/private/tmp/com.apple.launchd..../org.xquartz:0
 ```
 
 Start XQuartz first, then open a terminal and `ssh`. If you start `ssh` from Terminal.app without XQuartz running, `DISPLAY` is not set and forwarding will fail.
@@ -199,7 +199,7 @@ echo $DISPLAY
 ```
 
 ``` { .output .no-copy }
-`:0`
+:0
 ```
 
 Check that `xauth` exists:
@@ -289,13 +289,13 @@ Consult the system-specific running-jobs pages for interactive syntax: [Aurora](
 - **`xauth: file /home/$USER/.Xauthority does not exist`** — usually harmless; SSH creates it. If forwarding still fails, check `xauth list` on both ends.
 - **`Authorization required, but no authorization protocol specified`** — stale local `~/.Xauthority`. On your local machine, regenerate it and reconnect:
 
-```bash
-xauth list
-```
+    ```bash
+    xauth list
+    ```
 
-```bash
-xauth generate $DISPLAY .
-```
+    ```bash
+    xauth generate $DISPLAY .
+    ```
 
 ## Security Notes
 
