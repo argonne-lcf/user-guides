@@ -163,7 +163,7 @@ X11 forwarding lets a graphical application started on an ALCF login node displa
 
 ### Prerequisites on Your Local Machine
 
-Install and start a local X server. You need this only where you sit, not on Aurora or Polaris. Keep the X server running before you connect with `ssh -X` or `ssh -Y`.
+Install a local X server. You need this only where you sit, not on Aurora or Polaris. On Windows, start it before you connect with `ssh -X` or `ssh -Y`; on macOS, XQuartz starts when needed.
 
 /// tab | macOS
 Download the installer from [XQuartz](https://www.xquartz.org/) and run it, then restart your Mac so `DISPLAY` is set. Alternatively, if you use Homebrew:
@@ -188,7 +188,7 @@ echo $DISPLAY
 /private/tmp/com.apple.launchd..../org.xquartz:0
 ```
 
-Start XQuartz first, then open a terminal and `ssh`. If you start `ssh` from Terminal.app without XQuartz running, `DISPLAY` is not set and forwarding will fail.
+XQuartz does not need to be running before you connect: `DISPLAY` is set in every new terminal, and the first X application that uses it starts XQuartz. If `echo $DISPLAY` prints nothing, log out and back in, or restart, after installing XQuartz.
 ///
 
 /// tab | Linux
@@ -284,7 +284,7 @@ Consult the system-specific running-jobs pages for interactive syntax: [Aurora](
 
 ## Troubleshooting
 
-- **`cannot open display:` or `No protocol specified`** — X server not running locally, or you connected without `-Y`. Start XQuartz or your Windows X server first, then reconnect with `ssh -Y`. On macOS, launch XQuartz before `ssh` from Terminal.app.
+- **`cannot open display:` or `No protocol specified`** — X server not running locally, or you connected without `-Y`. Start XQuartz or your Windows X server first, then reconnect with `ssh -Y`. On macOS, if `echo $DISPLAY` prints nothing locally, log out and back in after installing XQuartz.
 - **`X11 forwarding request failed on channel 0`** — remote `xauth` missing or admin disabled `X11Forwarding`. Try another login host. Capture `ssh -v -Y` output and include it in a ticket to [Support](../support/ticket.md).
 - **`xauth: file /home/$USER/.Xauthority does not exist`** — usually harmless; SSH creates it. If forwarding still fails, check `xauth list` on both ends.
 - **`Authorization required, but no authorization protocol specified`** — stale local `~/.Xauthority`. On your local machine, regenerate it and reconnect:
