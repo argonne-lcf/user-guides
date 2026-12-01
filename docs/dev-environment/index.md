@@ -10,8 +10,10 @@ What ALCF does provide and support is the software stack on each system. For the
 
 <div class="alcf-tile-grid" markdown>
 
+- [:symbols-settings_ethernet:<span>Configure SSH and X11 Forwarding</span>](ssh.md){ .alcf-tile-link }
 - [:symbols-terminal_2:<span>Python Environments</span>](python-environments.md){ .alcf-tile-link }
 - [:symbols-tips_and_updates:<span>AI Guidance</span>](ai-guidance.md){ .alcf-tile-link }
+- [:symbols-robot_2:<span>AI Coding Agents</span>](ai-coding-agents.md){ .alcf-tile-link }
 - [:symbols-terminal:<span>VS Code (Remote SSH)</span>](vscode.md){ .alcf-tile-link }
 
 </div>
