@@ -1,5 +1,8 @@
 ---
 description: "Configure your local SSH config and use X11 forwarding to run graphical apps from ALCF login nodes."
+tags:
+  - Getting Started
+  - Authentication
 keywords:
   - ssh
   - X11
