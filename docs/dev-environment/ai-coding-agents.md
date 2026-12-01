@@ -53,7 +53,7 @@ As an alternative, you can run the agent on your own machine and have it issue l
 ```sshconfig
 Host alcf-agent
     HostName polaris.alcf.anl.gov
-    User your_username
+    User <username>
     ControlMaster auto
     ControlPath ~/.ssh/master-%r@%h:%p
     ControlPersist 10m
@@ -73,7 +73,7 @@ Replace the host and username with your own ALCF login host and account. SSH is 
 For commands that need compute-node resources, first start an [interactive job on Polaris](../polaris/running-jobs/index.md#interactive-jobs-on-compute-nodes) or [Aurora](../aurora/running-jobs-aurora.md#interactive-jobs-on-compute-nodes) using your allocation. Once the job is running, get the assigned hostname with `hostname` in the interactive shell. From your own machine, use the login host as a jump host to reach **that assigned node**:
 
 ```bash
-ssh -J alcf-agent your_username@<compute_node_hostname> 'hostname'
+ssh -J alcf-agent <username>@<hostname> 'hostname'
 # Your local agent can issue reviewed commands using the same SSH route.
 ```
 
