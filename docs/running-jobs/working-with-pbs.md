@@ -58,24 +58,24 @@ Where:
 - project is the project name associated with your allocation. What you check the balance of with the `sbank` command. This is a mandatory option at the ALCF. If you don't include it you will get `qsub: Account_Name is required to be set.`
 - `-k doe` is telling PBS to stream your output rather than buffer it on the compute nodes and then `scp` it at the end of the job. Note we will automatically add this if you don't specify it. We enforce this option, so if you try and specify any other output handling you will get an error.
 - \# of chunks (typically nodes). Each of our systems has a PBS "_resource_" called `system` defined and set to the system name (`polaris`, `aurora`, etc)
-- `walltime=HH:MM:SS` specifying a wall time is mandatory at the ALCF. Valid wall times depend on the queue you are using. There is a table with the queues for each machine at the end of this section and in the machine specific documentation.
+- `walltime=HH:MM:SS` specifying a wall time is mandatory at the ALCF. Valid wall times depend on the queue you are using; see the queues for [Aurora](../aurora/running-jobs-aurora.md#queues), [Polaris](../polaris/running-jobs/index.md#queues), [Sophia](../sophia/queueing-and-running-jobs/running-jobs.md#queues), and [Crux](../crux/queueing-and-running-jobs/running-jobs.md#queues).
 - `filesystems=fs1:fs2:...` Specifying which filesystems your application uses is mandatory at ALCF. The reason for this is if a filesystem goes down, we have a way of making PBS aware of that and it won't run jobs that need that filesystem. If you don't specify filesystems you will receive the following error: `qsub: Resource: filesystems is required to be set.`
 - `place=scatter` is telling PBS you want each of your chunks on a separate
-  vnode.
+    vnode.
 
-  By default, PBS will pack your chunks to get maximum utilization.
-  If you requested `ncpus=1` and `chunks=64` **without** `place=scatter` on a
-  system with `ncpus=64`, all your chunks would end up on one node.
+    By default, PBS will pack your chunks to get maximum utilization.
+    If you requested `ncpus=1` and `chunks=64` **without** `place=scatter` on a
+    system with `ncpus=64`, all your chunks would end up on one node.
 
 - Your job script:
 
-  See [Example Job Scripts](./example-job-scripts.md) for more information
-  about how to build your job script.
-  For options that won't change, you do have the option of taking things off
-  the command line and putting them in your job script.
-  For instance the above command line could be simplified to
-  `qsub -l select=<#> <your job script>` if you added the following to the top
-  (the PBS directives have to be before any executable line) of your job script.
+    See [Example Job Scripts](./example-job-scripts.md) for more information
+    about how to build your job script.
+    For options that won't change, you do have the option of taking things off
+    the command line and putting them in your job script.
+    For instance the above command line could be simplified to
+    `qsub -l select=<#> <your job script>` if you added the following to the top
+    (the PBS directives have to be before any executable line) of your job script.
 
     ```bash linenums="1"
     #PBS -A <project>
@@ -85,7 +85,7 @@ Where:
     ```
 
 
-  Also note that if you want to run an executable directly rather than a script you use two dashes and the executable name in place of your script name like this: `-- /usr/bin/sleep 600`
+    Also note that if you want to run an executable directly rather than a script you use two dashes and the executable name in place of your script name like this: `-- /usr/bin/sleep 600`
 
 ### Resource Selection and Job Placement
 
@@ -94,29 +94,29 @@ Section 2.57.2.6 RG-219 Requesting Resources and Placing jobs in the [Reference 
 Resources come in two flavors:
 
 - Job Wide: Walltime is the most common example of a job wide resource. You use the `-l` option to specify job wide resources, i.e. `-l walltime=06:00:00`. All the resources in the job have the same walltime.
-  - `-l <resource name>=<value>[,<resource name>=<value> ...]`
+    - `-l <resource name>=<value>[,<resource name>=<value> ...]`
 - Chunks: (see the definition above) This is how you describe what your needs are to run your job. You do this with the `-l select=` syntax. In the ALCF, we do whole node scheduling and every node has a resource called `system` which is set to the system name it belongs to (Polaris, Aurora, etc). This means you can typically get away with the very simple `-l select=128:system=foo` which will give you 128 complete nodes on system foo.
-  - `-l select=[<N>:]<chunk>[+[<N>:]<chunk> ...]` where N specifies how many of that chunk and a chunk is of the form:
-  - `<resource name>=<value>[:<resource name>=<value> ...]`
-  - Here is a hypothetical example that would select resources with A100s and other resources with A40 GPUs. PBS takes care of co-scheduling the nodes on the two systems for you transparently. Note that in this case since we did not specify `system=` if there were multiple systems that could satisfy a chunk you wouldn't know ahead of time which system you would get.
+    - `-l select=[<N>:]<chunk>[+[<N>:]<chunk> ...]` where N specifies how many of that chunk and a chunk is of the form:
+    - `<resource name>=<value>[:<resource name>=<value> ...]`
+    - Here is a hypothetical example that would select resources with A100s and other resources with A40 GPUs. PBS takes care of co-scheduling the nodes on the two systems for you transparently. Note that in this case since we did not specify `system=` if there were multiple systems that could satisfy a chunk you wouldn't know ahead of time which system you would get.
 
 `-l select=128:ncpus=64:ngpus=4:gputype=A100+32:ncpus=64:ngpus=2:gputype=A40`
 
 You also have to tell PBS how you want the chunks distributed across the physical hardware. You do that via the `-l place` option:
 
 - `-l place=[<arrangement>][: <sharing> ][: <grouping>]` where
-  - arrangement is one of `free | pack | scatter | vscatter`
-    - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with ncpus=64, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
-    - `free` means PBS can distribute them as it sees fit
-    - `pack` means all chunks from one host. Note that this is not the minimum number of hosts, it is one host. If the chunks can't fit on one host, the qsub will fail.
-    - `scatter` means take only one chunk from any given host.
-    - `vscatter` means take only one chunk from any given vnode. If a host has multiple vnodes, you could end up with more than one chunk on the host.
-  - sharing is one of `excl | shared | exclhost` where
-    - `excl` means this job gets the entire vnode
-    - `shared` means the vnode could be shared with another job from another user.
-    - `exclhost` means this job gets the entire host, even if it has multiple vnodes.
-  - group=`<resource name>`
-    - As an example, for machines that use a dragonfly network topology, we provide a PBS resource named `tier1` indicating which dragonfly group a node is in. If you wanted to ensure that all the chunks came from a single dragonfly group, you could specify `place=group=tier1` as part of your qsub. `tier0` is rack granularity, so `group=tier0` would ensure your nodes all came from one rack. Note that if you requested more nodes than were available in a rack your job would never run and you would see something like `Not Running: Insufficient amount of resource: tier0`.
+    - arrangement is one of `free | pack | scatter | vscatter`
+        - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with ncpus=64, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
+        - `free` means PBS can distribute them as it sees fit
+        - `pack` means all chunks from one host. Note that this is not the minimum number of hosts, it is one host. If the chunks can't fit on one host, the qsub will fail.
+        - `scatter` means take only one chunk from any given host.
+        - `vscatter` means take only one chunk from any given vnode. If a host has multiple vnodes, you could end up with more than one chunk on the host.
+    - sharing is one of `excl | shared | exclhost` where
+        - `excl` means this job gets the entire vnode
+        - `shared` means the vnode could be shared with another job from another user.
+        - `exclhost` means this job gets the entire host, even if it has multiple vnodes.
+    - group=`<resource name>`
+        - As an example, for machines that use a dragonfly network topology, we provide a PBS resource named `tier1` indicating which dragonfly group a node is in. If you wanted to ensure that all the chunks came from a single dragonfly group, you could specify `place=group=tier1` as part of your qsub. `tier0` is rack granularity, so `group=tier0` would ensure your nodes all came from one rack. Note that if you requested more nodes than were available in a rack your job would never run and you would see something like `Not Running: Insufficient amount of resource: tier0`.
 
 /// note | Sharing mode
 
@@ -204,7 +204,7 @@ mpiexec --np ${NTOTRANKS} -ppn ${NRANKS} -d ${NDEPTH} -env OMP_NUM_THREADS=${NTH
 
 ### Email Notifications
 
-Users should add `-M <email address>` if they want notifications as a best practice.
+Users should add `-M` followed by their email address if they want notifications as a best practice.
 
 **Note:** For users with `<username>@alcf.anl.gov` email addresses, PBS will send out an email once the job has ended by default. If you do not want to receive these notifications, you will need to add `#PBS -m n` to your script.
 
@@ -214,7 +214,7 @@ Users should add `-M <email address>` if they want notifications as a best pract
 
 `qsub: Resource: filesystems is required to be set.`
 
-Valid filesystems are `home` and `eagle`. For example, to request the home and Eagle filesystems for your job you would add `-l filesystems=home:eagle` to your `qsub` command.
+Valid filesystems depend on the system; see the job documentation for [Aurora](../aurora/running-jobs-aurora.md), [Polaris](../polaris/running-jobs/index.md), [Sophia](../sophia/queueing-and-running-jobs/running-jobs.md), and [Crux](../crux/queueing-and-running-jobs/running-jobs.md). For example, to request the home and Eagle filesystems on Polaris, you would add `-l filesystems=home:eagle` to your `qsub` command.
 
 If a job is submitted while a filesystem it requested is marked down, the job will be queued but will not run, with a message in the comment field of the job as to why it is not running. Run `qstat -f <jobid>` to see the comment field. For example, if the job requested for eagle and if Eagle is unavailable, the comment field will have `Can Never Run: Insufficient amount of server resource: eagle_fs (True != False)`). Once the affected filesystem has been returned to normal operation, and the filesystem is marked as being available, the job will then be scheduled normally. The job cannot run until all filesystems requested by the job are available.
 
@@ -222,18 +222,18 @@ If a job requesting a filesystem that is marked down is already in the queue, th
 
 An example of a job requesting filesystems:
 
-`qsub -l select=10:ncpus=64,walltime=30:00,filesystems=eagle:home -A ProjectX -q prod my_job.sh`
+`qsub -l select=10:ncpus=64,walltime=30:00,filesystems=eagle:home -A <project> -q prod my_job.sh`
 
 To update the filesystems list for your job, use `qalter`.
 
 ### qsub examples
 
-- `qsub -A my_allocation -l select=4:system=polaris -l filesystems=home:eagle -l walltime=30:00 -q debug-scaling -- a.out`
-  - run a.out on 4 chunks on polaris with a walltime of 30 minutes in debug-scaling queue; charge my_allocation;
-  - Since we allocate full nodes on Polaris, 4 chunks will be 4 nodes. If we shared nodes, that would be 4 threads.
-  - use the -- (dash dash) syntax when directly running an executable.
-- `qsub -A my_allocation -l place=scatter  -l filesystems=home:eagle -l select=32:ncpus=32 -q prod -l walltime=30:00 mpi_mm_64.sh`
-  - 32 chunks on any system that meets the requirements. Each chunk must have 32 HW threads; `place=scatter` means use a different vnode for each chunk, even if you could fit more than one on a vnode. Use the queue named `prod`.
+- `qsub -A <project> -l select=4:system=polaris -l filesystems=home:eagle -l walltime=30:00 -q debug-scaling -- a.out`
+    - run a.out on 4 chunks on polaris with a walltime of 30 minutes in debug-scaling queue; charge `<project>`;
+    - Since we allocate full nodes on Polaris, 4 chunks will be 4 nodes. If we shared nodes, that would be 4 threads.
+    - use the -- (dash dash) syntax when directly running an executable.
+- `qsub -A <project> -l place=scatter  -l filesystems=home:eagle -l select=32:ncpus=32 -q prod -l walltime=30:00 mpi_mm_64.sh`
+    - 32 chunks on any system that meets the requirements. Each chunk must have 32 HW threads; `place=scatter` means use a different vnode for each chunk, even if you could fit more than one on a vnode. Use the queue named `prod`.
 
 ## `qstat`: Query the status of jobs/queues {#qstat}
 
@@ -243,7 +243,7 @@ To update the filesystems list for your job, use `qalter`.
 
 At its most basic, you just type `qstat` and it will list all the jobs currently running, queued, or held on the system. If you are interested in a specific job or jobs, you can provide a space-separated list on the command line: `qstat job1 job2...`.
 
-```
+``` { .output .no-copy }
 Job id            Name             User              Time Use S Queue
 ----------------  ---------------- ----------------  -------- - -----
 349726.polaris-p* PDE2             user1                    0 Q prod
@@ -253,7 +253,7 @@ Job id            Name             User              Time Use S Queue
 
 One of the annoying things about `qstat` is that the output fields are fixed width and it will truncate the output. This is indicated by an asterisk as the last character. You can add `-w` for wide. It doesn't prevent truncation, but makes it less likely. A useful variant is `qstat -was1`. It shows the number of nodes, tasks, the requested walltime, and the comment, all on one line. `qstat -wan` will give you the node list you ran on, just remember that can be long. If you want an estimate of when the job will start, add the `-T` option. Note that start time is not available for all jobs, just the next N jobs that are expected to run. If you want to know everything there is to know about the job, add the `-f` flag.
 
-```
+``` { .output .no-copy }
                                                             Req'd  Req'd   Elap
 Job ID          Username Queue    Jobname    SessID NDS TSK Memory Time  S Time
 --------------- -------- -------- ---------- ------ --- --- ------ ----- - -----
