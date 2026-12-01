@@ -271,7 +271,7 @@ Most visualization work should use a client-side launcher ([ParaView on Aurora](
 # from your local machine to the login node (with X11 forwarding)
 ssh -Y aurora
 # then, from the login node to the compute node assigned to your job
-ssh -Y <compute-node-hostname>
+ssh -Y <hostname>
 ```
 
 The compute-node hostname is provided by your scheduler job output (for example, in `qstat` or the interactive-job startup message). Do not attempt to SSH to compute nodes from outside ALCF or without an active allocation.
