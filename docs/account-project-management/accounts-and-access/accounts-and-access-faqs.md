@@ -24,7 +24,7 @@ For storage-allocation renewals/extensions/quota increases, email [support@alcf.
 - When should the allocation end?
 
 ## How do I join a project?
-To join a project, please go to [MyALCF > Join Project](https://my.alcf.anl.gov/accounts/#/joinProject)), and login. Then search and scroll down to the project you want to join and click on the project name. At the bottom of the section, click on the "Request Membership" button. This sends a reques to the project PI and proxies. Once ALCF Support receives approval from the PI/proxy, we will provide you with access to the necessary resources.
+To join a project, please go to [MyALCF > Join Project](https://my.alcf.anl.gov/accounts/#/joinProject)), and login. Then search and scroll down to the project you want to join and click on the project name. At the bottom of the section, click on the "Request Membership" button. This sends a request to the project PI and proxies. Once ALCF Support receives approval from the PI/proxy, we will provide you with access to the necessary resources.
 
 ## How do I request a reservation?
 Reservation requests must include information detailed here: [Machine Reservations](../../running-jobs/machine-reservations.md): We will contact you after your request is reviewed by our scheduling committee and once a decision is made.
@@ -36,7 +36,7 @@ Reservation requests must include information detailed here: [Machine Reservatio
 All ALCF accounts must be associated with an allocated project.
 ///
 
-Submit an ALCF account requet by filling out this [account request form](https://my.alcf.anl.gov/accounts/#/accountRequest). 
+Submit an ALCF account request by filling out this [account request form](https://my.alcf.anl.gov/accounts/#/accountRequest). 
 
 ## What do I do when my ALCF account expires?
 Please submit an account reactivation request if your account has expired [here](https://my.alcf.anl.gov/accounts/#/accountReactivate).

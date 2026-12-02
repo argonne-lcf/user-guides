@@ -57,7 +57,7 @@ then your project allocation has expired. You can submit an allocation renewal [
 
 /// tip | Viewing PBS job comments
 
-You can view the PBS comment assocated with your job ID with the following command: 
+You can view the PBS comment associated with your job ID with the following command: 
 qstat -was1 <jobid>
 ///
 

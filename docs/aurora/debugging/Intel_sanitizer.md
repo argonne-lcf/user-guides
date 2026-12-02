@@ -107,7 +107,7 @@ The host-side sanitizer does not support DEEPBIND. You will get errors like the 
 ```bash
 ==104942==You are trying to dlopen a libigc.so.2 shared library with RTLD_DEEPBIND flag which is incompatible with sanitizer runtime (see https://github.com/google/sanitizers/issues/611 for details). If you want to run libigc.so.2 library under sanitizers please remove RTLD_DEEPBIND from dlopen flags.
 ```
-To avoid this issue, users should disable DEEPBIND when `dlopen` other libraries with the following environemental variables:
+To avoid this issue, users should disable DEEPBIND when `dlopen` other libraries with the following environmental variables:
 ```bash
 export ASAN_OPTIONS=clear_deepbind_flag=1             // for address sanitizer
 export MSAN_OPTIONS=clear_deepbind_flag=1             // for Memory sanitizer
