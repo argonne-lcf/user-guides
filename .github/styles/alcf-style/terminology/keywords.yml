@@ -4,32 +4,58 @@ message: "Please use '%s' instead of '%s'."
 ignorecase: true
 scope: text
 swap:
+  acknowledgment: acknowledgement
+  acknowledgments: acknowledgements
+  alcf: ALCF
   anaconda: conda/Miniforge
   api: API
+  apptainer: Apptainer
   aurora: Aurora
+  'auto train': Autotrain
+  'auto-train': Autotrain
+  autotrain: Autotrain
+  'big mem': bigmem
+  'big-mem': bigmem
+  cerebras: Cerebras
   cmake: CMake
   cpu: CPU
   crux: Crux
   cuda: CUDA
   daos: DAOS
+  darshan: Darshan
+  dask: Dask
+  doxygen: Doxygen
   filesystem: 'file system'
   filesystems: 'file systems'
   gcc: GCC
   gdb: GDB
   github: GitHub
+  globus: Globus
   gpu: GPU
+  gromacs: Gromacs
   'high performance computing': 'high-performance computing'
+  helpdesk: 'help desk'
   hpc: HPC
   hpss: HPSS
   infiniband: InfiniBand
   jax: JAX
+  kitware: Kitware
+  kokkos: Kokkos
   llvm: LLVM
+  lmod: Lmod
   lustre: Lustre
+  mellanox: Mellanox
+  miniforge: Miniforge
   mkl: MKL
   mpi: MPI
   nccl: NCCL
+  numpy: NumPy
+  nvidia: NVIDIA
   oneapi: oneAPI
   openmp: OpenMP
+  overburn: Overburn
+  'pass code': passcode
+  'pass-code': passcode
   pbs: PBS
   polaris: Polaris
   pytorch: PyTorch
@@ -39,6 +65,8 @@ swap:
   spack: Spack
   sycl: SYCL
   tensorflow: TensorFlow
+  uuid: UUID
+  xquartz: XQuartz
 tests:
   - name: allows correct product name
     input: "Using oneAPI."
@@ -73,3 +101,5 @@ tests:
     input: "Install Anaconda first."
     want: |
       1:9:alcf-style.terminology.keywords:Please use 'conda/Miniforge' instead of 'Anaconda'.
+
+
