@@ -5,12 +5,14 @@ nonword: true
 scope: raw
 # The first two alternatives match fenced code blocks and inline code spans so
 # that placeholders inside them are skipped: the exception drops every match
-# that contains a backtick or tilde (Vale wraps exceptions in `\b...\b`, hence
-# the lookahead). The third matches a bare placeholder that isn't an HTML tag.
+# with a word followed by a backtick or tilde, as code always has. Vale wraps
+# exceptions in `\b...\b`, hence the lookahead, and searches the whole page for
+# an exception that contains `\s` or a space, which is very slow. The third
+# alternative matches a bare placeholder that isn't an HTML tag.
 tokens:
   - '(?ms:^[ \t]*(?<f>`{3,}|~{3,}).*?^[ \t]*\k<f>)|(?<c>`+)[^`\n]*?<\w+>[^`\n]*?\k<c>|<(?!(?:a|abbr|b|br|caption|center|cite|code|col|dd|del|details|div|dl|dt|em|figcaption|figure|font|h[1-6]|hr|i|iframe|img|ins|kbd|li|mark|ol|p|pre|q|s|samp|small|span|strong|sub|summary|sup|table|tbody|td|tfoot|th|thead|tr|u|ul|var)>)\w+>'
 exceptions:
-  - '(?=[\s\S]*[`~])'
+  - '(?=[^\w`~]*[`~])'
 tests:
   - name: flags bare placeholder
     input: "Use <username>."
