@@ -91,7 +91,7 @@ hpcprof <measurement-directory>
 
 Analyze data from large executions with distributed-memory parallelism + multithreading on Aurora compute nodes (large scale)
 ```bash
-mpiexec -n ${NODES} --ppn 1 —depth=128 hpcprof-mpi <measurement-directory>
+mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
 ```
 
 
