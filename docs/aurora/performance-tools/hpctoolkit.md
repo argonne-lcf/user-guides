@@ -15,14 +15,22 @@ The following figure describes HPCToolkit's primary components and their relatio
 
 ### Loading the module
 ```bash
-$ module load hpctoolkit/modulepath
+module load hpctoolkit/modulepath && module load hpctoolkit
+```
+
+```text { .output .no-copy }
 Adding module path /soft/perftools/hpctoolkit/modulefiles
-$ module load hpctoolkit
 
 The following have been reloaded with a version change:
   1) hpctoolkit/modulepath => hpctoolkit/2026.2.0
 
-$ hpcrun --version
+```
+
+```bash
+hpcrun --version
+```
+
+```text { .output .no-copy }
 hpcrun: A member of HPCToolkit, version 2026.1.0-alpha
 git branch:  2026.0.0-alpha-301-g019d6dfc0+
 install dir: /soft/perftools/hpctoolkit/.install/2026-04/spack/opt/spack/linux-icelake/hpctoolkit-develop-lgeejdpm2rbzbm2umdlcwpxszz64t54r
@@ -35,7 +43,6 @@ Intel Level Zero support: yes
 - GTPin: enabled
 OpenCL support: yes
 Python support: yes
-
 ```
 
 
