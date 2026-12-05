@@ -28,7 +28,7 @@ and direct.
 
 ## Audience & assumed knowledge
 
-Readers are users of a high performance computing facility. They should have some familiarity
+Readers are users of a high-performance computing facility. They should have some familiarity
 with coding and computer science, but may be completely new to the world of supercomputing. Some
 readers are non-native English speakers. Some readers are graduate students referring to the docs
 to learn how to approach their projects.
@@ -118,7 +118,7 @@ Passages already in the docs that illustrate the rules above.
 
 **Inclusive & plain language**
 
-- Plain explanation of a non-trivial mechanism, no dismissive minimizer: "Darshan is a lightweight I/O profiling tool consisting of a shared library that your application preloads at runtime. It generates a binary log file at program termination, plus utilities to analyze that log." ([`docs/aurora/data-management/daos/daos-overview.md:331`](docs/aurora/data-management/daos/daos-overview.md))
+- Plain explanation of a non-trivial mechanism, no dismissive minimizer: "Darshan is a lightweight I/O profiling tool consisting of a shared library that your application preloads at runtime. It generates a binary log file at program termination, plus utilities to analyze that log." ([`docs/aurora/data-management/daos/daos-overview.md:485`](docs/aurora/data-management/daos/daos-overview.md))
 - Literal phrasing instead of an idiom ("at runtime" rather than "on the fly"): "Since NumPy 1.25, extensions built against a newer NumPy stay binary compatible with older 1.x releases at runtime, so these modules do not force you off `numpy` 1.x." ([`docs/aurora/system-updates.md:428`](docs/aurora/system-updates.md))
 
 **Person & address**

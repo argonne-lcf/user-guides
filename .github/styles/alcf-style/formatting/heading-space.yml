@@ -3,7 +3,7 @@ level: error
 message: "Headings need a space after the '#' marks (e.g., '### Heading' instead of '###Heading')."
 scope: raw
 nonword: true
-# `##PBS` appears in commented-out directives in job scripts, so it is
+# `##PBS` appears in commented-out directives in job scripts, so it is not treated as a heading.
 tokens:
   - '(?m)^#{2,6}(?!PBS\b)[^#\s]'
 tests:

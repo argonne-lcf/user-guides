@@ -4,7 +4,7 @@ message: "Please use '++key++' syntax for keyboard keys (e.g., '++ctrl+c++' inst
 scope: raw
 nonword: true
 tokens:
-  - '(?<![+\w])(?i:Ctrl|Alt|Shift|Cmd|Enter|Esc|Delete|Backspace)(?:[ \t]?\+[ \t]?|-)[A-Za-z0-9](?!\+)'
+  - '(?<![+\w#/-])(?i:Ctrl|Alt|Shift|Cmd|Enter|Esc|Delete|Backspace)(?:[ \t]?\+[ \t]?|-)[A-Za-z0-9](?!\+)'
 tests:
   - name: flags old key syntax
     input: "Press Ctrl+C"
@@ -20,3 +20,6 @@ tests:
     input: "To list fields, enter -f? or -w?."
     want: ''
 
+  - name: ignores anchor slugs and long flags
+    input: "See [containers](#create-and-delete-containers) and pass --delete-after."
+    want: ''

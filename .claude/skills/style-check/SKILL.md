@@ -44,7 +44,9 @@ findings and say so instead of reviewing them anyway.
 
 Parse the skill argument the same way `/code-review` does:
 
-- No argument → review the current working diff (`git diff`, plus staged changes).
+- No argument → review the current branch against the default branch, including uncommitted
+  changes (`git diff $(git merge-base origin/HEAD HEAD)`, which covers commits, staged, and
+  unstaged edits).
 - A number → treat it as a PR number (`gh pr diff <n>`).
 - Otherwise → if it resolves to a branch, diff it against the repo's default branch; if it resolves
   to an existing file path, review that file's full current content (not just a diff).
