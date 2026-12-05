@@ -184,12 +184,12 @@ Tracing view with GPU streams only
 ## Known issues and workarounds
 
 * Why can't I see my source code?
-  * To relate performance measurements to your application source code, the code
-must be compiled with the `-fdebug-info-for-profiling` and `-gline-tables-only` (a lighter alternative to `-g`) or the `-g` option in addition to your optimization flags.
-Otherwise, there is no information for any tool to map performance to anything
-finer-grained than the procedure level.
-   * For instance, if you are building with CMake, you will want to build
-`RelWithDebInfo` rather than `Release` for the best experience.
+    * To relate performance measurements to your application source code, the code
+        must be compiled with the `-fdebug-info-for-profiling` and `-gline-tables-only` (a lighter alternative to `-g`) or the `-g` option in addition to your optimization flags.
+        Otherwise, there is no information for any tool to map performance to anything
+        finer-grained than the procedure level.
+    * For instance, if you are building with CMake, you will want to build
+        `RelWithDebInfo` rather than `Release` for the best experience.
 
 
 
