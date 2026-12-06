@@ -443,6 +443,7 @@ nav:
           - APS: aurora/performance-tools/aps.md
           - Advisor: aurora/performance-tools/advisor.md
           - VTune: aurora/performance-tools/vtune.md
+          - HPCToolkit: aurora/performance-tools/hpctoolkit.md
 #        - Services:
         - Visualization:
           - aurora/visualization/index.md
