@@ -11,9 +11,9 @@ swap:
   api: API
   apptainer: Apptainer
   aurora: Aurora
-  'auto train': Autotrain
-  'auto-train': Autotrain
-  autotrain: Autotrain
+  'auto train': AutoTrain
+  'auto-train': AutoTrain
+  autotrain: AutoTrain
   'big mem': bigmem
   'big-mem': bigmem
   cerebras: Cerebras
