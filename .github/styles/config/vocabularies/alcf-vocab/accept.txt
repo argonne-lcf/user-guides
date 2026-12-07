@@ -7,7 +7,7 @@ Apptainer
 Aurora
 autoreconf
 Autotools
-Autotrain
+AutoTrain
 backgrounding
 (?i)backtrace
 (?i)backtraces
