@@ -1,5 +1,5 @@
 extends: existence
-level: suggestion
+level: warning
 message: "Wrap '%s' in backticks, unless it is already inside a code block."
 nonword: true
 scope: raw
