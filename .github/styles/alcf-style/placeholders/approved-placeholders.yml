@@ -1,0 +1,40 @@
+extends: existence
+level: error
+message: "Please use an approved placeholder: <username>, <project>, <jobid>, <queue>, <path>, <hostname>, or <name>."
+nonword: true
+scope: raw
+# The first alternative matches C-family fenced code blocks, which the
+# exception drops (it skips any match with a word followed by a backtick), so
+# template arguments like `std::vector<int>` aren't reported. C types are
+# also allowed for template arguments in other blocks, such as debugger output.
+tokens:
+  - '(?ms:^[ \t]*(?<f>`{3,}|~{3,})[ \t]*\{?[ \t]*\.?(?:c|cpp|c\+\+|cxx|cuda|hip)(?![\w+-]).*?^[ \t]*\k<f>)|<(?!(?:username|project|jobid|queue|path|hostname|name|auto|bool|char|double|float|half|int|int32_t|int64_t|long|short|size_t|uint32_t|uint64_t|unsigned|void|(?i:a|abbr|address|area|article|aside|audio|b|base|bdi|bdo|blockquote|body|br|button|canvas|caption|cite|code|col|colgroup|data|datalist|dd|del|details|dfn|dialog|div|dl|dt|em|embed|fieldset|figcaption|figure|footer|form|h1|h2|h3|h4|h5|h6|head|header|hgroup|hr|html|i|iframe|img|input|ins|kbd|label|legend|li|link|main|map|mark|menu|meta|meter|nav|noscript|object|ol|optgroup|option|output|p|picture|pre|progress|q|rp|rt|ruby|s|samp|script|section|select|slot|small|source|span|strong|style|sub|summary|sup|table|tbody|td|template|textarea|tfoot|th|thead|time|title|tr|track|u|ul|var|video|wbr)|algorithm|any|array|atomic|bitset|charconv|chrono|cmath|complex|condition_variable|cstdio|cstdlib|cstring|deque|filesystem|fstream|functional|future|iostream|istream|iterator|limits|list|map|memory|mutex|numeric|optional|ostream|queue|random|regex|set|span|sstream|stack|string|thread|tuple|type_traits|unordered_map|unordered_set|utility|valarray|variant|vector)>)[A-Za-z][A-Za-z0-9_-]*>'
+exceptions:
+  - '(?=[^\w`~]*[`~])'
+tests:
+  - name: flags unapproved placeholder
+    input: "Enter <my_var> here."
+    want: |
+      1:7:alcf-style.placeholders.approved-placeholders:Please use an approved placeholder: <username>, <project>, <jobid>, <queue>, <path>, <hostname>, or <name>.
+  - name: allows approved placeholder
+    input: "Enter <name> here."
+    want: ''
+  - name: ignores html br tag
+    input: "Use <br> for line break."
+    want: ''
+  - name: ignores cpp header
+    input: "#include <iostream>"
+    want: ''
+  - name: allows the hostname placeholder
+    input: "Run ssh -Y <hostname> from a login node."
+    want: ''
+  - name: ignores template arguments in C++ blocks
+    input: "```cpp\nstd::vector<my_type> v;\nauto p = sycl::malloc_device<int>(n, q);\n```"
+    want: ''
+  - name: ignores C types in other blocks
+    input: "```\nthrust::device_vector<double> d;\n```"
+    want: ''
+  - name: still checks placeholders in shell blocks
+    input: "```bash\nssh <user_name>@aurora.alcf.anl.gov\n```"
+    want: |
+      2:5:alcf-style.placeholders.approved-placeholders:Please use an approved placeholder: <username>, <project>, <jobid>, <queue>, <path>, <hostname>, or <name>.

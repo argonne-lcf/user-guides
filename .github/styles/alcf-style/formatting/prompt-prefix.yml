@@ -1,0 +1,31 @@
+extends: existence
+level: warning
+message: "Remove the '$ ' prompt from the start of the command; the copy button should not include it."
+nonword: true
+scope: raw
+# Fenced blocks are only visible in raw scope. The first token matches a line
+# starting with `$ ` whose nearest preceding fence line doesn't mark the block
+# `.output` or `.no-copy` (sample output may show prompts); the second matches
+# an inline code span that starts with `$ `.
+tokens:
+  - '(?<=^[ \t]*(?:`{3,}|~{3,})(?![^\n]*\.(?:output|no-copy)\b)[^\n]*\n(?:(?![ \t]*(?:`{3,}|~{3,}))[^\n]*\n)*[ \t]*)\$[ \t]'
+  - '(?<=(?<!`)`)\$[ \t]'
+tests:
+  - name: flags prompt prefix
+    input: "`$ ls -l`"
+    want: |
+      1:2:alcf-style.formatting.prompt-prefix:Remove the '$ ' prompt from the start of the command; the copy button should not include it.
+  - name: flags a prompt in a command block
+    input: "```bash\n$ ls -l\n```"
+    want: |
+      2:1:alcf-style.formatting.prompt-prefix:Remove the '$ ' prompt from the start of the command; the copy button should not include it.
+  - name: flags a prompt in an indented command block
+    input: "1. Step\n\n    ```bash\n    $ qsub job.sh\n    ```"
+    want: |
+      4:5:alcf-style.formatting.prompt-prefix:Remove the '$ ' prompt from the start of the command; the copy button should not include it.
+  - name: allows prompts in sample output
+    input: "``` { .output .no-copy }\n$ bash commands.sh\noutput\n```"
+    want: ''
+  - name: allows normal text
+    input: "The command is ls -l"
+    want: ''
