@@ -1,7 +1,7 @@
 extends: existence
 level: warning
 message: "Please use '++key++' syntax for keyboard keys (e.g., '++ctrl+c++' instead of 'Ctrl+C')."
-scope: raw
+scope: text
 nonword: true
 tokens:
   - '(?<![+\w#/-])(?i:Ctrl|Alt|Shift|Cmd|Enter|Esc|Delete|Backspace)(?:[ \t]?\+[ \t]?|-)[A-Za-z0-9](?!\+)'
