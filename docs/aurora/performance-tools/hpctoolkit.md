@@ -111,7 +111,7 @@ mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
 
 Download and install the appropriate version for your local system from [HPCViewer Download Page](https://gitlab.com/hpctoolkit/hpcviewer/-/releases/2026.1.1) : MacOS (Apple Silicon, Intel), Windows, Linux
 
-Note: Release 2026.1.1 is compatible with `hpcserver` on Aurora
+Note: Release 2026.1.1 is compatible with HPCServer on Aurora
 
 
 #### Configure HPCViewer Remote Access to Aurora
