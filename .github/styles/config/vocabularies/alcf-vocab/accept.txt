@@ -58,6 +58,7 @@ filebeat
 flang
 Fortran
 FPGAs
+Gbps
 GCC
 GDB
 GEMM
@@ -76,7 +77,9 @@ high-performance computing
 Horovod
 (?i)hostfile(s)?
 HPC
+HPCServer
 HPCToolkit
+HPCViewer
 HPEs
 HPSS
 hwloc
@@ -98,6 +101,7 @@ keytab
 Khronos
 Kitware
 Kokkos
+Kynema
 lapackpp
 libEnsemble
 [Ll]ibfabric
@@ -135,6 +139,7 @@ NICs
 nodecount
 nonbonded
 (?i)noninteractive
+ns
 Nsight
 [Nn]sys
 Numba
