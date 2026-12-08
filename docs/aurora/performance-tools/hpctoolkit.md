@@ -179,18 +179,26 @@ WARNING: One or more traces are extremely disordered; sorting activities in affe
 ```
 
 #### Analyzing the database using HPCViewer remote access
+
 * Opening `hpctoolkit-kynema_sgf-measurements-9160851.aurora-database` using the HPCViewer remote access
-![HPCToolkit example 1 - remote access](images/hpctoolkit-example-1.png "HPCToolkit example 1 - remote access")
+
+    ![HPCToolkit example 1 - remote access](images/hpctoolkit-example-1.png "HPCToolkit example 1 - remote access")
 
 * Profiling view
-![HPCToolkit example 2 - profiling view](images/hpctoolkit-example-2.png "HPCToolkit example 2 - profiling view")
+
+    ![HPCToolkit example 2 - profiling view](images/hpctoolkit-example-2.png "HPCToolkit example 2 - profiling view")
 
 * Tracing view
-![HPCToolkit example 3 - tracing view](images/hpctoolkit-example-3.png "HPCToolkit example 3 - tracing view")
-Use the Filter to “Uncheck all” and Check “GPU” streams
-![HPCToolkit example 4 - filtering GPU stream](images/hpctoolkit-example-4.png "HPCToolkit example 4 - filtering GPU stream")
-Tracing view with GPU streams only
-![HPCToolkit example 5 - tracing GPU stream](images/hpctoolkit-example-5.png "HPCToolkit example 5 - tracing GPU stream")
+
+    ![HPCToolkit example 3 - tracing view](images/hpctoolkit-example-3.png "HPCToolkit example 3 - tracing view")
+
+    Use the Filter to “Uncheck all” and Check “GPU” streams
+
+    ![HPCToolkit example 4 - filtering GPU stream](images/hpctoolkit-example-4.png "HPCToolkit example 4 - filtering GPU stream")
+
+    Tracing view with GPU streams only
+
+    ![HPCToolkit example 5 - tracing GPU stream](images/hpctoolkit-example-5.png "HPCToolkit example 5 - tracing GPU stream")
 
 ## Known issues and workarounds
 
