@@ -1,6 +1,6 @@
 # Performance Tools Overview
 
-## Light-weight profiling tools
+## Lightweight profiling tools
 
 * [THAPI/iprof](./iprof.md)
 * [Intel unitrace](./unitrace.md)
