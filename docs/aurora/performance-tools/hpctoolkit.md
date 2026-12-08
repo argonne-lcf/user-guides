@@ -112,7 +112,7 @@ For large executions, analyze the data with `hpcprof-mpi`, which combines distri
 mpiexec -n 4 --ppn 1 --depth=102 --cpu-bind=depth hpcprof-mpi <path>
 ```
 
-This runs four `hpcprof-mpi` ranks on four nodes of the post-processing job, and each rank uses the 102 physical cores per node available to jobs (cores 0 and 52 are reserved for the system; see [MPI rank and thread binding](../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus)). The job that runs `hpcprof-mpi` doesn't need as many nodes as the `hpcrun` run: in the example below, a 1-node job analyzes measurements from a 16-node run.
+This runs one `hpcprof-mpi` rank on each of four nodes, either in a separate 4-node job or on four of the nodes in the 32-node job above, and each rank uses the 102 physical cores per node available to jobs (cores 0 and 52 are reserved for the system; see [MPI rank and thread binding](../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus)). The job that runs `hpcprof-mpi` doesn't need as many nodes as the `hpcrun` run: in the example below, a 1-node job analyzes measurements from a 16-node run.
 
 In both commands, `<path>` is the measurement directory, as for `hpcstruct`.
 
