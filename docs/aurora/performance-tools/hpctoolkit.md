@@ -90,13 +90,13 @@ This step enables you to:
 
 ### `hpcprof`/`hpcprof-mpi`: Associate measurements with program structure
 
-Analyze data from modest executions with multithreading (moderate scale)
+For small and moderate-size executions, analyze the data on one node with `hpcprof`, which uses multithreading:
 
 ```bash
 hpcprof <path>
 ```
 
-Analyze data from large executions with distributed-memory parallelism + multithreading on Aurora compute nodes (large scale)
+For large executions, analyze the data with `hpcprof-mpi`, which combines distributed-memory parallelism and multithreading across multiple Aurora compute nodes:
 ```bash
 mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <path>
 ```
