@@ -13,7 +13,6 @@ HPCToolkit is an open-source suite of performance measurement and analysis tools
 The following figure describes HPCToolkit's primary components and their relationships:
 ![HPCToolkit workflow](images/hpctoolkit-workflow.png "HPCToolkit workflow")
 
-
 ## Instruction on Aurora
 
 ### Loading the module
@@ -48,8 +47,6 @@ OpenCL support: yes
 Python support: yes
 ```
 
-
-
 ### `hpcrun`: measure CPU and/or GPU activities
 
 Use `hpcrun` with MPI on Aurora
@@ -68,9 +65,6 @@ The following outlines several options for using HPCToolkit to monitor the perfo
 | `-e gpu=level0,inst=count` | coarse-grain profiling of GPU operations; fine-grain measurement within kernels using binary instrumentation to count instructions|
 | `-e gpu=level0,pc[@k]` | coarse-grain profiling of GPU operations; fine-grain profiling within GPU kernels using PC sampling every 2^k ns | 
 
-
-
-
 ### `hpcstruct`: Analyze CPU and GPU binaries using multiple threads
 
 ```bash
@@ -86,12 +80,9 @@ This step enables you to:
     * typically analyze multiple small application binaries concurrently with 2 threads each
 * Cache binary analysis results for reuse when analyzing other executions
 
-
 /// note
 `--gpucfg yes` needed only for analysis of GPU binaries for interpreting PC samples
 ///
-
-
 
 ### `hpcprof`/`hpcprof-mpi`: Associate measurements with program structure
 
@@ -106,7 +97,6 @@ Analyze data from large executions with distributed-memory parallelism + multith
 mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
 ```
 
-
 ### HPCViewer: graphical user interface for interactive examination of performance databases 
 
 #### Install HPCViewer on your local system
@@ -116,7 +106,6 @@ Download and install the appropriate version for your local system from [HPCView
 /// note
 Release 2026.1.1 is compatible with HPCServer on Aurora
 ///
-
 
 #### Configure HPCViewer Remote Access to Aurora
 * Run HPCViewer
@@ -129,9 +118,7 @@ Release 2026.1.1 is compatible with HPCServer on Aurora
 * Authenticate using your token 
 * Navigate to a database with the "Remote database browser"
 
-
 ![HPCViewer configuration](images/hpctoolkit-hpcviewer-1.png "HPCViewer configuration")
-
 
 ## Simple example
 
@@ -205,8 +192,6 @@ Tracing view with GPU streams only
     * For instance, if you are building with CMake, you will want to build
         `RelWithDebInfo` rather than `Release` for the best experience.
 
-
-
 ## References  
 [HPCToolkit User Manual](https://hpctoolkit.gitlab.io/hpctoolkit)
 
@@ -215,5 +200,3 @@ Tracing view with GPU streams only
 [HPCToolkit at 2026 ALCF INCITE GPU Hackathon](https://www.alcf.anl.gov/sites/default/files/2026-12/HPCToolkit-ANL-GPU-Hackathon-2026-04.pdf)
 
 [HPCToolkit at 2025 ALCF Hands-on HPC workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/HPCToolkit-ANL-2025-10.pdf)
-
-
