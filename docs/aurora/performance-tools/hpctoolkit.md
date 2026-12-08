@@ -13,7 +13,15 @@ HPCToolkit is an open-source suite of performance measurement and analysis tools
 The following figure describes HPCToolkit's primary components and their relationships:
 ![HPCToolkit workflow](images/hpctoolkit-workflow.png "HPCToolkit workflow")
 
-## Instruction on Aurora
+## Using HPCToolkit on Aurora
+
+Run HPCToolkit on Aurora compute nodes, not the login nodes. The `hpcrun` example below uses two nodes; to follow along interactively, request two nodes in the `debug` queue:
+
+```bash
+qsub -I -l select=2,walltime=1:00:00,filesystems=home:flare -A <project> -q debug
+```
+
+See [Running Jobs on Aurora](../running-jobs-aurora.md) for other queues and options.
 
 ### Loading the module
 ```bash
