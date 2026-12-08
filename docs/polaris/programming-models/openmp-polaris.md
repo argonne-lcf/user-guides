@@ -48,7 +48,7 @@ To switch from `PrgEnv-nvidia` to `PrgEnv-gnu`, you can run:
 module switch PrgEnv-nvidia PrgEnv-gnu
 ```
 
-The gcc/gfortran on Polaris was not built with GPU support.
+The GCC/gfortran on Polaris was not built with GPU support.
 
 ### Using `PrgEnv-cray`
 
@@ -121,11 +121,11 @@ $ cat submit.sh
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
-$ # submit to the queue:
-$ qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A Catalyst ./submit.sh
+# submit to the queue:
+qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A Catalyst ./submit.sh
 ```
 
-In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home filesystems. It will charge project Catalyst for the time.
+In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home file systems. It will charge project Catalyst for the time.
 
 More details for setting up the job script are in [Example Job Scripts](../../running-jobs/example-job-scripts.md).
 

@@ -28,25 +28,25 @@ The last installation step that calls `dragon-config` is necessary to enable `dr
 
 Dragon driver scripts written with the Python API should be executed with the `dragon` application:
 
-```shell
+```bash
 dragon my_dragon_script.py
 ```
 
 Alternatively, it can be launched with the python binary but the `-m` flag should be set to `dragon`:
 
-```shell
+```bash
 python -m dragon my_dragon_script.py
 ```
 
 Dragon needs access to the PBS `qstat` command in order to run (this is used to determine the nodes have been allocated by PBS as opposed to Slurm or LSF and determines how dragon will discover nodes and launch the runtime).  In some interactive jobs on Polaris, you may need to modify the `PATH` to ensure `qstat` is visible to `dragon`:
 
-```shell
+```bash
 export PATH=/opt/pbs/bin:$PATH
 ```
 
 Currently, we also recommend unloading the `xalt` module on Polaris when running Dragon:
 
-```shell
+```bash
 module unload xalt
 ```
 

@@ -15,8 +15,8 @@ A batch submission script for the following example is available [here](https://
 The instructions below should be **run directly from a compute node**.
 
 Explicitly, to request an interactive job (from `polaris-login`):
-```shell
-$ qsub -A <project> -q debug-scaling -l select=2 -l walltime=01:00:00
+```bash
+qsub -A <project> -q debug-scaling -l select=2 -l walltime=01:00:00
 ```
 
 Refer to [job scheduling and execution](../../../running-jobs/index.md) for additional information.

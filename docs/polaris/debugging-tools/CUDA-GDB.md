@@ -17,9 +17,9 @@ Using this line to compile the CUDA application `foo.cu`:
 ### Running CUDA-GDB on Polaris compute nodes
 Start an interactive job mode on Polaris with the following command:
 ```console
-$ qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=swift
+qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=swift
 
-$ cuda-gdb --version
+cuda-gdb --version
 exec: /opt/nvidia/hpc_sdk/Linux_x86_64/25.5/cuda/12.9/bin/cuda-gdb-minimal --version
 NVIDIA (R) cuda-gdb 12.9
 Portions Copyright (C) 2007-2025 NVIDIA Corporation
@@ -29,7 +29,7 @@ License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
 
-$ cuda-gdb foo
+cuda-gdb foo
 ```
 
 ## Example

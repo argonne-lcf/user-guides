@@ -17,7 +17,7 @@ module load oneapi/upstream
 
 /// note
 
-This module (compilers, libraries) is built periodically from the latest open-source rather than releases. For more details on the release version of the compiler, please find the details [here](../compiling-and-linking/oneapi-compiler.md). As such, these compilers will get new features and updates quickly that may break on occasion. Please submit any issues at the respective GitHub repositories for the compilers and libraries.
+This module (compilers, libraries) is built periodically from the latest open-source rather than releases. For more details on the release version of the compiler, please find the details our [page on the oneAPI compiler](../compiling-and-linking/oneapi-compiler.md). As such, these compilers will get new features and updates quickly that may break on occasion. Please submit any issues at the respective GitHub repositories for the compilers and libraries.
 ///
 
 ## Components
@@ -140,7 +140,7 @@ int main(int argc, char *argv[]){
 
 Compile and Run
 ```bash
-$ mpiexec -n 4 --ppn 4 --env OMP_NUM_THREADS=1 ./set_affinity_gpu_polaris.sh ./hello_jobstep.out
+mpiexec -n 4 --ppn 4 --env OMP_NUM_THREADS=1 ./set_affinity_gpu_polaris.sh ./hello_jobstep.out
 
 MPI 000 - OMP 000 - HWT 000 - Node x3200c0s37b0n0 - RT_GPU_ID 0 - GPU_ID 3 - Bus_ID 0000:C7:00.0
 MPI 001 - OMP 000 - HWT 001 - Node x3200c0s37b0n0 - RT_GPU_ID 0 - GPU_ID 2 - Bus_ID 0000:85:00.0
@@ -230,17 +230,17 @@ export MPICH_GPU_SUPPORT_ENABLED=1
 Compile and Run
 
 ```bash
-$ mpicxx -L/opt/cray/pe/mpich/8.1.28/gtl/lib -lmpi_gtl_cuda -std=c++17 -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend --cuda-gpu-arch=sm_80 main.cpp
-$ mpiexec -n 2 --ppn 2 --depth=1 --cpu-bind depth ./set_affinity_gpu_polaris.sh ./a.out
+mpicxx -L/opt/cray/pe/mpich/8.1.28/gtl/lib -lmpi_gtl_cuda -std=c++17 -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend --cuda-gpu-arch=sm_80 main.cpp
+mpiexec -n 2 --ppn 2 --depth=1 --cpu-bind depth ./set_affinity_gpu_polaris.sh ./a.out
 ```
-For further details regarding the arguments passed to the `mpiexec` command shown above, see [Example Job Scripts](../../running-jobs/example-job-scripts.md). A simple example describing the details and execution of the `set_affinity_gpu_polaris.sh` file can be found [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu).
+For further details regarding the arguments passed to the `mpiexec` command shown above, see [Example Job Scripts](../../running-jobs/example-job-scripts.md). A simple example describing the details and execution of the `set_affinity_gpu_polaris.sh` file can be found our [page on using GPU Affinity](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu).
 
 **Note:** By default, there is no GPU-aware MPI library linking support. The example above shows how the user can enable the linking by specifying the path to the GTL (GPU Transport Layer) library (`libmpi_gtl_cuda`) to the link line.
 
 ## oneAPI Math Library (oneMath)
 [oneMath](https://github.com/uxlfoundation/oneMath) is an open-source implementation of the oneMath interface according to the [oneMath specification](https://oneapi-spec.uxlfoundation.org/specifications/oneapi/latest/elements/onemath/source/). It works with multiple devices (backends) using device-specific libraries underneath.
 
-oneMath is part of oneAPI. Various backends supported are shown below. More information [here](https://github.com/uxlfoundation/oneMath#supported-configurations).
+oneMath is part of oneAPI. Various backends supported are shown below. More information on [oneMath documentation](https://github.com/uxlfoundation/oneMath#supported-configurations).
 
 | User Application  | Third-Party Library                                          |
 |-------------------|--------------------------------------------------------------|

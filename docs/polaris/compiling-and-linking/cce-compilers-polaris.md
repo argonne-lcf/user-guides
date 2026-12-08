@@ -6,4 +6,4 @@ The CCE compilers currently on Polaris only support AMD GPU targets for HIP and 
 
 [//]: # (ToDo: This needs to be confirmed. Man pages could be wrong.)
 
-The `nvhpc` and `llvm` compilers can be used for compiling GPU-enabled applications.
+The `nvhpc` and `LLVM` compilers can be used for compiling GPU-enabled applications.
