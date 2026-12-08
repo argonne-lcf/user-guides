@@ -194,11 +194,9 @@ Tracing view with GPU streams only
     * For instance, if you are building with CMake, you will want to build
         `RelWithDebInfo` rather than `Release` for the best experience.
 
-## References  
-[HPCToolkit User Manual](https://hpctoolkit.gitlab.io/hpctoolkit)
+## References
 
-[HPCToolkit Cheat Sheet](https://gitlab.com/hpctoolkit/hpctoolkit/-/wikis/HPCToolkit-cheat-sheet)
-
-[HPCToolkit at 2026 ALCF INCITE GPU Hackathon](https://www.alcf.anl.gov/sites/default/files/2026-12/HPCToolkit-ANL-GPU-Hackathon-2026-04.pdf)
-
-[HPCToolkit at 2025 ALCF Hands-on HPC workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/HPCToolkit-ANL-2025-10.pdf)
+* [HPCToolkit User Manual](https://hpctoolkit.gitlab.io/hpctoolkit)
+* [HPCToolkit Cheat Sheet](https://gitlab.com/hpctoolkit/hpctoolkit/-/wikis/HPCToolkit-cheat-sheet)
+* [HPCToolkit at 2026 ALCF INCITE GPU Hackathon](https://www.alcf.anl.gov/sites/default/files/2026-12/HPCToolkit-ANL-GPU-Hackathon-2026-04.pdf)
+* [HPCToolkit at 2025 ALCF Hands-on HPC workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/HPCToolkit-ANL-2025-10.pdf)
