@@ -24,8 +24,11 @@ qsub -I -l select=2,walltime=1:00:00,filesystems=home:flare -A <project> -q debu
 See [Running Jobs on Aurora](../running-jobs-aurora.md) for other queues and options.
 
 ### Loading the module
+
+The HPCToolkit modules are under `/soft/modulefiles`, which isn't in the default module search path, so add it first:
+
 ```bash
-module load hpctoolkit/modulepath && module load hpctoolkit
+module use /soft/modulefiles && module load hpctoolkit/modulepath && module load hpctoolkit
 ```
 
 ```text { .output .no-copy }
@@ -106,8 +109,11 @@ hpcprof <path>
 
 For large executions, analyze the data with `hpcprof-mpi`, which combines distributed-memory parallelism and multithreading across multiple Aurora compute nodes:
 ```bash
-mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <path>
+NNODES=$(wc -l < $PBS_NODEFILE)
+mpiexec -n ${NNODES} --ppn 1 --depth=102 --cpu-bind=depth hpcprof-mpi <path>
 ```
+
+This runs one `hpcprof-mpi` rank on each node of the job, and each rank uses the 102 physical cores per node available to jobs (cores 0 and 52 are reserved for the system; see [MPI rank and thread binding](../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus)). The job that runs `hpcprof-mpi` doesn't need as many nodes as the `hpcrun` run: in the example below, a 1-node job analyzes measurements from a 16-node run.
 
 In both commands, `<path>` is the measurement directory, as for `hpcstruct`.
 
@@ -143,7 +149,7 @@ This example profiles [Kynema-SGF](https://github.com/kynema/kynema-sgf) (former
 #### Running the app with `hpcrun` on 16 nodes via a job script
 Using a job script for 16 nodes on Aurora, the following was run:
 ```bash
-module load hpctoolkit/modulepath && module load hpctoolkit
+module use /soft/modulefiles && module load hpctoolkit/modulepath && module load hpctoolkit
 mpiexec -n 192 --ppn 12 gpu_tile_compact.sh hpcrun -e CPUTIME -e gpu=level0 -tt ./kynema_sgf ./inputs/abl_godunov_N0016_15min_v4.inp
 ```
 The job generated `hpctoolkit-kynema_sgf-measurements-9160851.aurora`. 
@@ -151,7 +157,7 @@ The job generated `hpctoolkit-kynema_sgf-measurements-9160851.aurora`.
 #### Processing the HPCToolkit measurement on 1 node via another job script
 Using another job script with a fewer number of nodes (e.g., 1 node in this case), the following were executed to process the HPCToolkit measurement:
 ```bash
-module load hpctoolkit/modulepath && module load hpctoolkit
+module use /soft/modulefiles && module load hpctoolkit/modulepath && module load hpctoolkit
 hpcstruct --gpucfg yes hpctoolkit-kynema_sgf-measurements-9160851.aurora
 ```
 
