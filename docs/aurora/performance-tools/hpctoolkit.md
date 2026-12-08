@@ -87,7 +87,9 @@ This step enables you to:
 * Cache binary analysis results for reuse when analyzing other executions
 
 
-NOTE: `--gpucfg yes` needed only for analysis of GPU binaries for interpreting PC samples
+/// note
+`--gpucfg yes` needed only for analysis of GPU binaries for interpreting PC samples
+///
 
 
 
@@ -111,7 +113,9 @@ mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
 
 Download and install the appropriate version for your local system from [HPCViewer Download Page](https://gitlab.com/hpctoolkit/hpcviewer/-/releases/2026.1.1) : MacOS (Apple Silicon, Intel), Windows, Linux
 
-Note: Release 2026.1.1 is compatible with HPCServer on Aurora
+/// note
+Release 2026.1.1 is compatible with HPCServer on Aurora
+///
 
 
 #### Configure HPCViewer Remote Access to Aurora
