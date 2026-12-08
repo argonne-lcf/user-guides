@@ -15,10 +15,10 @@ The following figure describes HPCToolkit's primary components and their relatio
 
 ## Using HPCToolkit on Aurora
 
-Run HPCToolkit on Aurora compute nodes, not the login nodes. The `hpcrun` example below uses 32 nodes; to follow along interactively, request 32 nodes in the `debug` queue:
+Run HPCToolkit on Aurora compute nodes, not the login nodes. The `hpcrun` example below uses 32 nodes; to follow along interactively, request 32 nodes in the `debug-scaling` queue:
 
 ```bash
-qsub -I -l select=32,walltime=1:00:00,filesystems=home:flare -A <project> -q debug
+qsub -I -l select=32,walltime=1:00:00,filesystems=home:flare -A <project> -q debug-scaling
 ```
 
 See [Running Jobs on Aurora](../running-jobs-aurora.md) for other queues and options.
@@ -109,7 +109,6 @@ hpcprof <path>
 
 For large executions, analyze the data with `hpcprof-mpi`, which combines distributed-memory parallelism and multithreading across multiple Aurora compute nodes:
 ```bash
-NNODES=$(wc -l < $PBS_NODEFILE)
 mpiexec -n 4 --ppn 1 --depth=102 --cpu-bind=depth hpcprof-mpi <path>
 ```
 
