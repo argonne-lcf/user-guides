@@ -1,5 +1,8 @@
 ---
 description: Profile CPU and GPU applications on Aurora with HPCToolkit and analyze results remotely using HPCViewer.
+authors:
+  - JaeHyuk Kwack
+last_verified: 2026-12-07
 ---
 
 # HPCToolkit
@@ -74,7 +77,7 @@ The following outlines several options for using HPCToolkit to monitor the perfo
 hpcstruct [--gpucfg yes] <measurement-directory>
 ```
 
-This step enalbes you to:
+This step enables you to:
 
 * Recover program structure information
     * Files, functions, inlined templates or functions, loops, source lines
@@ -108,7 +111,7 @@ mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
 
 Download and install the appropriate version for your local system from [HPCViewer Download Page](https://gitlab.com/hpctoolkit/hpcviewer/-/releases/2026.1.1) : MacOS (Apple Silicon, Intel), Windows, Linux
 
-Note: Release 2026.1.1 is compatible with HPCserver on Aurora
+Note: Release 2026.1.1 is compatible with `hpcserver` on Aurora
 
 
 #### Configure HPCViewer Remote Access to Aurora
