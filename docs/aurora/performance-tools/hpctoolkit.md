@@ -199,35 +199,31 @@ WARNING: One or more traces are extremely disordered; sorting activities in affe
 
 #### Analyzing the database using HPCViewer remote access
 
-* Opening `hpctoolkit-kynema_sgf-measurements-9160851.aurora-database` using the HPCViewer remote access
+* Open `hpctoolkit-kynema_sgf-measurements-9160851.aurora-database` in HPCViewer through remote access:
 
     ![HPCToolkit example 1 - remote access](images/hpctoolkit-example-1.png "HPCToolkit example 1 - remote access")
 
-* Profiling view
+* The profiling view:
 
     ![HPCToolkit example 2 - profiling view](images/hpctoolkit-example-2.png "HPCToolkit example 2 - profiling view")
 
-* Tracing view
+* The tracing view:
 
     ![HPCToolkit example 3 - tracing view](images/hpctoolkit-example-3.png "HPCToolkit example 3 - tracing view")
 
-    Use the Filter to “Uncheck all” and Check “GPU” streams
+    To show only the GPU streams, use the filter to uncheck all streams, then check the GPU streams:
 
     ![HPCToolkit example 4 - filtering GPU stream](images/hpctoolkit-example-4.png "HPCToolkit example 4 - filtering GPU stream")
 
-    Tracing view with GPU streams only
+    The tracing view then shows only the GPU streams:
 
     ![HPCToolkit example 5 - tracing GPU stream](images/hpctoolkit-example-5.png "HPCToolkit example 5 - tracing GPU stream")
 
 ## Known issues and workarounds
 
 * Why can't I see my source code?
-    * To relate performance measurements to your application source code, the code
-        must be compiled with the `-fdebug-info-for-profiling` and `-gline-tables-only` (a lighter alternative to `-g`) or the `-g` option in addition to your optimization flags.
-        Otherwise, there is no information for any tool to map performance to anything
-        finer-grained than the procedure level.
-    * For instance, if you are building with CMake, you will want to build
-        `RelWithDebInfo` rather than `Release` for the best experience.
+    * To relate performance measurements to your source code, compile your application with `-g`, or with the lighter `-fdebug-info-for-profiling -gline-tables-only`, in addition to your optimization flags. Without this debug information, no tool can attribute performance to anything finer than whole procedures.
+    * For example, if you build with CMake, use the `RelWithDebInfo` build type rather than `Release`.
 
 ## References
 
