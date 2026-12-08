@@ -15,10 +15,10 @@ The following figure describes HPCToolkit's primary components and their relatio
 
 ## Using HPCToolkit on Aurora
 
-Run HPCToolkit on Aurora compute nodes, not the login nodes. The `hpcrun` example below uses two nodes; to follow along interactively, request two nodes in the `debug` queue:
+Run HPCToolkit on Aurora compute nodes, not the login nodes. The `hpcrun` example below uses 32 nodes; to follow along interactively, request 32 nodes in the `debug` queue:
 
 ```bash
-qsub -I -l select=2,walltime=1:00:00,filesystems=home:flare -A <project> -q debug
+qsub -I -l select=32,walltime=1:00:00,filesystems=home:flare -A <project> -q debug
 ```
 
 See [Running Jobs on Aurora](../running-jobs-aurora.md) for other queues and options.
@@ -62,10 +62,10 @@ Python support: yes
 
 Use `hpcrun` with MPI on Aurora by placing it between `mpiexec` and your application:
 ```bash
-mpiexec -n 24 --ppn 12 hpcrun -e gpu=level0 <path>
+mpiexec -n 384 --ppn 12 hpcrun -e gpu=level0 <path>
 ```
 
-This runs 24 MPI ranks on 2 nodes, 12 per node. Replace `<path>` with the path to your application, followed by its arguments, and `-e gpu=level0` with the `hpcrun` options for what you want to measure (see the table below). Other `mpiexec` options, and a GPU binding script such as `gpu_tile_compact.sh`, go before `hpcrun`, as in the [example below](#cpu-and-gpu-tracing-for-kynema-sgf-on-aurora).
+This runs 384 MPI ranks on 32 nodes, 12 per node. Replace `<path>` with the path to your application, followed by its arguments, and `-e gpu=level0` with the `hpcrun` options for what you want to measure (see the table below). Other `mpiexec` options, and a GPU binding script such as `gpu_tile_compact.sh`, go before `hpcrun`, as in the [example below](#cpu-and-gpu-tracing-for-kynema-sgf-on-aurora).
 
 The following outlines several options for using HPCToolkit to monitor the performance of GPU operations offloaded from SYCL or OpenMP to Intel’s Level Zero runtime. On Intel GPUs, HPCToolkit’s default PC sampling period is $2^{20}$ ns (about 1 ms).
 
@@ -110,10 +110,10 @@ hpcprof <path>
 For large executions, analyze the data with `hpcprof-mpi`, which combines distributed-memory parallelism and multithreading across multiple Aurora compute nodes:
 ```bash
 NNODES=$(wc -l < $PBS_NODEFILE)
-mpiexec -n ${NNODES} --ppn 1 --depth=102 --cpu-bind=depth hpcprof-mpi <path>
+mpiexec -n 4 --ppn 1 --depth=102 --cpu-bind=depth hpcprof-mpi <path>
 ```
 
-This runs one `hpcprof-mpi` rank on each node of the job, and each rank uses the 102 physical cores per node available to jobs (cores 0 and 52 are reserved for the system; see [MPI rank and thread binding](../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus)). The job that runs `hpcprof-mpi` doesn't need as many nodes as the `hpcrun` run: in the example below, a 1-node job analyzes measurements from a 16-node run.
+This runs one `hpcprof-mpi` rank on four nodes of the post-processing job, and each rank uses the 102 physical cores per node available to jobs (cores 0 and 52 are reserved for the system; see [MPI rank and thread binding](../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus)). The job that runs `hpcprof-mpi` doesn't need as many nodes as the `hpcrun` run: in the example below, a 1-node job analyzes measurements from a 16-node run.
 
 In both commands, `<path>` is the measurement directory, as for `hpcstruct`.
 
