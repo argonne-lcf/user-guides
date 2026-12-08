@@ -2,7 +2,7 @@
 description: Profile CPU and GPU applications on Aurora with HPCToolkit and analyze results remotely using HPCViewer.
 authors:
   - JaeHyuk Kwack
-last_verified: 2026-12-07
+last_verified: 2026-12-08
 ---
 
 # HPCToolkit
