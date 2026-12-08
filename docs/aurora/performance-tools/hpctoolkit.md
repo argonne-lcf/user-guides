@@ -145,16 +145,16 @@ Release 2026.1.1 is compatible with HPCServer on Aurora
 
 This example profiles [Kynema-SGF](https://github.com/kynema/kynema-sgf) (formerly AMR-Wind), an incompressible flow solver for wind turbine and wind farm simulations built on the AMReX adaptive-mesh library. It is part of the [Kynema](https://kynema.github.io/) suite (formerly ExaWind), and SGF stands for structured-grid fluid dynamics. The run is an atmospheric boundary layer (ABL) simulation on 16 Aurora nodes, with 12 MPI ranks per node, one per GPU tile. `hpcrun` samples CPU time (`-e CPUTIME`) and traces GPU operations through Level Zero at high resolution (`-e gpu=level0 -tt`). The steps below record the measurements, analyze them with `hpcstruct` and `hpcprof`, and open the resulting database in HPCViewer. The [`iprof`](iprof.md) and [`unitrace`](unitrace.md) pages profile the same application under its former name.
 
-#### Running the app with `hpcrun` on 16 nodes via a job script
-Using a job script for 16 nodes on Aurora, the following was run:
+#### Running `kynema_sgf` with `hpcrun` on 16 nodes
+The job script for the 16-node run contains these commands:
 ```bash
 module use /soft/modulefiles && module load hpctoolkit/modulepath && module load hpctoolkit
 mpiexec -n 192 --ppn 12 gpu_tile_compact.sh hpcrun -e CPUTIME -e gpu=level0 -tt ./kynema_sgf ./inputs/abl_godunov_N0016_15min_v4.inp
 ```
-The job generated `hpctoolkit-kynema_sgf-measurements-9160851.aurora`. 
+The run writes its measurements to `hpctoolkit-kynema_sgf-measurements-9160851.aurora`.
 
-#### Processing the HPCToolkit measurement on 1 node via another job script
-Using another job script with a fewer number of nodes (e.g., 1 node in this case), the following were executed to process the HPCToolkit measurement:
+#### Analyzing the measurements on 1 node
+Analysis needs fewer nodes than the run, so a separate 1-node job script processes the measurements:
 ```bash
 module use /soft/modulefiles && module load hpctoolkit/modulepath && module load hpctoolkit
 hpcstruct --gpucfg yes hpctoolkit-kynema_sgf-measurements-9160851.aurora
