@@ -129,16 +129,19 @@ This example profiles [Kynema-SGF](https://github.com/kynema/kynema-sgf) (former
 #### Running the app with `hpcrun` on 16 nodes via a job script
 Using a job script for 16 nodes on Aurora, the following was run:
 ```bash
-$ module load hpctoolkit/modulepath && module load hpctoolkit
-$ mpiexec -n 192 --ppn 12 gpu_tile_compact.sh hpcrun -e CPUTIME -e gpu=level0 -tt ./kynema_sgf ./inputs/abl_godunov_N0016_15min_v4.inp
+module load hpctoolkit/modulepath && module load hpctoolkit
+mpiexec -n 192 --ppn 12 gpu_tile_compact.sh hpcrun -e CPUTIME -e gpu=level0 -tt ./kynema_sgf ./inputs/abl_godunov_N0016_15min_v4.inp
 ```
 The job generated `hpctoolkit-kynema_sgf-measurements-9160851.aurora`. 
 
 #### Processing the HPCToolkit measurement on 1 node via another job script
 Using another job script with a fewer number of nodes (e.g., 1 node in this case), the followings were executed to process the HPCToolkit measurement:
 ```bash
-$ module load hpctoolkit/modulepath && module load hpctoolkit
-$ hpcstruct --gpucfg yes hpctoolkit-kynema_sgf-measurements-9160851.aurora
+module load hpctoolkit/modulepath && module load hpctoolkit
+hpcstruct --gpucfg yes hpctoolkit-kynema_sgf-measurements-9160851.aurora
+```
+
+``` { .output .no-copy }
 ADVICE: See the usage message for how to use a structure cache to accelerate analysis of CPU and GPU binaries
 
 INFO: Using up to 52 threads (half of 104 cpuset threads) to analyze binaries in a measurement directory
@@ -162,8 +165,13 @@ INFO: modules NOT analyzed
    end analysis of CPU binary kynema_sgf (Cache disabled by user)
    end analysis of CPU binary libur_adapter_level_zero_v2.so.0.12.0 (Cache disabled by user)
    end analysis of CPU binary libur_adapter_level_zero.so.0.12.0 (Cache disabled by user)
+```
 
-$ hpcprof hpctoolkit-kynema_sgf-measurements-9160851.aurora
+```bash
+hpcprof hpctoolkit-kynema_sgf-measurements-9160851.aurora
+```
+
+``` { .output .no-copy }
 INFO: Writing analysis results to default database hpctoolkit-kynema_sgf-measurements-9160851.aurora-database/
 WARNING: Skipping DWARF for /opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.51a9474-2bfo3u6/lib/libmpi.so.12.5.0, over threshold (124940360 > 104857600)
 WARNING: One or more traces are extremely disordered; sorting activities in affected traces to compensate.
