@@ -17,6 +17,7 @@ Everything else appears as a standalone dated entry: firmware refreshes, fabric 
 
 | Date | Update |
 | --- | --- |
+| 2026-12-07              | [Firmware update](#2026-12-07-firmware-update) |
 | 2026-09-01 → 2026-09-28 | **Major update:** [Agama 1146.78 drivers and oneAPI 2026.1.0](#major-update-2026-09) |
 | 2026-05-21 | [OS image and firmware update](#2026-05-21-os-image-and-firmware-update) |
 | 2026-02-23 → 2026-03-10 | **Major update:** [Agama 1146.40 drivers and oneAPI 2025.3.1](#major-update-2026-02) |
@@ -25,6 +26,10 @@ Everything else appears as a standalone dated entry: firmware refreshes, fabric 
 | 2025-09-08 → 2025-10-13 | **Major update:** [Agama 1146.12 drivers and oneAPI 2025.2.0](#major-update-2025-09) |
 | 2025-06-13 | [Lower memory limit on compute nodes](#2025-06-13-lower-memory-limit-on-compute-nodes-effective-2025-06-23) |
 | 2025-04-28 | **Major update:** [Agama 1099.12 drivers and oneAPI 2025.0.5](#major-update-2025-04) |
+
+## Firmware Update {#2026-12-07-firmware-update}
+
+* PVC IFWI (firmware) updated to 26WW34.5. Default PVC Frequency now 1600 Mhz, previously 1500 Mhz.
 
 ## Major update: Agama 1146.78 drivers and oneAPI 2026.1.0 (Sep 2026) { #major-update-2026-09 }
 
