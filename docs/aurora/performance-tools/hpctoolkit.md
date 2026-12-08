@@ -54,7 +54,7 @@ Use `hpcrun` with MPI on Aurora
 mpiexec -n <ranks> <other MPI args> hpcrun <hpcrun args> <application> <args>
 ```
 
-The following outlines several options for using HPCToolkit to monitor the performance of GPU operations offloaded from SYCL or OpenMP to Intel’s Level Zero runtime. On Intel GPUs, HPCToolkit’s default PC sampling period is 2^20 ns.
+The following outlines several options for using HPCToolkit to monitor the performance of GPU operations offloaded from SYCL or OpenMP to Intel’s Level Zero runtime. On Intel GPUs, HPCToolkit’s default PC sampling period is $2^{20}$ ns (about 1 ms).
 
 | `<hpcrun args>` | What is monitored |
 | :--- | :--- |
@@ -63,7 +63,7 @@ The following outlines several options for using HPCToolkit to monitor the perfo
 | `-e gpu=level0 -tt` | coarse-grain profiling and high-resolution tracing of GPU operations |
 | `-e CPUTIME -e gpu=level0 -tt` | CPU and GPU tracing in addition to profiling  |
 | `-e gpu=level0,inst=count` | coarse-grain profiling of GPU operations; fine-grain measurement within kernels using binary instrumentation to count instructions|
-| `-e gpu=level0,pc[@k]` | coarse-grain profiling of GPU operations; fine-grain profiling within GPU kernels using PC sampling every 2^k ns | 
+| `-e gpu=level0,pc[@k]` | coarse-grain profiling of GPU operations; fine-grain profiling within GPU kernels using PC sampling every $2^k$ ns | 
 
 ### `hpcstruct`: Analyze CPU and GPU binaries using multiple threads
 
