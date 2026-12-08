@@ -139,11 +139,11 @@ Release 2026.1.1 is compatible with HPCServer on Aurora
 
 ![HPCViewer configuration](images/hpctoolkit-hpcviewer-1.png "HPCViewer configuration")
 
-## Simple example
+## Example
 
 ### CPU and GPU tracing for `kynema-sgf` on Aurora
 
-This example profiles [Kynema-SGF](https://github.com/kynema/kynema-sgf) (formerly AMR-Wind), an incompressible flow solver for wind turbine and wind farm simulations built on the AMReX adaptive-mesh library. It is part of the [Kynema](https://kynema.github.io/) suite (formerly ExaWind), and SGF stands for structured-grid fluid dynamics. The run is an atmospheric boundary layer (ABL) simulation on 16 Aurora nodes, with 12 MPI ranks per node, one per GPU tile. `hpcrun` samples CPU time (`-e CPUTIME`) and traces GPU operations through Level Zero at high resolution (`-e gpu=level0 -tt`). The steps below record the measurements, analyze them with `hpcstruct` and `hpcprof`, and open the resulting database in HPCViewer. The [`iprof`](iprof.md) and [`unitrace`](unitrace.md) pages profile the same application under its former name.
+This example profiles [Kynema-SGF](https://github.com/kynema/kynema-sgf) (formerly AMR-Wind), an incompressible flow solver for wind turbine and wind farm simulations built on the AMReX adaptive-mesh library. It is part of the [Kynema](https://kynema.github.io/) suite (formerly ExaWind), and SGF stands for structured-grid fluid dynamics. The run is an atmospheric boundary layer (ABL) simulation on 16 Aurora nodes, with 12 MPI ranks per node, one per GPU tile. `hpcrun` samples CPU time (`-e CPUTIME`) and traces GPU operations through Level Zero at high resolution (`-e gpu=level0 -tt`). The steps below record the measurements, analyze them with `hpcstruct` and `hpcprof`, and open the resulting database in HPCViewer. The [`iprof`](iprof.md) and [`unitrace`](unitrace.md) pages profile the same application under its former name. It illustrates the workflow on a real application rather than a step-by-step exercise; substitute your own application and input.
 
 #### Running `kynema_sgf` with `hpcrun` on 16 nodes
 The job script for the 16-node run contains these commands:
