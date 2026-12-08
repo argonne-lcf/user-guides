@@ -44,6 +44,7 @@ swap:
   llvm: LLVM
   lmod: Lmod
   lustre: Lustre
+  macos: macOS
   mellanox: Mellanox
   miniforge: Miniforge
   mkl: MKL
@@ -53,6 +54,8 @@ swap:
   nvidia: NVIDIA
   oneapi: oneAPI
   openmp: OpenMP
+  'os x': macOS
+  osx: macOS
   overburn: Overburn
   'pass code': passcode
   'pass-code': passcode
