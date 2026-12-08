@@ -49,14 +49,16 @@ Python support: yes
 
 ### `hpcrun`: measure CPU and/or GPU activities
 
-Use `hpcrun` with MPI on Aurora
+Use `hpcrun` with MPI on Aurora by placing it between `mpiexec` and your application:
 ```bash
-mpiexec -n <ranks> <other MPI args> hpcrun <hpcrun args> <application> <args>
+mpiexec -n 24 --ppn 12 hpcrun -e gpu=level0 <path>
 ```
+
+This runs 24 MPI ranks on 2 nodes, 12 per node. Replace `<path>` with the path to your application, followed by its arguments, and `-e gpu=level0` with the `hpcrun` options for what you want to measure (see the table below). Other `mpiexec` options, and a GPU binding script such as `gpu_tile_compact.sh`, go before `hpcrun`, as in the [example below](#cpu-and-gpu-tracing-for-kynema-sgf-on-aurora).
 
 The following outlines several options for using HPCToolkit to monitor the performance of GPU operations offloaded from SYCL or OpenMP to Intel’s Level Zero runtime. On Intel GPUs, HPCToolkit’s default PC sampling period is $2^{20}$ ns (about 1 ms).
 
-| `<hpcrun args>` | What is monitored |
+| `hpcrun` options | What is monitored |
 | :--- | :--- |
 | `-e gpu=level0` | coarse-grain profiling of GPU operations runtime |
 | `-e gpu=level0 -t` | coarse-grain profiling and tracing of GPU operations |
@@ -68,8 +70,10 @@ The following outlines several options for using HPCToolkit to monitor the perfo
 ### `hpcstruct`: Analyze CPU and GPU binaries using multiple threads
 
 ```bash
-hpcstruct [--gpucfg yes] <measurement-directory>
+hpcstruct [--gpucfg yes] <path>
 ```
+
+Here `<path>` is the measurement directory that `hpcrun` created, such as `hpctoolkit-kynema_sgf-measurements-9160851.aurora` in the [example below](#cpu-and-gpu-tracing-for-kynema-sgf-on-aurora).
 
 This step enables you to:
 
@@ -89,13 +93,15 @@ This step enables you to:
 Analyze data from modest executions with multithreading (moderate scale)
 
 ```bash
-hpcprof <measurement-directory>
+hpcprof <path>
 ```
 
 Analyze data from large executions with distributed-memory parallelism + multithreading on Aurora compute nodes (large scale)
 ```bash
-mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <measurement-directory>
+mpiexec -n ${NODES} --ppn 1 --depth=128 hpcprof-mpi <path>
 ```
+
+In both commands, `<path>` is the measurement directory, as for `hpcstruct`.
 
 ### HPCViewer: graphical user interface for interactive examination of performance databases 
 
