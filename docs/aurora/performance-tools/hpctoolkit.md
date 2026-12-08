@@ -135,7 +135,7 @@ mpiexec -n 192 --ppn 12 gpu_tile_compact.sh hpcrun -e CPUTIME -e gpu=level0 -tt 
 The job generated `hpctoolkit-kynema_sgf-measurements-9160851.aurora`. 
 
 #### Processing the HPCToolkit measurement on 1 node via another job script
-Using another job script with a fewer number of nodes (e.g., 1 node in this case), the followings were executed to process the HPCToolkit measurement:
+Using another job script with a fewer number of nodes (e.g., 1 node in this case), the following were executed to process the HPCToolkit measurement:
 ```bash
 module load hpctoolkit/modulepath && module load hpctoolkit
 hpcstruct --gpucfg yes hpctoolkit-kynema_sgf-measurements-9160851.aurora
