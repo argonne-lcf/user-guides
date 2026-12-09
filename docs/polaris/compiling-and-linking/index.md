@@ -62,7 +62,7 @@ Note, while GCC and g++ may be available in the default environment, the `PrgEnv
 
 ## Additional Compilers Provided by ALCF
 
-The ALCF additionally provides compilers to enable the OpenMP and SYCL programming models for GPUs via `LLVM` as documented [here](llvm-compilers-polaris.md).
+ALCF also provides [LLVM compilers](llvm-compilers-polaris.md) for the OpenMP and SYCL programming models on GPUs.
 
 Additional documentation for using compilers is available on the respective programming model pages: [OpenMP](../programming-models/openmp-polaris.md) and [SYCL](../programming-models/sycl-polaris.md).
 
