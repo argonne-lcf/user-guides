@@ -28,10 +28,19 @@ The `spack-pe-base` module adds paths to the user's `MODULEPATH`; individual pac
 
 When a module in the Spack PE is loaded, several environment variables are updated to integrate the package into the user's environment. Additionally, the `PACKAGE_ROOT` variable is set to the path to the installation prefix of the package. For example, after loading `cmake` as above:
 
+```bash
+echo $CMAKE_ROOT
 ```
-$ echo $CMAKE_ROOT
+
+``` { .output .no-copy }
 /soft/spack/gcc/0.6.1/install/linux-sles15-x86_64/gcc-12.3.0/cmake-3.27.7-a435jtzvweeos2es6enirbxdjdqhqgdp/
-$ ls -a $CMAKE_ROOT
+```
+
+```bash
+ls -a $CMAKE_ROOT
+```
+
+``` { .output .no-copy }
 .  ..  bin  doc  share  .spack
 ```
 

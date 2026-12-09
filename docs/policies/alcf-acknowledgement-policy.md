@@ -2,7 +2,7 @@
 
 As a U.S. Department of Energy user facility dedicated to the advancement of scientific discoveries, the Argonne Leadership Computing Facility (ALCF) provides unique computing resources and expertise to a user community that is bound by certain policies designed to acknowledge and promote the work of others as well as the resources used to accomplish this work.
 
-The ALCF requests your continued compliance with the terms of your program or discretionary award, specifically with regard to acknowledgments in publications and presentations based on work done with ALCF resources. Also, please forward your accepted publication citations to [pubs@alcf.anl.gov](mailto:pubs@alcf.anl.gov).
+The ALCF requests your continued compliance with the terms of your program or discretionary award, specifically with regard to acknowledgements in publications and presentations based on work done with ALCF resources. Also, please forward your accepted publication citations to [pubs@alcf.anl.gov](mailto:pubs@alcf.anl.gov).
 
 ## AI Testbeds Publication Guidance
 
@@ -32,9 +32,9 @@ Users should acknowledge the ALCF in all publications and presentations that spe
 
 * An award of computer time was provided by the ASCR Leadership Computing Challenge (ALCC) program. This research used resources of the Argonne Leadership Computing Facility, which is a U.S. Department of Energy Office of Science User Facility operated under contract DE-AC02-06CH11357
 
-### Non-INCITE, Non-ALCC ALCF Acknowledgemt
+### Non-INCITE, Non-ALCC ALCF Acknowledgement
 
-For Directors Disretionary, Early Science Program, or other computer allocations outside of INCITE or ALCC, use the following general acknowledgement in publications and presentations:
+For Director's Discretionary, Early Science Program, or other computer allocations outside of INCITE or ALCC, use the following general acknowledgement in publications and presentations:
 
 * This research used resources of the Argonne Leadership Computing Facility, which is a U.S. Department of Energy Office of Science User Facility operated under contract DE-AC02-06CH11357.
 

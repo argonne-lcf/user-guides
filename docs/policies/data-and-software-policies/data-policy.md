@@ -112,7 +112,7 @@ The archive space is intended for offline storage of results you wish to retain 
 
 ### Disk Capacity and Retention Policies
 
-| ----                                           | `/home` | `/lus/eagle/projects`, `/eagle`, `/grand`, `/lus/flare/projects` or `/flare`  |
+| ----                                           | `/home` | `/lus/eagle/projects`, `/eagle`, `/lus/flare/projects` or `/flare`  |
 |------------------------------------------------|-------------|----------------------------------------------------------------------------------------------------------|
 | Default Quota [^1]                              | 50 GB       | 1 TB / 1 million files                                                                                   |
 | Quota Enforcement [^2]                          | hard/soft   | hard/soft                                                                                                |
@@ -125,7 +125,7 @@ The archive space is intended for offline storage of results you wish to retain 
 
 ### Tape Capacity and Retention Policies
 
-| ----                                           | `/home` | `/lus/eagle/projects`, `/eagle`, `/grand`, `/lus/flare/projects` or `/flare`  |
+| ----                                           | `/home` | `/lus/eagle/projects`, `/eagle`, `/lus/flare/projects` or `/flare`  |
 |------------------------------------------------|-------|-------------------------------------------------------------------|
 | Automatic Backup to Tape? [^6]                  | yes   | no                                                                |
 | Archived to Tape Before Deleted from Disk? [^8] | yes   | no                                                                |

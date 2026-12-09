@@ -1,0 +1,39 @@
+extends: existence
+level: warning
+message: "Wrap '%s' in backticks, unless it is already inside a code block."
+nonword: true
+scope: raw
+# The first two alternatives match fenced code blocks and inline code spans so
+# that placeholders inside them are skipped: the exception drops every match
+# with a word followed by a backtick or tilde, as code always has. Vale wraps
+# exceptions in `\b...\b`, hence the lookahead, and searches the whole page for
+# an exception that contains `\s` or a space, which is very slow. The third
+# alternative matches a bare placeholder that isn't an HTML tag.
+tokens:
+  - '(?ms:^[ \t]*(?<f>`{3,}|~{3,}).*?^[ \t]*\k<f>)|(?<c>`+)[^`\n]*?<\w+>[^`\n]*?\k<c>|<(?!(?:a|abbr|b|br|caption|center|cite|code|col|dd|del|details|div|dl|dt|em|figcaption|figure|font|h[1-6]|hr|i|iframe|img|ins|kbd|li|mark|ol|p|pre|q|s|samp|small|span|strong|sub|summary|sup|table|tbody|td|tfoot|th|thead|tr|u|ul|var)>)\w+>'
+exceptions:
+  - '(?=[^\w`~]*[`~])'
+tests:
+  - name: flags bare placeholder
+    input: "Use <username>."
+    want: |
+      1:5:alcf-style.placeholders.placeholder-backticks:Wrap '<username>' in backticks, unless it is already inside a code block.
+  - name: flags unapproved bare placeholder
+    input: "Use <my_var>."
+    want: |
+      1:5:alcf-style.placeholders.placeholder-backticks:Wrap '<my_var>' in backticks, unless it is already inside a code block.
+  - name: allows backticked placeholder
+    input: "Use `<username>`."
+    want: ''
+  - name: allows backticked unapproved placeholder
+    input: "Use `<my_var>`."
+    want: ''
+  - name: allows a placeholder inside a longer code span
+    input: "Run `ssh <username>@aurora.alcf.anl.gov` from your machine."
+    want: ''
+  - name: allows placeholders in fenced code
+    input: "```bash\nssh <username>@<hostname>\n```\n\n    ~~~text\n    <path>\n    ~~~"
+    want: ''
+  - name: allows html tags
+    input: "Line one<br>two, and <cite>a source</cite>."
+    want: ''

@@ -6,7 +6,7 @@ Full documentation for Balsam is available [online](https://balsam.readthedocs.i
 
 Balsam requires Python 3.7+. To install Balsam on Polaris, first set up a [virtual Python environment](../data-science/python.md):
 
-```shell
+```bash
 module use /soft/modulefiles
 module load conda
 conda activate base
@@ -18,7 +18,7 @@ pip install --pre balsam
 
 To use Balsam, users need an account on the Balsam server. Users can get an account by contacting the [ALCF Help Desk](mailto:support@alcf.anl.gov). Once a user has an account, they can log in and create a new site. A Balsam site is a project space for your workflow. You will be prompted to select which machine (Polaris) you are working on when creating a new site:
 
-```shell
+```bash
 balsam login
 balsam site init -n new-site new-site
 cd new-site
