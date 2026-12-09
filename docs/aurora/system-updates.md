@@ -29,7 +29,7 @@ Everything else appears as a standalone dated entry: firmware refreshes, fabric 
 
 ## Firmware Update {#2026-12-07-firmware-update}
 
-* PVC IFWI (firmware) updated to 26WW34.5. Default PVC Frequency now 1600 Mhz, previously 1500 Mhz.
+* PVC IFWI (firmware) updated to 26WW34.5. Default PVC Frequency now 1600 MHz, previously 1500 MHz.
 
 ## Major update: Agama 1146.78 drivers and oneAPI 2026.1.0 (Sep 2026) { #major-update-2026-09 }
 
