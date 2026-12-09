@@ -18,3 +18,4 @@ jobs:
           version: 3.29.0
           files: docs
           reporter: github-pr-check
+          fail_level: warning
