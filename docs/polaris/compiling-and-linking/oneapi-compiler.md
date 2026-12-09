@@ -4,7 +4,7 @@ The Intel oneAPI compiler and Codeplay plugins for NVIDIA GPUs are available on 
 
 /// note
 
-The 2023.2.1 release of the oneAPI Toolkit does not yet support oneDPL on NVIDIA devices, though oneMKL is now added from the 2023.2.1 release onwards.
+The 2023.2.1 release of the oneAPI Toolkit does not yet support oneDPL on NVIDIA devices, though oneMKL is included starting with the 2023.2.1 release.
 ///
 
 ## Components
