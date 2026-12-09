@@ -13,7 +13,7 @@ Polaris, equipped with NVIDIA A100 GPUs, leverages container-based workloads for
 Polaris uses Apptainer (formerly Singularity) for container management. Request a compute node as follows:
 
 ```bash
-qsub -I -A <project> -q debug -l select=1 -l walltime=01:00:00 -l filesystems=home:grand:eagle -l singularity_fakeroot=true # Debug queue for 1 hour
+qsub -I -A <project> -q debug -l select=1 -l walltime=01:00:00 -l filesystems=home:eagle -l singularity_fakeroot=true # Debug queue for 1 hour
 ```
 
 After connecting to the compute node, load Apptainer and necessary modules:

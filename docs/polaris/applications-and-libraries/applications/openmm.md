@@ -14,29 +14,29 @@ ALCF offers assistance with building binaries and compiling instructions for Ope
 ## Building OpenMM using Conda module
 
 1. Update environment
-    ```
-    $ module load conda/2022-07-19
+    ```bash
+    module load conda/2022-07-19
     ```
 2. Install OpenMM
-    ```
-    $ mkdir conda
-    $ conda create --prefix /path-to/conda/openmm_env
-    $ conda activate /path-to/conda/openmm_env
-    $ conda install -c conda-forge openmm cudatoolkit=11.4
-    $ conda deactivate /path-to/conda/openmm_env
+    ```bash
+    mkdir conda
+    conda create --prefix /path-to/conda/openmm_env
+    conda activate /path-to/conda/openmm_env
+    conda install -c conda-forge openmm cudatoolkit=11.4
+    conda deactivate /path-to/conda/openmm_env
     ```
 3. Validate installation: If successful, information on code version, platform types, CUDA initialization, and force error tolerance will be shown.
 
-    ```
-    $ cd /path-to/conda/openmm_env/share/openmm/examples
-    $ python -m openmm.testInstallation
+    ```bash
+    cd /path-to/conda/openmm_env/share/openmm/examples
+    python -m openmm.testInstallation
     ```
 
 4. Benchmark testing using the PBS job script below.
 
-    ```
-    $ cd /path-to/conda/openmm_env/share/openmm/examples
-    $ qsub ./submit.sh
+    ```bash
+    cd /path-to/conda/openmm_env/share/openmm/examples
+    qsub ./submit.sh
     ```
 
 ## Running OpenMM Benchmark on Polaris
@@ -61,47 +61,47 @@ python benchmark.py --platform=CUDA --test=pme --precision=mixed --seconds=30 --
 ## Building OpenMM from Source
 
 1. Update environment
-    ```
-    $ module load cudatoolkit-standalone/11.4.4
-    $ module load cray-python/3.9.12.1
+    ```bash
+    module load cudatoolkit-standalone/11.4.4
+    module load cray-python/3.9.12.1
     ```
 2. Download OpenMM
-    ```
-    $ git clone https://github.com/openmm/openmm.git
-    $ cd openmm ; mkdir build
+    ```bash
+    git clone https://github.com/openmm/openmm.git
+    cd openmm ; mkdir build
     ```
 3. Download and build Doxygen
-    ```
-    $ git clone https://github.com/doxygen/doxygen.git
-    $ cd doxygen ; cmake . ; make ; make install ; cd ../
+    ```bash
+    git clone https://github.com/doxygen/doxygen.git
+    cd doxygen ; cmake . ; make ; make install ; cd ../
     ```
 4. Download and install [SWIG](https://www.swig.org/download.html) in the OpenMM directory.
-    ```
-    $ tar xzf swig-4.0.2.tar.gz
-    $ cd swig-4.0.2
-    $ ./configure --prefix=/path-to/openmm/swig-4.0.2 ; make -j 8 ; make install
+    ```bash
+    tar xzf swig-4.0.2.tar.gz
+    cd swig-4.0.2
+    ./configure --prefix=/path-to/openmm/swig-4.0.2 ; make -j 8 ; make install
     ```
 5. Build OpenMM
-    ```
-    $ cmake -DDOXYGEN_EXECUTABLE=/path-to/openmm/doxygen/bin/doxygen \
-            -DSWIG_EXECUTABLE=/path-to/openmm/swig-4.0.2/bin/swig \
-            -DCMAKE_INSTALL_PREFIX=/path-to/openmm/build \
-            -DCUDA_HOME=/soft/compilers/cudatoolkit/cuda-11.4.4 \
-            -DCUDA_INCLUDE_DIR=/soft/compilers/cudatoolkit/cuda-11.4.4/include \
-            -DCUDA_LIB_DIR=/soft/compilers/cudatoolkit/cuda-11.4.4/lib64
-    $ make -j 8
-    $ make install
+    ```bash
+    cmake -DDOXYGEN_EXECUTABLE=/path-to/openmm/doxygen/bin/doxygen \
+          -DSWIG_EXECUTABLE=/path-to/openmm/swig-4.0.2/bin/swig \
+          -DCMAKE_INSTALL_PREFIX=/path-to/openmm/build \
+          -DCUDA_HOME=/soft/compilers/cudatoolkit/cuda-11.4.4 \
+          -DCUDA_INCLUDE_DIR=/soft/compilers/cudatoolkit/cuda-11.4.4/include \
+          -DCUDA_LIB_DIR=/soft/compilers/cudatoolkit/cuda-11.4.4/lib64
+    make -j 8
+    make install
     ```
 6. Validate installation: If successful, information on code version, platform types, CUDA initialization, and force error tolerance will be shown.
 
-    ```
-    $ cd /path-to/openmm/examples
-    $ python -m openmm.testInstallation
+    ```bash
+    cd /path-to/openmm/examples
+    python -m openmm.testInstallation
     ```
 
 7. Benchmark testing using the PBS job script above.
 
-    ```
-    $ cd /path-to/openmm/examples
-    $ qsub ./submit.sh
+    ```bash
+    cd /path-to/openmm/examples
+    qsub ./submit.sh
     ```

@@ -1,4 +1,5 @@
 ---
+last_verified: 2026-12-09
 keywords:
   - nsys
   - ncu
@@ -23,170 +24,160 @@ In addition, the baseline feature of this tool allows users to compare results w
 ## Step-by-step guide
 ### Common part on Polaris
 Build your application for Polaris, and then submit your job script to Polaris or start an interactive job mode on Polaris as follows:
+```bash
+qsub -I -l select=1 -l walltime=1:00:00 -l filesystems=home:eagle -q debug -A <project>
 ```
-$ qsub -I -l select=1 -l walltime=1:00:00 -l filesystems=home:eagle -q debug -A <project>
 
-$ module li
+Check the loaded modules and the tool versions:
 
+```bash
+module li
+nsys --version
+ncu --version
+```
+
+``` { .output .no-copy }
 Currently Loaded Modules:
-  1) nvidia/24.11        5) cray-pmi/6.1.15      9) darshan/3.4.4            13) craype-network-ofi
-  2) craype/2.7.34       6) cray-pals/1.6.1     10) xalt/3.1.4-202508192222  14) perftools-base/25.03.0
-  3) cray-dsmml/0.3.1    7) cray-libpals/1.6.1  11) PrgEnv-nvidia/8.6.0
-  4) cray-mpich/8.1.32   8) craype-x86-milan    12) libfabric/1.22.0
-  
-$ nsys --version
-NVIDIA Nsight Systems version 2024.6.1.90-246134905481v0
+  1) libfabric/2.3.1          8) cray-pals/1.8.0
+  2) craype-network-ofi       9) cray-libpals/1.8.0
+  3) perftools-base/26.03.0  10) cray-pmi/6.1.17
+  4) nvidia/25.9             11) craype-x86-milan
+  5) craype/2.7.36           12) darshan/3.5.0
+  6) cray-mpich/9.1.0        13) xalt/3.2.1-1-g67d304d4-202511121555
+  7) cray-libsci/26.03.0     14) PrgEnv-nvidia/8.7.0
 
-$ ncu --version
+NVIDIA Nsight Systems version 2025.5.1.121-255136380782v0
+
 NVIDIA (R) Nsight Compute Command Line Profiler
-Copyright (c) 2018-2024 NVIDIA Corporation
-Version 2024.3.2.0 (build 34861637) (public-release)
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.3.0.0 (build 36273991) (public-release)
 ```
 
 ### Nsight Systems
-Run your application with Nsight Systems as follows:
+Run your application with Nsight Systems as follows, replacing `./app` with your application and `report` with a name for the output files:
+```bash
+nsys profile -o report --stats=true ./app
 ```
-$ nsys profile -o {output_filename} --stats=true ./{your_application}
-```
+
+This writes `report.nsys-rep`, and with `--stats=true`, also `report.sqlite`.
 
 Run your application on multiple nodes (e.g., 2 nodes) with Nsight Systems as follows:
-```
-$ mpirun -n 8 --ppn 4 --env TMPDIR=/home/{user ID}/ nsys profile -o {output_filename}_%q{PMI_RANK} --stats=true ./{your_application}
+```bash
+mpirun -n 8 --ppn 4 --no-transfer --env TMPDIR=$HOME/ nsys profile -o report_%q{PMI_RANK} --stats=true ./app
 ```
 
+This writes one report per MPI rank, `report_0.nsys-rep` through `report_7.nsys-rep`. The `--no-transfer` option is required: by default, `mpirun` copies the executable it launches (here `nsys`) to each node, and the copy fails with "unable to find any RC file".
+
 ### Nsight Compute
-Run your application with Nsight Compute.
-```
-$ ncu --set detailed -k {kernel_name} -o {output_filename} ./{your_application}
+Run your application with Nsight Compute, replacing `my_kernel` with the name of the kernel to profile:
+```bash
+ncu --set detailed -k my_kernel -o report ./app
 ```
 
 Remark: Without -o option, Nsight Compute provides performance data as a standard output
 
 ### Post-processing the profiled data
 #### Post-processing via CLI
+```bash
+nsys stats --force-export=true report.nsys-rep
+ncu -i report.ncu-rep
 ```
-$ nsys stats {output_filename}.qdrep
-$ ncu -i {output_filename}.ncu-rep
-```
+
+`--force-export=true` regenerates `report.sqlite`; without it, `nsys stats` stops with a warning if `nsys profile --stats=true` already wrote that file.
 
 #### Post-processing on your local system via GUI
 * Install NVIDIA Nsight Systems and NVIDIA Nsight Compute after downloading both of them from the  [NVIDIA Developer Zone](https://developer.nvidia.com/).
 Remark: Local client version should be the same as or newer than NVIDIA Nsight tools on Polaris.
 
-* Download nsys output files (i.e., ending with .qdrep and . sqlite) to your local system, and then open them with NVIDIA Nsight Systems on your local system.
-* Download ncu output files (i.e., ending with .ncu-rep) to your local system, and then open them with NVIDIA Nsight Compute on your local system.
+* Download nsys output files (i.e., ending with `.nsys-rep` and `.sqlite`) to your local system, and then open them with NVIDIA Nsight Systems on your local system.
+* Download ncu output files (i.e., ending with `.ncu-rep`) to your local system, and then open them with NVIDIA Nsight Compute on your local system.
 
 ### More options for performance analysis with Nsight Systems and Nsight Compute
-```
-$ nsys --help
-$ ncu --help
+```bash
+nsys --help
+ncu --help
 ```
 
 ## A quick example
 
 ### Nsight Systems
 #### Running a stream benchmark with Nsight Systems
+From the BabelStream directory, after building its CUDA version as `cuda-stream`:
+
+```bash
+nsys profile -o report-nsys-babelstream --stats=true ./cuda-stream
 ```
-jkwack@x3008c0s13b1n0:~/BabelStream/build_polaris> nsys profile -o JKreport-nsys-BableStream --stats=true ./cuda-stream
-Warning: LBR backtrace method is not supported on this platform. DWARF backtrace method will be used.
-Collecting data...
+
+``` { .output .no-copy }
 BabelStream
-Version: 4.0
+Version: 5.0
 Implementation: CUDA
-Running kernels 100 times
+Running  Classic kernels 100 times in  Classic order
+Number of elements: 33554432
 Precision: double
-Array size: 268.4 MB (=0.3 GB)
-Total size: 805.3 MB (=0.8 GB)
+Array size: 268.4 MB
+Total size: 805.3 MB
 Using CUDA device NVIDIA A100-SXM4-40GB
-Driver: 11040
-Function    MBytes/sec  Min (sec)   Max         Average
-Copy        1368294.603 0.00039     0.00044     0.00039
-Mul         1334324.779 0.00040     0.00051     0.00041
-Add         1358476.737 0.00059     0.00060     0.00059
-Triad       1366095.332 0.00059     0.00059     0.00059
-Dot         1190200.569 0.00045     0.00047     0.00046
-Processing events...
-Saving temporary "/var/tmp/pbs.308834.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/nsys-report-f594-c524-6b4c-300a.qdstrm" file to disk...
+Driver: 13000
+Memory: DEFAULT
+Function    MB/s        Min (sec)   Max         Average
+Copy        1366615.787 0.00039     0.00040     0.00039
+Mul         1334387.791 0.00040     0.00041     0.00040
+Add         1362411.359 0.00059     0.00060     0.00059
+Triad       1370263.106 0.00059     0.00060     0.00059
+Dot         1353018.339 0.00040     0.00040     0.00040
+Collecting data...
+Generating '/var/tmp/pbs.<jobid>.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/nsys-report-20c8.qdstrm'
 
-Creating final output files...
-Processing [===============================================================100%]
-Saved report file to "/var/tmp/pbs.308834.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/nsys-report-f594-c524-6b4c-300a.qdrep"
-Exporting 7675 events: [===================================================100%]
+SKIPPED: /home/<username>/BabelStream/report-nsys-babelstream.sqlite does not contain NV Tools Extension (NVTX) data.
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
 
-Exported successfully to
-/var/tmp/pbs.308834.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov/nsys-report-f594-c524-6b4c-300a.sqlite
+ ...
 
+[5/8] Executing 'cuda_api_sum' stats report
 
-CUDA API Statistics:
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)               Name
+ --------  ---------------  ---------  ------------  ------------  ----------  ----------  -----------  ------------------------------
+     75.0      236,997,308        503     471,167.6     400,180.0       2,585     589,967     95,791.8  cudaDeviceSynchronize
+     23.5       74,270,218          3  24,756,739.3  20,632,784.0  20,546,052  33,091,382  7,218,142.6  cudaMemcpy
+      0.6        1,784,552        502       3,554.9       2,956.0       2,685     151,514      6,797.5  cudaLaunchKernel
+      0.4        1,155,287          1   1,155,287.0   1,155,287.0   1,155,287   1,155,287          0.0  cudaHostAlloc
+      0.2          725,220          3     241,740.0     237,385.0     223,920     263,915     20,350.0  cudaFree
+      0.2          630,784          1     630,784.0     630,784.0     630,784     630,784          0.0  cudaFreeHost
+      0.1          402,395          3     134,131.7     132,158.0     119,314     150,923     15,896.7  cudaMalloc
+      0.1          181,701          1     181,701.0     181,701.0     181,701     181,701          0.0  cuLibraryLoadData
+      0.0           53,422        502         106.4          91.0          80       4,949        217.0  cuKernelGetName
+      0.0            1,745          6         290.8         296.0         220         361         60.9  cuLibraryGetKernel
+      0.0              781          1         781.0         781.0         781         781          0.0  cuModuleGetLoadingMode
+      0.0              471          2         235.5         235.5         130         341        149.2  cudaGetDeviceProperties_v12000
 
- Time(%)  Total Time (ns)  Num Calls  Average (ns)  Minimum (ns)  Maximum (ns)  StdDev (ns)           Name
- -------  ---------------  ---------  ------------  ------------  ------------  ------------  ---------------------
-    41.5      197,225,738        401     491,834.8       386,695       592,751      96,647.5  cudaDeviceSynchronize
-    35.4      168,294,004          4  42,073,501.0       144,211   167,547,885  83,649,622.0  cudaMalloc
-    22.5      106,822,589        103   1,037,112.5       446,617    20,588,840   3,380,727.4  cudaMemcpy
-     0.4        1,823,597        501       3,639.9         3,166        24,125       1,228.9  cudaLaunchKernel
-     0.2        1,166,186          4     291,546.5       130,595       431,599     123,479.8  cudaFree
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
 
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                   Name
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ----------------------------------------------------------------------
+     24.9       58,238,957        100  582,389.6  582,364.0   581,372   583,516        468.9  void add_kernel<double>(const T1 *, const T1 *, T1 *, unsigned long)
+     24.7       57,876,943        100  578,769.4  578,748.0   577,884   580,124        410.0  void triad_kernel<double>(T1 *, const T1 *, const T1 *, unsigned long)
+     16.8       39,421,005        100  394,210.0  394,237.5   392,349   395,677        648.7  void mul_kernel<double>(T1 *, const T1 *, unsigned long)
+     16.7       38,982,543        100  389,825.4  389,709.5   386,589   394,397      1,693.7  void dot_kernel<double>(const T1 *, const T1 *, T1 *, unsigned long)
+     16.4       38,490,746        100  384,907.5  384,637.5   383,421   396,702      1,339.1  void copy_kernel<double>(const T1 *, T1 *, unsigned long)
+      0.4        1,042,489          2  521,244.5  521,244.5   520,669   521,820        813.9  void init_kernel<double>(T1 *, T1 *, T1 *, T1, T1, T1, unsigned long)
 
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
 
-CUDA Kernel Statistics:
+ Time (%)  Total Time (ns)  Count    Avg (ns)      Med (ns)     Min (ns)    Max (ns)   StdDev (ns)           Operation
+ --------  ---------------  -----  ------------  ------------  ----------  ----------  -----------  ----------------------------
+    100.0       73,943,775      3  24,647,925.0  20,502,290.0  20,444,370  32,997,115  7,230,668.6  [CUDA memcpy Device-to-Host]
 
- Time(%)  Total Time (ns)  Instances  Average (ns)  Minimum (ns)  Maximum (ns)  StdDev (ns)                             Name
- -------  ---------------  ---------  ------------  ------------  ------------  -----------  ----------------------------------------------------------
-    24.5       58,415,138        100     584,151.4       582,522       585,817        543.0  void add_kernel<double>(const T1 *, const T1 *, T1 *)
-    24.4       58,080,329        100     580,803.3       579,802       582,586        520.5  void triad_kernel<double>(T1 *, const T1 *, const T1 *)
-    18.3       43,602,345        100     436,023.5       430,555       445,979      2,619.5  void dot_kernel<double>(const T1 *, const T1 *, T1 *, int)
-    16.5       39,402,677        100     394,026.8       392,444       395,708        611.5  void mul_kernel<double>(T1 *, const T1 *)
-    16.1       38,393,119        100     383,931.2       382,556       396,892      1,434.1  void copy_kernel<double>(const T1 *, T1 *)
-     0.2          523,355          1     523,355.0       523,355       523,355          0.0  void init_kernel<double>(T1 *, T1 *, T1 *, T1, T1, T1)
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
 
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)           Operation
+ ----------  -----  --------  --------  --------  --------  -----------  ----------------------------
+    805.306      3   268.435   268.435   268.435   268.435        0.000  [CUDA memcpy Device-to-Host]
 
-
-CUDA Memory Operation Statistics (by time):
-
- Time(%)  Total Time (ns)  Count  Average (ns)  Minimum (ns)  Maximum (ns)  StdDev (ns)      Operation
- -------  ---------------  -----  ------------  ------------  ------------  -----------  ------------------
-   100.0       61,323,171    103     595,370.6         2,399    20,470,146  3,439,982.0  [CUDA memcpy DtoH]
-
-
-
-CUDA Memory Operation Statistics (by size):
-
- Total (MB)  Count  Average (MB)  Minimum (MB)  Maximum (MB)  StdDev (MB)      Operation
- ----------  -----  ------------  ------------  ------------  -----------  ------------------
-    805.511    103         7.820         0.002       268.435       45.361  [CUDA memcpy DtoH]
-
-
-
-Operating System Runtime API Statistics:
-
- Time(%)  Total Time (ns)  Num Calls  Average (ns)  Minimum (ns)  Maximum (ns)  StdDev (ns)        Name
- -------  ---------------  ---------  ------------  ------------  ------------  ------------  --------------
-    85.9      600,896,697         20  30,044,834.9         3,477   100,141,768  42,475,064.1  poll
-    13.5       94,610,402      1,201      78,776.4         1,002    11,348,375     402,562.6  ioctl
-     0.2        1,374,312         79      17,396.4         3,486       434,715      48,015.2  mmap64
-     0.1          877,705         51      17,209.9         1,031       748,723     104,491.6  fopen
-     0.1          741,969         12      61,830.8        17,272       256,852      64,706.5  sem_timedwait
-     0.1          529,563        120       4,413.0         1,292        20,579       2,134.3  open64
-     0.0          251,602          4      62,900.5        57,337        72,126       6,412.6  pthread_create
-     0.0           93,461         18       5,192.3         1,011        19,386       4,401.0  mmap
-     0.0           37,621         11       3,420.1         1,302        11,672       2,867.6  munmap
-     0.0           35,735          9       3,970.6         1,723         6,251       1,477.2  fgetc
-     0.0           33,533          1      33,533.0        33,533        33,533           0.0  fgets
-     0.0           26,832         13       2,064.0         1,452         3,366         542.6  write
-     0.0           21,341          5       4,268.2         1,213         9,738       3,378.3  putc
-     0.0           20,838          6       3,473.0         1,763         6,853       1,801.1  open
-     0.0           17,016         10       1,701.6         1,523         1,834          96.9  read
-     0.0           11,430          8       1,428.8         1,082         1,583         151.9  fclose
-     0.0            6,202          1       6,202.0         6,202         6,202           0.0  pipe2
-     0.0            5,961          2       2,980.5         2,254         3,707       1,027.4  socket
-     0.0            5,670          2       2,835.0         2,795         2,875          56.6  fwrite
-     0.0            5,481          1       5,481.0         5,481         5,481           0.0  connect
-     0.0            5,279          2       2,639.5         1,743         3,536       1,267.8  fread
-     0.0            1,082          1       1,082.0         1,082         1,082           0.0  bind
-
-Report file moved to "/home/jkwack/BabelStream/build_polaris/JKreport-nsys-BableStream.qdrep"
-Report file moved to "/home/jkwack/BabelStream/build_polaris/JKreport-nsys-BableStream.sqlite"
+Generated:
+	/home/<username>/BabelStream/report-nsys-babelstream.nsys-rep
+	/home/<username>/BabelStream/report-nsys-babelstream.sqlite
 ```
 
 #### Reviewing the Nsight Systems data via GUI
@@ -195,126 +186,35 @@ Report file moved to "/home/jkwack/BabelStream/build_polaris/JKreport-nsys-Bable
 
 ### Nsight Compute
 #### Running a stream benchmark with Nsight Compute for triad_kernel
+```bash
+ncu --set detailed -k triad_kernel -o report-ncu-triad-babelstream ./cuda-stream
 ```
-jkwack@x3008c0s13b1n0:~/BabelStream/build_polaris> ncu --set detailed -k triad_kernel -o JKreport-ncu_detailed-triad_kernel-BableStream ./cuda-stream
+
+``` { .output .no-copy }
 BabelStream
-Version: 4.0
+Version: 5.0
 Implementation: CUDA
-Running kernels 100 times
+Running  Classic kernels 100 times in  Classic order
+Number of elements: 33554432
 Precision: double
-Array size: 268.4 MB (=0.3 GB)
-Total size: 805.3 MB (=0.8 GB)
-==PROF== Connected to process 56600 (/home/jkwack/BabelStream/build_polaris/cuda-stream)
+Array size: 268.4 MB
+Total size: 805.3 MB
+==PROF== Connected to process 1243345 (/home/<username>/BabelStream/cuda-stream)
 Using CUDA device NVIDIA A100-SXM4-40GB
-Driver: 11040
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
-Function    MBytes/sec  Min (sec)   Max         Average
-Copy        1331076.105 0.00040     0.00042     0.00041
-Mul         1304696.608 0.00041     0.00043     0.00042
-Add         1322600.587 0.00061     0.00062     0.00061
-Triad       1327.700    0.60654     0.62352     0.61106
-Dot         850376.762  0.00063     0.00070     0.00065
-==PROF== Disconnected from process 56600
-==PROF== Report: /home/jkwack/BabelStream/build_polaris/JKreport-ncu_detailed-triad_kernel-BableStream.ncu-rep
+Driver: 13000
+Memory: DEFAULT
+==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
+==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
+==PROF== Profiling "triad_kernel": 0%....50%....100% - 18 passes
+...
+Function    MB/s        Min (sec)   Max         Average
+Copy        1228650.018 0.00044     0.00055     0.00047
+Mul         1198881.025 0.00045     0.00056     0.00049
+Add         1245730.731 0.00065     0.00068     0.00066
+Triad       674.171     1.19451     1.26594     1.20977
+Dot         950634.638  0.00056     0.00067     0.00062
+==PROF== Disconnected from process 1243345
+==PROF== Report: /home/<username>/BabelStream/report-ncu-triad-babelstream.ncu-rep
 ```
 
 #### Reviewing the Nsight Compute data via GUI
