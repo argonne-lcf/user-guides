@@ -17,32 +17,34 @@ Each table lists one system's models with their type, organization, API protocol
 Use the tables below to check each model's supported APIs, context window, input types, reasoning, and tool calling. The [ALCF Science Leaderboard](https://www.alcf.anl.gov/science-leaderboard) compares model accuracy and observed response times on scientific benchmarks, including scientific coding. Confirm that your chosen model supports your client's required API and features.
 ///
 
-/// details | Minerva (3 models)
+/// details | Minerva (4 models)
     open: True
 
 | Type | Organization | Model | API Protocols | Context Window | Input Modalities | Streaming | Reasoning | Tool Calling |
 |------|--------------|-------|---------------|----------------|------------------|-----------|-----------|--------------|
+| Chat | Amazon | ergo^RTH^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
 | Chat | Meta | muse-spark-bf16^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`, `xhigh`; default `xhigh`) | ✓ |
 | Chat | Mistral AI | mistral-large-4-nvfp4^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`; default `high`) | ✓ |
 | Chat | Thinking Machines | inkling-2-small^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
 
 ///
 
-/// details | Tara (10 models)
+/// details | Tara (11 models)
     open: True
 
 | Type | Organization | Model | API Protocols | Context Window | Input Modalities | Streaming | Reasoning | Tool Calling |
 |------|--------------|-------|---------------|----------------|------------------|-----------|-----------|--------------|
-| Chat | Google | google/gemma-4-31B-it-262k^RT^ | chat_completions, responses, messages | 262144 | text, image, video | ✓ | ✓ | ✓ |
-| Chat | Meta | muse-spark-bf16^RT^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`, `xhigh`; default `xhigh`) | ✓ |
-| Chat | Mistral AI | mistral-large-4^RT^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`; default `high`) | ✓ |
-| Chat | NVIDIA | nemotron-3-ultra^RT^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓ | ✓ |
-| Chat | NVIDIA | nemotron-35-super-vl^RT^ | chat_completions, responses, messages | 1048576 | text, image, video | ✓ | ✓ | ✓ |
-| Chat | OpenAI | openai/gpt-oss-120b^RT^ | chat_completions, messages, responses | 131072 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
-| Chat | OpenAI | openai/gpt-oss-20b^RT^ | chat_completions, messages, responses | 65536 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
-| Chat | Reflection AI | beam-1.0-fp8^RT^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓ | ✓ |
-| Chat | Thinking Machines | inkling-2-small^RT^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
-| Chat | Thinking Machines | inkling-bf16^RT^ | chat_completions, responses, messages | 1048576 | text, image, audio | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
+| Chat | Amazon | ergo^RTH^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
+| Chat | Google | google/gemma-4-31B-it-262k^RTH^ | chat_completions, responses, messages | 262144 | text, image, video | ✓ | ✓, separate | ✓ |
+| Chat | Meta | muse-spark-bf16^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`, `xhigh`; default `xhigh`) | ✓ |
+| Chat | Mistral AI | mistral-large-4^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`; default `high`) | ✓ |
+| Chat | NVIDIA | nemotron-3-ultra^RTH^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
+| Chat | NVIDIA | nemotron-35-super-vl^RTH^ | chat_completions, responses, messages | 1048576 | text, image, video | ✓ | ✓, separate | ✓ |
+| Chat | OpenAI | openai/gpt-oss-120b^RTH^ | chat_completions, messages, responses | 131072 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
+| Chat | OpenAI | openai/gpt-oss-20b^RTH^ | chat_completions, messages, responses | 65536 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
+| Chat | Reflection AI | beam-1.0-fp8^RTH^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
+| Chat | Thinking Machines | inkling-2-small^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
+| Chat | Thinking Machines | inkling-bf16^RTH^ | chat_completions, responses, messages | 1048576 | text, image, audio | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
 
 ///
 
@@ -50,26 +52,26 @@ Use the tables below to check each model's supported APIs, context window, input
 
 | Type | Organization | Model | API Protocols | Context Window | Input Modalities | Streaming | Reasoning | Tool Calling |
 |------|--------------|-------|---------------|----------------|------------------|-----------|-----------|--------------|
-| Chat | Google | gemma-4-31B-it^RTH^ | chat_completions, responses | 262144 | text, image, video | ✓ | ✓ | ✓ |
+| Chat | Google | gemma-4-31B-it^RTH^ | chat_completions, responses | 262144 | text, image, video | ✓ | ✓, separate | ✓ |
 | Chat | Mistral AI | Mistral-Large-3-675B-Instruct-2512^TH^ | chat_completions | 32768 | text | ✓ | — | ✓ |
 | Chat | OpenAI | gpt-oss-120b^RTH^ | chat_completions, responses | 131072 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
 
 ///
 
-/// details | Sophia (41 models)
+/// details | Sophia (40 models)
 
 | Type | Organization | Model | API Protocols | Context Window | Input Modalities | Streaming | Reasoning | Tool Calling |
 |------|--------------|-------|---------------|----------------|------------------|-----------|-----------|--------------|
-| Chat | Arcee AI | arcee-ai/Trinity-Large-Thinking-W4A16^RT^ | chat_completions | 131072 | text | ✓ | ✓ | ✓ |
-| Chat | Argonne | argonne/AuroraGPT-DPO-UFB-0225^B^ | chat_completions | — | text | ✓ | — | — |
-| Chat | Argonne | argonne/AuroraGPT-IT-v4-0125^B^ | chat_completions | — | text | ✓ | — | — |
-| Chat | Argonne | argonne/AuroraGPT-KTO-UFB-0325^B^ | chat_completions | — | text | ✓ | — | — |
-| Chat | Argonne | argonne/AuroraGPT-Tulu3-SFT-0125^B^ | chat_completions | — | text | ✓ | — | — |
-| Chat | AstroMLab | AstroMLab/AstroSage-70B-20251009^T^ | chat_completions | — | text | ✓ | — | ✓ |
+| Chat | Arcee AI | arcee-ai/Trinity-Large-Thinking-W4A16^RT^ | chat_completions | 131072 | text | ✓ | ✓, separate | ✓ |
+| Chat | Argonne | argonne/AuroraGPT-DPO-UFB-0225^B^ | chat_completions | 32000 | text | ✓ | — | — |
+| Chat | Argonne | argonne/AuroraGPT-IT-v4-0125^B^ | chat_completions | 32000 | text | ✓ | — | — |
+| Chat | Argonne | argonne/AuroraGPT-KTO-UFB-0325^B^ | chat_completions | 32000 | text | ✓ | — | — |
+| Chat | Argonne | argonne/AuroraGPT-Tulu3-SFT-0125^B^ | chat_completions | 32000 | text | ✓ | — | — |
+| Chat | AstroMLab | AstroMLab/AstroSage-70B-20251009^T^ | chat_completions | 16384 | text | ✓ | — | ✓ |
 | Chat | Google | google/gemma-3-27b-it^BT^ | chat_completions | 32768 | text, image | ✓ | — | ✓ |
-| Chat | Google | google/gemma-4-26B-A4B-it^RT^ | chat_completions | 262144 | text | ✓ | ✓ | ✓ |
-| Chat | Google | google/gemma-4-31B-it^RTH^ | chat_completions | 128000 | text, image, video | ✓ | ✓ | ✓ |
-| Chat | Google | google/gemma-4-E4B-it^RTH^ | chat_completions | — | text, image, video | ✓ | ✓ | ✓ |
+| Chat | Google | google/gemma-4-26B-A4B-it^RT^ | chat_completions | 262144 | text, image, video | ✓ | ✓, separate | ✓ |
+| Chat | Google | google/gemma-4-31B-it^RTH^ | chat_completions | 128000 | text, image, video | ✓ | ✓, separate | ✓ |
+| Chat | Google | google/gemma-4-E4B-it^RTH^ | chat_completions | 131072 | text, image, video | ✓ | ✓, separate | ✓ |
 | Chat | Meta | meta-llama/Llama-3.3-70B-Instruct^BT^ | chat_completions | 32768 | text | ✓ | — | ✓ |
 | Chat | Meta | meta-llama/Llama-4-Maverick-17B-128E-Instruct^T^ | chat_completions | 16384 | text, image | ✓ | — | ✓ |
 | Chat | Meta | meta-llama/Llama-4-Scout-17B-16E-Instruct^BT^ | chat_completions | 32768 | text, image | ✓ | — | ✓ |
@@ -79,10 +81,9 @@ Use the tables below to check each model's supported APIs, context window, input
 | Chat | Mistral AI | mistralai/Devstral-2-123B-Instruct-2512^T^ | chat_completions | 16384 | text | ✓ | — | ✓ |
 | Chat | Mistral AI | mistralai/Mistral-Large-Instruct-2407 | chat_completions | 16384 | text | ✓ | — | — |
 | Chat | Mistral AI | mistralai/Mixtral-8x22B-Instruct-v0.1 | chat_completions | 16384 | text | ✓ | — | — |
-| Chat | NVIDIA | mgoin/Nemotron-4-340B-Instruct-hf | chat_completions | — | text | ✓ | — | — |
-| Chat | NVIDIA | nvidia/nemotron-3-super-120b^RT^ | chat_completions | 262144 | text | ✓ | ✓ | ✓ |
+| Chat | NVIDIA | nvidia/nemotron-3-super-120b^RT^ | chat_completions | 262144 | text | ✓ | ✓, separate | ✓ |
 | Chat | OpenAI | openai/gpt-oss-120b^BRTH^ | chat_completions | 65536 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
-| Chat | OpenAI | openai/gpt-oss-20b^BRTH^ | chat_completions | — | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
+| Chat | OpenAI | openai/gpt-oss-20b^BRTH^ | chat_completions | 131072 | text | ✓ | ✓, separate (`low`, `medium`, `high`; default `medium`) | ✓ |
 | Vision | Meta | meta-llama/Llama-3.2-90B-Vision-Instruct^T^ | chat_completions | 8192 | text, image | ✓ | — | ✓ |
 | Embedding | Google | google/embeddinggemma-300m | — | — | — | — | — | — |
 | Embedding | Mistral AI | mistralai/Mistral-7B-Instruct-v0.3-embed | — | — | — | — | — | — |

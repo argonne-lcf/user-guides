@@ -28,3 +28,16 @@ cdc608c21f8f45b667acbb11afb985790491674a  # Inference endpoints agents: sh -> ba
 
 # Typo fix that should not move the page's Last Updated date
 421bee67768dcf4bbf0db5aeaf2193a1a3e82450  # AI Testbed data management: grammar fix; no instant preview on its data policy link
+
+# Style-guide passes (#1434, merged without squashing)
+2aaf2e1e56e2c81637dda124033774fa0a5cb261  # Polaris docs style review
+06d49641fa01004eb94a1ec2c731efbe248310c5  # Polaris compilers: keep module names lowercase in backticks (llvm, gcc-mixed)
+9d0eeced3b7e6bbb4f803e3df725b97e08adab55  # Polaris compilers: descriptive link text for the LLVM compilers page
+c7094658bf26334b8f9d84fe04b784e7a8dab450  # Polaris compilers: format gcc and g++ as commands
+28ea77eb162eab9c26b066edd153e28cf7000da3  # Polaris OpenMP: gcc and gfortran as command names
+f8b2b608c7cebe7e86c1ad35a681f5bf05205b67  # Polaris style pass fixes: LAMMPS duplicate paragraph, missing words in link sentences, table headers
+54b7cdd29cc6eb6a11555fac04535d6fdf263994  # Polaris style pass fixes: project placeholders, Nsight example names and fences, ParaView duplicate paragraph
+cf828cdcf20feadee229afab0877458118ee9650  # Polaris oneAPI: replace onwards
+99817771a97f91fcd30a2dfa7d64b262c8a6ce3e  # Polaris pages: split commands from sample output where prompts were removed
+c6545123f189c6b9e0f7299de8a9d648c6e4052d  # Polaris CUDA-GDB: request home:eagle, not the retired swift file system
+e2793ec7e6b6b9ceaeb3d9fb166b5ccb06df22cb  # Polaris pages: remove remaining $ prompts, split commands from sample output

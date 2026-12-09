@@ -20,10 +20,10 @@ The following build instructions can be applied to both free and licensed versio
 1. Download AmberTools24 and Amber24 from the Amber [website](https://ambermd.org/GetAmber.php). Note that they are two separate downloads. Copy the tarballs `AmberTools24.tar.bz2` and `Amber24.tar.bz2` into a home or project directory (e.g., `$HOME/Amber`).
 
 ```bash
-$ cd Amber
-$ tar -xf AmberTools24.tar.bz2
-$ tar -xf Amber24.tar.bz2
-$ cd amber24_src
+cd Amber
+tar -xf AmberTools24.tar.bz2
+tar -xf Amber24.tar.bz2
+cd amber24_src
 ```
 
 2. Download and install the [bzip2](https://sourceware.org/bzip2/downloads.html) library. Insert `-fPIC` into the `CFLAGS` variable in the Makefile and build with installation to a local directory (e.g., `make install PREFIX=$HOME/bzip2`).
