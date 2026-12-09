@@ -44,29 +44,29 @@ Version 2024.3.2.0 (build 34861637) (public-release)
 ```
 
 ### Nsight Systems
-Run your application with Nsight Systems as follows:
-```
-nsys profile -o {output_filename} --stats=true ./{your_application}
+Run your application with Nsight Systems as follows, replacing `./app` with your application and `report` with a name for the output files:
+```bash
+nsys profile -o report --stats=true ./app
 ```
 
 Run your application on multiple nodes (e.g., 2 nodes) with Nsight Systems as follows:
-```
-mpirun -n 8 --ppn 4 --env TMPDIR=/home/{user ID}/ nsys profile -o {output_filename}_%q{PMI_RANK} --stats=true ./{your_application}
+```bash
+mpirun -n 8 --ppn 4 --env TMPDIR=$HOME/ nsys profile -o report_%q{PMI_RANK} --stats=true ./app
 ```
 
 ### Nsight Compute
-Run your application with Nsight Compute.
-```
-ncu --set detailed -k {kernel_name} -o {output_filename} ./{your_application}
+Run your application with Nsight Compute, replacing `my_kernel` with the name of the kernel to profile:
+```bash
+ncu --set detailed -k my_kernel -o report ./app
 ```
 
 Remark: Without -o option, Nsight Compute provides performance data as a standard output
 
 ### Post-processing the profiled data
 #### Post-processing via CLI
-```
-nsys stats {output_filename}.qdrep
-ncu -i {output_filename}.ncu-rep
+```bash
+nsys stats report.qdrep
+ncu -i report.ncu-rep
 ```
 
 #### Post-processing on your local system via GUI
@@ -77,7 +77,7 @@ Remark: Local client version should be the same as or newer than NVIDIA Nsight t
 * Download ncu output files (i.e., ending with .ncu-rep) to your local system, and then open them with NVIDIA Nsight Compute on your local system.
 
 ### More options for performance analysis with Nsight Systems and Nsight Compute
-```
+```bash
 nsys --help
 ncu --help
 ```

@@ -116,16 +116,16 @@ $ cat submit.sh
 #PBS -l select=1:system=polaris
 #PBS -l walltime=0:30:00
 #PBS -q debug 
-#PBS -A Catalyst
+#PBS -A <project>
 #PBS -l filesystems=home:eagle
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
 # submit to the queue:
-qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A Catalyst ./submit.sh
+qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A <project> ./submit.sh
 ```
 
-In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home file systems. It will charge project Catalyst for the time.
+In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home file systems. It charges the time to your project, `<project>`.
 
 More details for setting up the job script are in [Example Job Scripts](../../running-jobs/example-job-scripts.md).
 

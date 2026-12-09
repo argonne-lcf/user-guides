@@ -196,11 +196,9 @@ Animations
 
 Glyphs are another way of visually representing data where the attributes of a graphical element are dictated by attributes of the data.
 
-All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display a bit cluttered. To filter some of these out and create 3D representations, apply a glyph filter to this data.
-
 Add the other data back into the scene. Start with the particle data.
 
-All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display rather cluttered. In order to both filter some of these out, and create 3D representations for them, we will apply the glyph filter to this data.
+All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display a bit cluttered. To filter some of these out and create 3D representations, apply a glyph filter to this data.
 
 **Note:** that the particles.000* is still visible.
 
