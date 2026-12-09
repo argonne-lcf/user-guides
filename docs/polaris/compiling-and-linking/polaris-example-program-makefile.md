@@ -80,8 +80,11 @@ CC -g -O3 -std=c++0x -acc=gpu -gpu=cc80,cuda11.0 main.cpp -o vecadd
 ```
 In this example, each MPI rank sees all four GPUs on a Polaris node and GPUs are bound to MPI ranks round-robin within the application.
 
-```console
+```bash
 mpiexec -n 4 ./vecadd
+```
+
+``` { .output .no-copy }
 # of devices= 4
 Using single-precision
 
@@ -104,8 +107,11 @@ CC -o vecadd -g -O3 -std=c++0x  -I${NVIDIA_PATH}/cuda/include main.o -L${NVIDIA_
 ```
 
 This simple example can be run on a Polaris compute node as follows.
-```console
+```bash
 ./vecadd
+```
+
+``` { .output .no-copy }
 Running on GPU!
 Using single-precision
 
@@ -128,8 +134,11 @@ CC -g -O3 -std=c++0x -mp=gpu -gpu=cc80,cuda11.0 -c main.cpp -o vecadd
 ```
 
 Similar to the OpenACC example above, this code binds MPI ranks to GPUs in a round-robin fashion. 
-```
+```bash
 mpiexec -n 4 ./vecadd
+```
+
+``` { .output .no-copy }
 # of devices= 4
 Rank 0 running on GPU 0!
 Rank 1 running on GPU 1!

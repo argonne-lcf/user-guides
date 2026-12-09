@@ -29,6 +29,9 @@ This installation of TensorFlow was built from source, and the CUDA libraries it
 
 ```bash
 echo $CUDA_HOME
+```
+
+``` { .output .no-copy }
 /soft/compilers/cudatoolkit/cuda-13.0.3/
 ```
 

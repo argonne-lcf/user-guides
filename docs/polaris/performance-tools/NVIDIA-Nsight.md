@@ -23,21 +23,27 @@ In addition, the baseline feature of this tool allows users to compare results w
 ## Step-by-step guide
 ### Common part on Polaris
 Build your application for Polaris, and then submit your job script to Polaris or start an interactive job mode on Polaris as follows:
-```
+```bash
 qsub -I -l select=1 -l walltime=1:00:00 -l filesystems=home:eagle -q debug -A <project>
+```
 
+Check the loaded modules and the tool versions:
+
+```bash
 module li
+nsys --version
+ncu --version
+```
 
+``` { .output .no-copy }
 Currently Loaded Modules:
   1) nvidia/24.11        5) cray-pmi/6.1.15      9) darshan/3.4.4            13) craype-network-ofi
   2) craype/2.7.34       6) cray-pals/1.6.1     10) xalt/3.1.4-202508192222  14) perftools-base/25.03.0
   3) cray-dsmml/0.3.1    7) cray-libpals/1.6.1  11) PrgEnv-nvidia/8.6.0
   4) cray-mpich/8.1.32   8) craype-x86-milan    12) libfabric/1.22.0
-  
-nsys --version
+
 NVIDIA Nsight Systems version 2024.6.1.90-246134905481v0
 
-ncu --version
 NVIDIA (R) Nsight Compute Command Line Profiler
 Copyright (c) 2018-2024 NVIDIA Corporation
 Version 2024.3.2.0 (build 34861637) (public-release)

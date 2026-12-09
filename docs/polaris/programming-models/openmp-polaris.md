@@ -110,8 +110,7 @@ ftn -fopenmp hello.F90
 
 To run, you can execute the produced executable or use mpiexec in a job script, and then submit the script to the Polaris queue, like:
 
-```
-$ cat submit.sh
+```bash linenums="1" title="submit.sh"
 #!/bin/sh
 #PBS -l select=1:system=polaris
 #PBS -l walltime=0:30:00
@@ -121,7 +120,11 @@ $ cat submit.sh
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
-# submit to the queue:
+```
+
+Submit it to the queue:
+
+```bash
 qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A <project> ./submit.sh
 ```
 
