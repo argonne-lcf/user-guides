@@ -7,10 +7,14 @@ jobs:
   vale:
     name: runner / vale
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
     steps:
       - uses: actions/checkout@v6
       - uses: vale-cli/vale-action@v3
         with:
           version: 3.29.0
           files: docs
-          reporter: github-pr-annotations
+          reporter: github-pr-check
