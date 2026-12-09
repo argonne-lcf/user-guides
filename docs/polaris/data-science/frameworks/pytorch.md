@@ -29,7 +29,10 @@ Then, you can load PyTorch in `python` as usual (below showing results from the 
 This installation of PyTorch was built from source, and the CUDA libraries it uses are found via the `CUDA_HOME` environment variable (below showing results from the `conda/2026-10-01` module):
 
 ```bash
-$ echo $CUDA_HOME
+echo $CUDA_HOME
+```
+
+``` { .output .no-copy }
 /soft/compilers/cudatoolkit/cuda-13.0.3/
 ```
 
@@ -73,7 +76,7 @@ DeepSpeed is also available and usable on Polaris. For more information, please 
 
 ## PyTorch `DataLoader` and multi-node Horovod
 
-For best performance, it is crucial to enable multiple workers in the data loader to avoid compute and I/O overlap and concurrent loading of the dataset. This can be set by tuning the "num_workers" parameter in ```DataLoader``` (see https://pytorch.org/docs/stable/data.html). According to our experience, generally, one can set 4 or 8 for best performance. Due to the total number of CPU cores available on a node, the maximum number of workers one can choose is 16. It is always best to tune this value and find the optimal setup for your own application.
+For best performance, it is crucial to enable multiple workers in the data loader to avoid compute and I/O overlap and concurrent loading of the dataset. This can be set by tuning the `num_workers` parameter in ```DataLoader``` (see https://pytorch.org/docs/stable/data.html). According to our experience, generally, one can set 4 or 8 for best performance. Due to the total number of CPU cores available on a node, the maximum number of workers one can choose is 16. It is always best to tune this value and find the optimal setup for your own application.
 
 Aside from this, one also has to make sure that the worker threads spread over different CPU cores. To do this, one has to specify the CPU binding to be `depth` and choose a depth value larger than ```num_workers``` through the following flag in the ```mpiexec``` command:
 

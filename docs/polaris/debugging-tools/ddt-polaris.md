@@ -1,6 +1,6 @@
 # Debugging on Polaris with DDT
 
-We have licenses for a parallel debugger, Linaro DDT on Polaris. This is not a tutorial on DDT; for that, you should use Linaro's documentation, such as the documentation bundled with their client programs. Here we provide specific information on using DDT interactively in the GUI client-server mode on Polaris.
+ALCF provides licenses for a parallel debugger, Linaro DDT on Polaris. This is not a tutorial on DDT; for that, you should use Linaro's documentation, such as the documentation bundled with their client programs. Here we provide specific information on using DDT interactively in the GUI client-server mode on Polaris.
 
 ## Client
 
@@ -22,7 +22,7 @@ Click the Add button on the Configure Remote Connections screen:
 
 Create a configuration named "Polaris", and set it up like this example, replacing "username" with your actual ALCF login name:
 
-![Configuration example for polaris](images/ddt_configure_polaris.png "Configuration example for polaris")
+![Configuration example for Polaris](images/ddt_configure_polaris.png "Configuration example for Polaris")
 
 
 You may want to test the configuration. To do that, click the Test Remote Launch button. If you see a login prompt like the following example, use your usual ALCF one-time passcode:
@@ -47,7 +47,7 @@ export FORGE_DEBUGGER_WRAPPER=./set_affinity_gpu_polaris.sh
 ddt --np=8 --connect --mpi="Cray PALS" --mpiargs="-l --ppn 4 --cpu-bind depth -envall" ./a.out
 ```
 
-Or you may simply prepend `ddt --connect` to your application's MPI command line as follows:
+Or prepend `ddt --connect` to your application's MPI command line as follows:
 
 ```bash
 ddt --connect mpirun -n 8 --ppn 4 --cpu-bind depth ./set_affinity_gpu_polaris.sh ./a.out

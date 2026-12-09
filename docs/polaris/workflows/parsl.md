@@ -4,7 +4,7 @@
 > 
 > -- <cite>Parsl Documentation</cite>
 
-For many applications, managing an ensemble of jobs into a workflow is a critical step that can easily become a performance bottleneck. Many tools exist to address this, of which `parsl` is just one. On this page, we'll highlight some of the key pieces of information about `parsl` that are relevant to Polaris. Parsl is also [extensively documented](https://parsl.readthedocs.io/en/stable/), has a dedicated Slack channel, and a large community of users and developers beyond ALCF. We encourage you to engage with the `parsl` community for support with `parsl`-specific questions, and for Polaris-specific questions or problems, please contact [support@alcf.anl.gov](mailto:support@alcf.anl.gov).
+For many applications, managing an ensemble of jobs into a workflow is a critical step that can become a performance bottleneck. Many tools exist to address this, of which `parsl` is one. This page highlights key pieces of information about `parsl` that are relevant to Polaris. Parsl is also [extensively documented](https://parsl.readthedocs.io/en/stable/), has a dedicated Slack channel, and a large community of users and developers beyond ALCF. We encourage you to engage with the `parsl` community for support with `parsl`-specific questions, and for Polaris-specific questions or problems, please contact [support@alcf.anl.gov](mailto:support@alcf.anl.gov).
 
 ## Getting Parsl on Polaris
 

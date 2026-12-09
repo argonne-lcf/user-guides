@@ -1,4 +1,5 @@
 ---
+last_verified: 2026-12-09
 keywords:
   - nsys
   - ncu
@@ -23,63 +24,78 @@ In addition, the baseline feature of this tool allows users to compare results w
 ## Step-by-step guide
 ### Common part on Polaris
 Build your application for Polaris, and then submit your job script to Polaris or start an interactive job mode on Polaris as follows:
+```bash
+qsub -I -l select=1 -l walltime=1:00:00 -l filesystems=home:eagle -q debug -A <project>
 ```
-$ qsub -I -l select=1 -l walltime=1:00:00 -l filesystems=home:eagle -q debug -A <project>
 
-$ module li
+Check the loaded modules and the tool versions:
 
+```bash
+module li
+nsys --version
+ncu --version
+```
+
+``` { .output .no-copy }
 Currently Loaded Modules:
-  1) nvidia/24.11        5) cray-pmi/6.1.15      9) darshan/3.4.4            13) craype-network-ofi
-  2) craype/2.7.34       6) cray-pals/1.6.1     10) xalt/3.1.4-202508192222  14) perftools-base/25.03.0
-  3) cray-dsmml/0.3.1    7) cray-libpals/1.6.1  11) PrgEnv-nvidia/8.6.0
-  4) cray-mpich/8.1.32   8) craype-x86-milan    12) libfabric/1.22.0
-  
-$ nsys --version
-NVIDIA Nsight Systems version 2024.6.1.90-246134905481v0
+  1) libfabric/2.3.1          8) cray-pals/1.8.0
+  2) craype-network-ofi       9) cray-libpals/1.8.0
+  3) perftools-base/26.03.0  10) cray-pmi/6.1.17
+  4) nvidia/25.9             11) craype-x86-milan
+  5) craype/2.7.36           12) darshan/3.5.0
+  6) cray-mpich/9.1.0        13) xalt/3.2.1-1-g67d304d4-202511121555
+  7) cray-libsci/26.03.0     14) PrgEnv-nvidia/8.7.0
 
-$ ncu --version
+NVIDIA Nsight Systems version 2025.5.1.121-255136380782v0
+
 NVIDIA (R) Nsight Compute Command Line Profiler
-Copyright (c) 2018-2024 NVIDIA Corporation
-Version 2024.3.2.0 (build 34861637) (public-release)
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.3.0.0 (build 36273991) (public-release)
 ```
 
 ### Nsight Systems
-Run your application with Nsight Systems as follows:
+Run your application with Nsight Systems as follows, replacing `./app` with your application and `report` with a name for the output files:
+```bash
+nsys profile -o report --stats=true ./app
 ```
-$ nsys profile -o {output_filename} --stats=true ./{your_application}
-```
+
+This writes `report.nsys-rep`, and with `--stats=true`, also `report.sqlite`.
 
 Run your application on multiple nodes (e.g., 2 nodes) with Nsight Systems as follows:
-```
-$ mpirun -n 8 --ppn 4 --env TMPDIR=/home/{user ID}/ nsys profile -o {output_filename}_%q{PMI_RANK} --stats=true ./{your_application}
+```bash
+mpirun -n 8 --ppn 4 --no-transfer --env TMPDIR=$HOME/ nsys profile -o report_%q{PMI_RANK} --stats=true ./app
 ```
 
+This writes one report per MPI rank, `report_0.nsys-rep` through `report_7.nsys-rep`. The `--no-transfer` option is required: by default, `mpirun` copies the executable it launches (here `nsys`) to each node, and the copy fails with "unable to find any RC file".
+
 ### Nsight Compute
-Run your application with Nsight Compute.
-```
-$ ncu --set detailed -k {kernel_name} -o {output_filename} ./{your_application}
+Run your application with Nsight Compute, replacing `my_kernel` with the name of the kernel to profile:
+```bash
+ncu --set detailed -k my_kernel -o report ./app
 ```
 
 Remark: Without -o option, Nsight Compute provides performance data as a standard output
 
 ### Post-processing the profiled data
 #### Post-processing via CLI
+```bash
+nsys stats --force-export=true report.nsys-rep
+ncu -i report.ncu-rep
 ```
-$ nsys stats {output_filename}.qdrep
-$ ncu -i {output_filename}.ncu-rep
-```
+
+`--force-export=true` regenerates `report.sqlite`; without it, `nsys stats` stops with a warning if `nsys profile --stats=true` already wrote that file.
 
 #### Post-processing on your local system via GUI
 * Install NVIDIA Nsight Systems and NVIDIA Nsight Compute after downloading both of them from the  [NVIDIA Developer Zone](https://developer.nvidia.com/).
 Remark: Local client version should be the same as or newer than NVIDIA Nsight tools on Polaris.
 
-* Download nsys output files (i.e., ending with .qdrep and . sqlite) to your local system, and then open them with NVIDIA Nsight Systems on your local system.
-* Download ncu output files (i.e., ending with .ncu-rep) to your local system, and then open them with NVIDIA Nsight Compute on your local system.
+* Download nsys output files (i.e., ending with `.nsys-rep` and `.sqlite`) to your local system, and then open them with NVIDIA Nsight Systems on your local system.
+* Download ncu output files (i.e., ending with `.ncu-rep`) to your local system, and then open them with NVIDIA Nsight Compute on your local system.
 
 ### More options for performance analysis with Nsight Systems and Nsight Compute
-```
-$ nsys --help
-$ ncu --help
+```bash
+nsys --help
+ncu --help
 ```
 
 ## A quick example

@@ -50,7 +50,7 @@ A list of home institutions that have master agreements in place is located on t
 ### ALCF User Agreement for INCITE, ALCC, and ADSP
 **Note:** This does not apply to Director's Discretionary awards.
 
-Every project team member who requests an ALCF account must sign and return an acknowledgment form, stating that they agree to the terms in the user agreement.
+Every project team member who requests an ALCF account must sign and return an acknowledgement form, stating that they agree to the terms in the user agreement.
 
 The form is located at: [https://www.alcf.anl.gov/files/Acknowledgement_Form.pdf](https://www.alcf.anl.gov/files/Acknowledgement_Form.pdf). Please print, sign, scan, and email it to [accounts@alcf.anl.gov](mailto:accounts@alcf.anl.gov).
 
@@ -121,7 +121,7 @@ Please be aware that we will periodically monitor, and could potentially adjust,
 ### Allocation Overburn Policy
 Please see this page for overburn/overuse eligibility for INCITE projects that have exhausted their allocation in the first 11 months of its allocation year: [Allocation Overburn](../../policies/queue-scheduling/index.md#incitealcc-overburn-policy)
 
-### Acknowledgment In Publications
+### Acknowledgement In Publications
 Please follow the guidelines provided on the [ALCF Acknowledgement Policy page](../../policies/alcf-acknowledgement-policy.md) to properly acknowledge the use of ALCF resources in all of your publications, both online and print.
 
 ## Useful Allocation and Quota Commands

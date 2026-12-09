@@ -124,7 +124,7 @@ The triggering user is defined as the user account who caused the CI/CD pipeline
 
     3. Copy/Paste your SSH public key into the large text box under the word Key.
 
-        * On Linux, Unix, and OSX-based systems using OpenSSH, your SSH public key is commonly found at `~/.ssh/id_rsa.pub`. If using Windows, you will need to consult your application's documentation on the location of your public key.
+        * On Linux, Unix, and macOS systems using OpenSSH, your SSH public key is commonly found at `~/.ssh/id_rsa.pub`. If using Windows, you will need to consult your application's documentation on the location of your public key.
         * Give it a descriptive title such as where the key resides; by default, it will extract the name from the end of the public key if possible.
 
     4. Click the `Add Key` button. The button is disabled until you paste a key.

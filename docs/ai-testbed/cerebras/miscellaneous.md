@@ -27,7 +27,7 @@ The tutorial covers how to:
 A Grafana dashboard provides support for visualizing, querying, and exploring the CS3 system’s metrics and enables to access system logs and traces.
 See the Cerebras documentation for the [ML User Dashboard](https://training-docs.cerebras.ai/cluster-monitoring/cerebras-job-scheduling-and-monitoring/cluster-monitoring-with-grafana#ml-user-dashboard)
 
-Here is a summary (tested to work on Ubuntu and MacOS)<br>
+Here is a summary (tested to work on Ubuntu and macOS)<br>
 
 On your work machine with a web browser, e.g. your laptop,<br>
 edit /etc/hosts, using your editor of choice

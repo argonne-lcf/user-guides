@@ -101,7 +101,7 @@ The GroqFlow `proof_points` models use 1, 2 or 4 chips.
 
 
 
-If your `~/.bashrc` initializes conda, an alternative to copying the conda initilization script into your execution scripts is to comment out this section in your "~/.bashrc":
+If your `~/.bashrc` initializes conda, an alternative to copying the conda initialization script into your execution scripts is to comment out this section in your "~/.bashrc":
 ```bash
 # If not running interactively, don't do anything
 case $- in

@@ -111,7 +111,7 @@ Then open the following URL in your web browser:  `http://localhost:8008/sdk-gui
 
 ## SDK with Appliance Mode
 
-Appliance Mode enables running code directly on the Cerebras Wafer-Scale Cluster. In addition to the containerized Singularity build of the Cerebras SDK, the SDK also supports operations on Cerebras Wafer-Scale Clusters running in appliance mode. Please note that the compilation is performed on the worker/management node, hence there might not be enough resourses while compiling a model along with other jobs running. For more information on differences between the simulator code and changes needed to run on appliance, refer to [Appliance Mode](https://sdk.cerebras.net/appliance-mode).
+Appliance Mode enables running code directly on the Cerebras Wafer-Scale Cluster. In addition to the containerized Singularity build of the Cerebras SDK, the SDK also supports operations on Cerebras Wafer-Scale Clusters running in appliance mode. Please note that the compilation is performed on the worker/management node, hence there might not be enough resources while compiling a model along with other jobs running. For more information on differences between the simulator code and changes needed to run on appliance, refer to [Appliance Mode](https://sdk.cerebras.net/appliance-mode).
 
 ### Setup
 
@@ -194,7 +194,7 @@ CSL compiler produced no messages. Compilation successful.
 ```
 ///
 
-The only difference between CS-3 and simuator run is the `fabric_dims`. It should be set to minimum required for simulatored runs.
+The only difference between CS-3 and simulator run is the `fabric_dims`. It should be set to minimum required for simulator runs.
 Above script generates `artifact.json` which is used by the `appliance_run.py` script.
 
 #### Run Code

@@ -52,7 +52,7 @@ With all of the default settings, you should see something like this
 
 ## 2. Select which data to view
 
-Let's start by looking at the continuum.000\* data. This is an unstructured mesh that has velocity and count (density) values.
+Look at the continuum.000\* data. This is an unstructured mesh that has velocity and count (density) values.
 
 - Hide other data sets using the Eyeball icon next to their names in the Pipeline Browser.
   - Black = visible, Grey = hidden
@@ -103,7 +103,7 @@ Data Representation
 - In the Object Inspector make sure the Properties tab is selected.
 - Scroll down to seeds, and change Seed Type to Line Source.
 - Click the Y Axis button to set the seed line to run along the Y axis.
-- The default Resolution is set to 100. This will make things a bit cluttered, especially when we start adding in the other data, so let's reduce this to 25.
+- The default Resolution is set to 100. This will make things a bit cluttered, especially when adding in the other data, so reduce this to 25.
 - Click the Apply button.
 
 ![Generate Streamlines](images/img-07.jpg){ width="700" }
@@ -113,11 +113,11 @@ Generate Streamlines
 
 ## 6. Streamlines as Tubes
 
-The streamlines are just that, lines. We can use the Tubes filter to represent them as 3D objects, rather than just lines.
+The streamlines are lines. Use the Tubes filter to represent them as 3D objects, rather than just lines.
 
 - With StreamTracer1 selected in the Pipeline Browser, from the main menu select: Filters->Alphabetical->Tube.
 - In the Object Inspector make sure the Properties tab is selected.
-- The default value for the Radius is a bit too large for this data, let's set that value to 0.
+- The default value for the Radius is a bit too large for this data; set that value to 0.
 - Click the Apply button.
 - Notice that the StreamLine1 object has automatically been hidden.
 - There are many different ways to color these tubes.
@@ -131,12 +131,12 @@ Streamlines as Tubes
 
 ## 7. Cutting Planes (Slices)
 
-Now let's add some cutting planes, or slices, to see what the cross-section of the continuum data looks like.
+Add some cutting planes, or slices, to see what the cross-section of the continuum data looks like.
 
 - Again, be sure that the ```continuum.000* data``` is selected in the Pipeline Browser.
 - Filters->Alphabetical->Slice or Click on the Slice icon from the menu bar.
 - In the Object Inspector make sure the Properties tab is selected.
-- At the bottom of the Object Inspector is a section titled Slice Offset Values. Here we can generate values for multiple slices to be made.
+- At the bottom of the Object Inspector is a section titled Slice Offset Values. Generate values for multiple slices.
 - First click the Delete All button to remove initial values.
 - Next, click the New Range button. This will bring up an Add Range dialog box.
 - Set the number of Steps to 7. Click OK.
@@ -151,7 +151,7 @@ Cutting Planes (Slices)
 
 ## 8. Data Representation: Opacity
 
-Even with the continuum data represented as wireframe, there is still considerable occlusion of the interior structures. In order to further reduce this occlusion by the wireframe, we can make it more transparent.
+Even with the continuum data represented as wireframe, there is still considerable occlusion of the interior structures. To further reduce this occlusion by the wireframe, make it more transparent.
 
 - Again, be sure that the ```continuum.000* data``` is selected in the Pipeline Browser.
 - In the Object Inspector make sure the Display tab is selected.
@@ -165,9 +165,9 @@ Data Representation: Opacity
 
 ## 9. Animating Simulation Data
 
-Since our data has multiple time steps, we can easily animate through them to see how the data changes over time.
+Since our data has multiple time steps, animate through them to see how the data changes over time.
 
-- Simply click the Play button on the animation bar at the top of the GUI.
+- Click the Play button on the animation bar at the top of the GUI.
 - Pause to make it stop.
 - Loop: With this button toggled on, animation will repeat until stopped.
 
@@ -196,11 +196,9 @@ Animations
 
 Glyphs are another way of visually representing data where the attributes of a graphical element are dictated by attributes of the data.
 
-All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display a bit cluttered. In order to both filter some of these out, and create 3D representations for them, let's apply a glyph filter to this data.
+Add the other data back into the scene. Start with the particle data.
 
-Now let's add some of our other data back into the scene. Let's start with the particle data.
-
-All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display rather cluttered. In order to both filter some of these out, and create 3D representations for them, we will apply the glyph filter to this data.
+All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display a bit cluttered. To filter some of these out and create 3D representations, apply a glyph filter to this data.
 
 **Note:** that the particles.000* is still visible.
 
@@ -216,8 +214,8 @@ All of the particles are displayed as red points in the graphics window. There a
 - Mask Points: Checked.
 - Random Mode: Unchecked.
 - Click the Apply button.
-- Since our goal was to unclutter the display, let's hide the particles.000* by toggling them off, by clicking on the Eye icon next to it in the Pipeline Browser.
-- Let's also switch to the Display tab in the Object Inspector, with Glyph1 selected, and change the Color by value to GlyphVector. Since the GlyphVector value is based on the velocity, we can Edit Color Map... and choose the same Blue to Red Rainbow preset that we previously chose for velocity.
+- To unclutter the display, hide the particles.000* by toggling them off, by clicking on the Eye icon next to it in the Pipeline Browser.
+- Switch to the Display tab in the Object Inspector, with Glyph1 selected, and change the Color by value to GlyphVector. Since the GlyphVector value is based on the velocity, we can Edit Color Map... and choose the same Blue to Red Rainbow preset that we previously chose for velocity.
 
 ![Particles as Glyphs](images/img-13.jpg){ width="700" }
 /// caption
@@ -226,7 +224,7 @@ Particles as Glyphs
 
 ## 12. Enter: Red Blood Cells
 
-Now let's add in both of the other data sets, which are polygonal meshes that make up Red Blood Cells (RBCs).
+Add both of the other data sets, which are polygonal meshes that make up Red Blood Cells (RBCs).
 
 These two data sets are essentially the same kind of data, so we can apply the same filters and make the same types of representation changes to each of them. However, some of the RBCs are marked by the simulation that generated them as healthy (rbc.000*) and some of them are marked as diseased (bad_rbc.000*).
 

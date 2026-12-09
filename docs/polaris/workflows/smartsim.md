@@ -73,7 +73,7 @@ pip install -e .
 cd ..
 ```
 
-To use SmartSim in the future, simply source the following environment. Note that the Torch libraries need to be prepended to `LD_LIBRARY_PATH`:
+To use SmartSim in the future, source the following environment. Note that the Torch libraries need to be prepended to `LD_LIBRARY_PATH`:
 ```
 module use /soft/modulefiles
 module load conda/2024-04-29

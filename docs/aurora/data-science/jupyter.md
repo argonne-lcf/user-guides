@@ -118,7 +118,7 @@ You need a job running on Aurora to launch JupyterLab on a compute node. Below i
 1. **SSH to the Compute Node**:
    From the login node:
    ```bash
-   ssh <compute_node_hostname>
+   ssh <hostname>
    ```
 
 2. **Activate the Environment**:
@@ -135,7 +135,7 @@ You need a job running on Aurora to launch JupyterLab on a compute node. Below i
 1. **Tunnel from Compute Node to Local Machine**:
    On your local machine, run:
    ```bash
-   ssh -L 9999:127.0.0.1:9999 -J <username>@aurora.alcf.anl.gov <username>@<compute_node_hostname>
+   ssh -L 9999:127.0.0.1:9999 -J <username>@aurora.alcf.anl.gov <username>@<hostname>
    ```
    Please note that the `-J` option is used to specify the jump host, which is the Aurora login node.
    Replace `9999` with another port if it is unavailable.

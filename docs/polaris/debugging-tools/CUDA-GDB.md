@@ -16,10 +16,17 @@ Using this line to compile the CUDA application `foo.cu`:
 
 ### Running CUDA-GDB on Polaris compute nodes
 Start an interactive job mode on Polaris with the following command:
-```console
-$ qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=swift
+```bash
+qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=home:eagle
+```
 
-$ cuda-gdb --version
+Check the version:
+
+```bash
+cuda-gdb --version
+```
+
+``` { .output .no-copy }
 exec: /opt/nvidia/hpc_sdk/Linux_x86_64/25.5/cuda/12.9/bin/cuda-gdb-minimal --version
 NVIDIA (R) cuda-gdb 12.9
 Portions Copyright (C) 2007-2025 NVIDIA Corporation
@@ -28,8 +35,12 @@ Copyright (C) 2023 Free Software Foundation, Inc.
 License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
+```
 
-$ cuda-gdb foo
+Then run your application under the debugger:
+
+```bash
+cuda-gdb foo
 ```
 
 ## Example
@@ -38,7 +49,7 @@ This example uses the CUDA STREAM benchmark in the [BabelStream](https://github.
 ```console title="Clone repository and start interactive job"
 user@polaris-login-02:~> git clone https://github.com/UoB-HPC/BabelStream.git
 
-user@polaris-login-02:~> qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=swift
+user@polaris-login-02:~> qsub -A <project> -q debug -I -l select=1,walltime=0:60:00,filesystems=home:eagle
 qsub: waiting for job 308834.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov to start
 qsub: job 308834.polaris-pbs-01.hsn.cm.polaris.alcf.anl.gov ready
 

@@ -35,9 +35,9 @@ module load spack-pe-base cmake
 module load cray-fftw
 ```
 
-## Building with KOKKOS package on Polaris 
+## Building with Kokkos package on Polaris 
 
-Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the KOKKOS package for GPU acceleration.
+Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the Kokkos package for GPU acceleration.
 
 ```bash linenums="1"
 BASE=/path_to_lammps/
@@ -77,7 +77,7 @@ Compilation on the Polaris login nodes should be restricted to 4 processes so as
 
 ## Building with GPU package on Polaris 
 
-Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the KOKKOS package for GPU acceleration.
+Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the GPU package for GPU acceleration.
 
 ```bash linenums="1"
 BASE=/path_to_lammps/
@@ -114,7 +114,7 @@ Compilation on the Polaris login nodes should be restricted to 4 processes so as
 
 ## Running jobs on Polaris
 
-An example submission script for running a 64-node KOKKOS-enabled LAMMPS executable is below as an example using the Lennard-Jones benchmark input `lammps/bench/in.lj`. Additional information on LAMMPS application flags and options is described on the LAMMPS website.
+An example submission script for running a 64-node Kokkos-enabled LAMMPS executable is below as an example using the Lennard-Jones benchmark input `lammps/bench/in.lj`. Additional information on LAMMPS application flags and options is described on the LAMMPS website.
 
 ```bash linenums="1"
 #!/bin/bash -l

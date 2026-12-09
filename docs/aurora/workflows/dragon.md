@@ -6,7 +6,7 @@ Dragon has a Python API and a C/c++ API.  The Python API is an extension of Pyth
 
 Dragon allows parallel process launching, including PMI enabled processes for MPI applications, with fine-grained control of CPU/GPU affinity.  Dragon also has a distributed data layer or distributed dictionary that allows for in-memory data sharing between processes on different nodes.
 
-Please see the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo for examples on how to use `dragon` on our system, or refer to Dragon's [Introduction in their documenation](https://dragonhpc.github.io/dragon/doc/_build/html/start.html) for a larger set of examples and tutorials.
+Please see the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo for examples on how to use `dragon` on our system, or refer to Dragon's [Introduction in their documentation](https://dragonhpc.github.io/dragon/doc/_build/html/start.html) for a larger set of examples and tutorials.
 
 ## Installation
 
