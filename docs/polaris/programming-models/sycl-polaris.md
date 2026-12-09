@@ -381,7 +381,7 @@ The user would need to provide paths to the math libraries as shown below. Also,
 Environment variables `MKLROOT` is defined with the `oneapi` module & `AOCL_ROOT` is defined with the `aocl` module.
 Note: Please pay attention to the linker options for AOCL & oneMath libraries.
 ```bash
-$ clang++ -std=c++17 -sycl-std=2020 -O3 -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend --cuda-gpu-arch=sm_80 -L$AOCL_ROOT/lib -lblis -L$MKLROOT/lib -lonemath sycl_onemath_gemm.cpp -o sycl_onemath_gemm.out
+clang++ -std=c++17 -sycl-std=2020 -O3 -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend --cuda-gpu-arch=sm_80 -L$AOCL_ROOT/lib -lblis -L$MKLROOT/lib -lonemath sycl_onemath_gemm.cpp -o sycl_onemath_gemm.out
 ```
 
 ## Further documentation

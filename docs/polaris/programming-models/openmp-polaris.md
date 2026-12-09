@@ -134,8 +134,7 @@ More details for setting up the job script are in [Example Job Scripts](../../ru
 
 ## Example
 
-```
-$ cat hello.cpp
+```cpp linenums="1" title="hello.cpp"
 #include <stdio.h>
 #include <omp.h>
 
@@ -152,8 +151,9 @@ int main(int argc, char** argv) {
   }
   return 0;
 }
+```
 
-$ cat hello.F90
+```fortran linenums="1" title="hello.F90"
 program main
   use omp_lib
   implicit none
@@ -176,16 +176,31 @@ program main
   endif
 
 end program main
+```
 
-$ # To compile
-$ CC -mp=gpu -gpu=cc80 hello.cpp -o c_test
-$ ftn -mp=gpu -gpu=cc80 hello.F90 -o f_test
+Compile:
 
-$ # To run 
-$ mpiexec -n 1 ./c_test
+```bash
+CC -mp=gpu -gpu=cc80 hello.cpp -o c_test
+ftn -mp=gpu -gpu=cc80 hello.F90 -o f_test
+```
+
+Run:
+
+```bash
+mpiexec -n 1 ./c_test
+```
+
+``` { .output .no-copy }
 Number of devices: 4
 Hello world from accelerator.
-$ mpiexec -n 1 ./f_test
+```
+
+```bash
+mpiexec -n 1 ./f_test
+```
+
+``` { .output .no-copy }
  Number of devices:            4
  Hello world from accelerator
 ```

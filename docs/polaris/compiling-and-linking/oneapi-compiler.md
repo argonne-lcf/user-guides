@@ -45,14 +45,14 @@ Found CUDA installation: /opt/nvidia/hpc_sdk/Linux_x86_64/21.9/cuda/11.4, versio
 
 The library should select the GPU by default, but the selection of the GPUs can be forced via the ONEAPI_DEVICE_SELECTOR.
 
-```
-$ ONEAPI_DEVICE_SELECTOR=cuda:gpu ./a.out
+```bash
+ONEAPI_DEVICE_SELECTOR=cuda:gpu ./a.out
 ```
 
 or a specific GPU.
 
-```
-$ ONEAPI_DEVICE_SELECTOR=cuda:gpu:3 ./a.out
+```bash
+ONEAPI_DEVICE_SELECTOR=cuda:gpu:3 ./a.out
 ```
 
 ## sycl-ls

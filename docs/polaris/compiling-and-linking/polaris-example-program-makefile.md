@@ -49,8 +49,11 @@ CC -g -O3 -std=c++0x -cuda main.cpp -o vecadd
 
 The `craype-accel-nvidia80` module in the default environment will add the `-gpu` compiler flag for `nvhpc` compilers along with appropriate include directories and libraries. It is left to the user to provide an additional flag to the `nvhpc` compilers to select the target GPU programming model. In this case, `-cuda` is used to indicate compilation of CUDA code. The application can then be launched within a batch job submission script or as follows on one of the compute nodes.
 
-```console
-$ ./vecadd 
+```bash
+./vecadd
+```
+
+``` { .output .no-copy }
 # of devices= 4
   [0] Platform[ Nvidia ] Type[ GPU ] Device[ NVIDIA A100-SXM4-40GB ]
   [1] Platform[ Nvidia ] Type[ GPU ] Device[ NVIDIA A100-SXM4-40GB ]
