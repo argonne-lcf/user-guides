@@ -22,7 +22,7 @@ Use the tables below to check each model's supported APIs, context window, input
 
 | Type | Organization | Model | API Protocols | Context Window | Input Modalities | Streaming | Reasoning | Tool Calling |
 |------|--------------|-------|---------------|----------------|------------------|-----------|-----------|--------------|
-| Chat | Amazon | ergo^RT^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
+| Chat | Amazon | ergo^RTH^ | chat_completions, responses, messages | 1048576 | text | ✓ | ✓, separate | ✓ |
 | Chat | Meta | muse-spark-bf16^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`, `xhigh`; default `xhigh`) | ✓ |
 | Chat | Mistral AI | mistral-large-4-nvfp4^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`low`, `medium`, `high`; default `high`) | ✓ |
 | Chat | Thinking Machines | inkling-2-small^RTH^ | chat_completions, responses, messages | 1048576 | text, image | ✓ | ✓, separate (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`; default `high`) | ✓ |
