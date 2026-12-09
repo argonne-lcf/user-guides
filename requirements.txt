@@ -1,6 +1,6 @@
 # Zensical natively implements the theme and the plugins used here (search,
 # minify, meta, tags, social, redirects, exclude); no MkDocs packages needed.
-zensical>=0.0.69
+zensical>=0.1.6
 pymdown-extensions>=12.1
 pre-commit
 vale==3.29.0.0
