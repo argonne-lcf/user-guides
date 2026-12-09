@@ -24,10 +24,10 @@ You will use these settings when establishing the connection.
 
 ## Launching the ParaView server on Polaris
 
-You can launch an interactive session on Polaris compute nodes with the following command (adjust parameters as needed to match your allocation, desired number of nodes, queue, walltime, and filesystems):
+You can launch an interactive session on Polaris compute nodes with the following command (adjust parameters as needed to match your allocation, desired number of nodes, queue, walltime, and file systems):
 
-```shell
-qsub -l walltime=01:00:00 -l select=2 -A yourallocation -q debug -I -l filesystems=home:eagle
+```bash
+qsub -l walltime=01:00:00 -l select=2 -A <project> -q debug -I -l filesystems=home:eagle
 ```
 
 When the job starts, you will receive a prompt on your head node like this:
