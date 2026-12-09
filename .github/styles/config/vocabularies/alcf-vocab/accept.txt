@@ -21,6 +21,7 @@ chipStar
 Clusterbank
 CMake
 Codee
+Codeplay
 conda/Miniforge
 coredump
 corefile
@@ -228,6 +229,7 @@ vLLM
 VTune
 (?i)wallclock
 (?i)walltime
+(?i)wireframe(s)?
 workdir
 Xeon
 XPUs

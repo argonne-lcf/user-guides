@@ -108,18 +108,27 @@ x3202c0s31b0n0: AssertionError: Micro batch size per gpu: 0 has to be greater th
 ```
 you can modify the `#!json "train_batch_size": 16` variable in the provided `ds_config.json` to the (total) number of available GPUs, and explicitly set `#!json "gradient_accumulation_steps": 1`, as shown below.
 ```bash
-$ export NHOSTS=$(wc -l < "${PBS_NODEFILE}")
-$ export NGPU_PER_HOST=$(nvidia-smi -L | wc -l)
-$ export NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
-$ echo $NHOSTS $NGPU_PER_HOST $NGPUS
+export NHOSTS=$(wc -l < "${PBS_NODEFILE}")
+export NGPU_PER_HOST=$(nvidia-smi -L | wc -l)
+export NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
+echo $NHOSTS $NGPU_PER_HOST $NGPUS
+```
+
+``` { .output .no-copy }
 24 4 96
-$ # replace "train_batch_size" with $NGPUS in ds_config.json
-$ # and write to `ds_config-polaris.json`
-$ sed \
+```
+
+```bash
+# replace "train_batch_size" with $NGPUS in ds_config.json
+# and write to `ds_config-polaris.json`
+sed \
     "s/$(cat ds_config.json| grep batch | cut -d ':' -f 2)/ ${NGPUS},/" \
     ds_config.json \
     > ds_config-polaris.json
-$ cat ds_config-polaris.json
+cat ds_config-polaris.json
+```
+
+``` { .output .no-copy }
 {
     "train_batch_size": 96,
     "gradient_accumulation_steps": 1,

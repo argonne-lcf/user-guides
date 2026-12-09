@@ -1,10 +1,10 @@
 # oneAPI Compilers and Support
 
-The Intel oneAPI compiler and Codeplay plugins for Nvidia GPUs are available on Polaris. The oneAPI compilers are not enabled under the Cray Programming Environment system but can be used separately. Two oneAPI variants are provided, the first being a "release" version based on Intel's officially released oneAPI toolkit. [Intel Release Notes](https://www.intel.com/content/www/us/en/developer/articles/release-notes/intel-oneapi-toolkit-release-notes.html)
+The Intel oneAPI compiler and Codeplay plugins for NVIDIA GPUs are available on Polaris. The oneAPI compilers are not enabled under the Cray Programming Environment system but can be used separately. Two oneAPI variants are provided, the first being a "release" version based on Intel's officially released oneAPI toolkit. [Intel Release Notes](https://www.intel.com/content/www/us/en/developer/articles/release-notes/intel-oneapi-toolkit-release-notes.html)
 
 /// note
 
-The 2023.2.1 release of the oneAPI Toolkit does not yet support oneDPL on Nvidia devices, though oneMKL is now added from the 2023.2.1 release onwards.
+The 2023.2.1 release of the oneAPI Toolkit does not yet support oneDPL on NVIDIA devices, though oneMKL is included starting with the 2023.2.1 release.
 ///
 
 ## Components
@@ -20,7 +20,7 @@ The other variant is a build from the open-source. This variant will be more up-
 
 ## Compile and Link
 
-oneAPI uses the clang (or icx/icpx wrapper) for compiling and linking for the Nvidia A100 SM80 architecture.
+oneAPI uses the clang (or icx/icpx wrapper) for compiling and linking for the NVIDIA A100 SM80 architecture.
 
 ```
 module load oneapi/release
@@ -45,14 +45,14 @@ Found CUDA installation: /opt/nvidia/hpc_sdk/Linux_x86_64/21.9/cuda/11.4, versio
 
 The library should select the GPU by default, but the selection of the GPUs can be forced via the ONEAPI_DEVICE_SELECTOR.
 
-```
-$ ONEAPI_DEVICE_SELECTOR=cuda:gpu ./a.out
+```bash
+ONEAPI_DEVICE_SELECTOR=cuda:gpu ./a.out
 ```
 
 or a specific GPU.
 
-```
-$ ONEAPI_DEVICE_SELECTOR=cuda:gpu:3 ./a.out
+```bash
+ONEAPI_DEVICE_SELECTOR=cuda:gpu:3 ./a.out
 ```
 
 ## sycl-ls

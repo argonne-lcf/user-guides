@@ -48,7 +48,7 @@ To switch from `PrgEnv-nvidia` to `PrgEnv-gnu`, you can run:
 module switch PrgEnv-nvidia PrgEnv-gnu
 ```
 
-The gcc/gfortran on Polaris was not built with GPU support.
+`gcc` and `gfortran` on Polaris weren't built with GPU support.
 
 ### Using `PrgEnv-cray`
 
@@ -110,29 +110,31 @@ ftn -fopenmp hello.F90
 
 To run, you can execute the produced executable or use mpiexec in a job script, and then submit the script to the Polaris queue, like:
 
-```
-$ cat submit.sh
+```bash linenums="1" title="submit.sh"
 #!/bin/sh
 #PBS -l select=1:system=polaris
 #PBS -l walltime=0:30:00
 #PBS -q debug 
-#PBS -A Catalyst
+#PBS -A <project>
 #PBS -l filesystems=home:eagle
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
-$ # submit to the queue:
-$ qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A Catalyst ./submit.sh
 ```
 
-In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home filesystems. It will charge project Catalyst for the time.
+Submit it to the queue:
+
+```bash
+qsub -l select=1:system=polaris -l walltime=0:30:00 -l filesystems=home:eagle -q debug -A <project> ./submit.sh
+```
+
+In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the debug queue on Polaris, requesting 30 minutes and the eagle and home file systems. It charges the time to your project, `<project>`.
 
 More details for setting up the job script are in [Example Job Scripts](../../running-jobs/example-job-scripts.md).
 
 ## Example
 
-```
-$ cat hello.cpp
+```cpp linenums="1" title="hello.cpp"
 #include <stdio.h>
 #include <omp.h>
 
@@ -149,8 +151,9 @@ int main(int argc, char** argv) {
   }
   return 0;
 }
+```
 
-$ cat hello.F90
+```fortran linenums="1" title="hello.F90"
 program main
   use omp_lib
   implicit none
@@ -173,16 +176,31 @@ program main
   endif
 
 end program main
+```
 
-$ # To compile
-$ CC -mp=gpu -gpu=cc80 hello.cpp -o c_test
-$ ftn -mp=gpu -gpu=cc80 hello.F90 -o f_test
+Compile:
 
-$ # To run 
-$ mpiexec -n 1 ./c_test
+```bash
+CC -mp=gpu -gpu=cc80 hello.cpp -o c_test
+ftn -mp=gpu -gpu=cc80 hello.F90 -o f_test
+```
+
+Run:
+
+```bash
+mpiexec -n 1 ./c_test
+```
+
+``` { .output .no-copy }
 Number of devices: 4
 Hello world from accelerator.
-$ mpiexec -n 1 ./f_test
+```
+
+```bash
+mpiexec -n 1 ./f_test
+```
+
+``` { .output .no-copy }
  Number of devices:            4
  Hello world from accelerator
 ```

@@ -6,7 +6,7 @@ Most build systems for GPU applications do not require the use a GPU to compile 
 
 ### Home File System
 
-It is helpful to realize that there is a single `HOME` filesystem for users that can be accessed from the login and compute nodes of each production resource at ALCF. Thus, users should be mindful of modifications to their environments (e.g., `.bashrc`) that may cause issues to arise due to differences between the systems.
+It is helpful to realize that there is a single `HOME` file system for users that can be accessed from the login and compute nodes of each production resource at ALCF. Thus, users should be mindful of modifications to their environments (e.g., `.bashrc`) that may cause issues to arise due to differences between the systems.
 
 ## Cray Programming Environment
 
@@ -58,11 +58,11 @@ The compilers invoked by the Cray MPI wrappers are listed for each programming e
 | PrgEnv-nvidia         | nvc | nvc++ | nvfortran |
 | PrgEnv-gnu           | gcc | g++   | gfortran  |
 
-Note, while gcc and g++ may be available in the default environment, the `PrgEnv-gnu` module is needed to provide gfortran.
+Note, while `gcc` and `g++` may be available in the default environment, the `PrgEnv-gnu` module is needed to provide gfortran.
 
 ## Additional Compilers Provided by ALCF
 
-The ALCF additionally provides compilers to enable the OpenMP and SYCL programming models for GPUs via `LLVM` as documented [here](llvm-compilers-polaris.md).
+ALCF also provides [LLVM compilers](llvm-compilers-polaris.md) for the OpenMP and SYCL programming models on GPUs.
 
 Additional documentation for using compilers is available on the respective programming model pages: [OpenMP](../programming-models/openmp-polaris.md) and [SYCL](../programming-models/sycl-polaris.md).
 
