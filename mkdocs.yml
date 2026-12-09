@@ -253,19 +253,18 @@ plugins:
       # ignore unquoted og:image meta tags from the social plugin.
       htmlmin_opts:
         remove_optional_attribute_quotes: false
-  # Disabled: privacy isn't implemented in Zensical yet (planned).
   # Vendors external assets (e.g. the unpkg tablesort scripts) at build time so
   # pages make no third-party requests at runtime.
-  #- privacy:
-  #    assets_exclude:
-  #      # MathJax loads font/component files relative to its own script path;
-  #      # vendoring only the bundle would 404 on output/chtml/fonts/*. The
-  #      # bundle URL is now only in javascripts/mathjax.js, which privacy
-  #      # doesn't rewrite; this guards against it being re-added here.
-  #      - cdn.jsdelivr.net/npm/mathjax@3/*
-  #      # Adobe Fonts' terms require serving kits from Adobe; no self-hosting.
-  #      - use.typekit.net/*
-  #      - p.typekit.net/*
+  - privacy:
+      assets_exclude:
+        # MathJax loads font/component files relative to its own script path;
+        # vendoring only the bundle would 404 on output/chtml/fonts/*. The
+        # bundle URL is now only in javascripts/mathjax.js, which privacy
+        # doesn't rewrite; this guards against it being re-added here.
+        - cdn.jsdelivr.net/npm/mathjax@3/*
+        # Adobe Fonts' terms require serving kits from Adobe; no self-hosting.
+        - use.typekit.net/*
+        - p.typekit.net/*
   # Applies each folder's .meta.yml front matter to every page in that folder
   # and below (lists are appended, page values win for scalars). Runs before
   # social and tags, which read the merged front matter.
@@ -329,12 +328,15 @@ plugins:
   - social:
       enabled: !ENV [SOCIAL_CARDS, CI, false]
       cards_layout: alcf
-  # Disabled: group isn't supported and optimize is still in progress in Zensical.
-  # optimize needs the pngquant binary, so run it only in CI (CI=true there).
-  #- group:
-  #    enabled: !ENV [CI, false]
-  #    plugins:
-  #      - optimize
+  # Compresses images. Needs the pngquant binary, so it runs only in CI
+  # (CI=true there). Zensical doesn't support the group plugin, so optimize's
+  # own enabled option does what group did under MkDocs.
+  - optimize:
+      enabled: !ENV [CI, false]
+      # JPEGs named .png: pngquant rejects them, which fails the Zensical build.
+      optimize_exclude:
+        - polaris/visualization/images/img-10.png
+        - polaris/visualization/images/img-12.png
   # Replaces MkDocs' exclude_docs and draft_docs, which Zensical doesn't
   # support. `*` also matches "/"; `**/` matches any depth, including none.
   - exclude:
