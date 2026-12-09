@@ -622,8 +622,8 @@ icon = "fontawesome/brands/facebook"
 link = "https://www.facebook.com/argonne.lcf/"
 
 # Not supported by Zensical: MkDocs hooks (hooks/*.py; each file's docstring
-# says what it does), and the privacy, group, optimize, and
-# git-revision-date-localized plugins. Without the plugin and
+# says what it does) and the group plugin. git-revision-date-localized is
+# supported since Zensical 0.1.3 but not configured here. Without the plugin and
 # hooks/page_history.py, pages show no Created or Last Updated dates or
 # contributors; without hooks/page_metadata.py, there's no page-metadata.json
 # for the page status dashboard or `make check-verified`.
@@ -639,6 +639,20 @@ minify_html = true
 # Keep attribute quotes: some link-preview crawlers (e.g. WhatsApp)
 # ignore unquoted og:image meta tags from the social plugin.
 htmlmin_opts.remove_optional_attribute_quotes = false
+
+# Vendors external assets (e.g. the unpkg tablesort scripts) at build time so
+# pages make no third-party requests at runtime.
+[project.plugins.privacy]
+assets_exclude = [
+  # MathJax loads font/component files relative to its own script path;
+  # vendoring only the bundle would 404 on output/chtml/fonts/*. The bundle URL
+  # is now only in javascripts/mathjax.js, which privacy doesn't rewrite; this
+  # guards against it being re-added here.
+  "cdn.jsdelivr.net/npm/mathjax@3/*",
+  # Adobe Fonts' terms require serving kits from Adobe; no self-hosting.
+  "use.typekit.net/*",
+  "p.typekit.net/*",
+]
 
 # Applies each folder's .meta.yml front matter to every page in that folder
 # and below (lists are appended, page values win for scalars). Runs before
@@ -705,6 +719,16 @@ tags_allowed = [
 # is in layouts/alcf.yml.
 [project.plugins.social]
 cards_layout = "alcf"
+
+# Compresses images. Always on, like social, since there's no !ENV to limit it
+# to CI, so local builds need the pngquant binary (brew install pngquant).
+# Results cache in .cache/plugin/optimize, so only the first build is slow.
+[project.plugins.optimize]
+# JPEGs named .png: pngquant rejects them, which fails the build.
+optimize_exclude = [
+  "polaris/visualization/images/img-10.png",
+  "polaris/visualization/images/img-12.png",
+]
 
 # Replaces MkDocs' exclude_docs and draft_docs. `*` also matches "/"; `**/`
 # matches any depth, including none.
