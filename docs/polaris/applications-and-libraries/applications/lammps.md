@@ -77,8 +77,7 @@ Compilation on the Polaris login nodes should be restricted to 4 processes so as
 
 ## Building with GPU package on Polaris 
 
-Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the Kokkos package for GPU acceleration.
-Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the KOKKOS package for GPU acceleration.
+Users are encouraged to use CMake to build LAMMPS using the GNU host compilers. An example helper script is provided where CMake is used to build LAMMPS using the GPU package for GPU acceleration.
 
 ```bash linenums="1"
 BASE=/path_to_lammps/

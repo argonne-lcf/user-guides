@@ -6,7 +6,7 @@ description: "Polaris hardware: 560 HPE Apollo nodes, each with one AMD EPYC Mil
 Polaris is a 560-node HPE Apollo 6500 Gen 10+ based system. Each node has a single 2.8 GHz AMD EPYC Milan 7543P 32-core CPU with 512 GB of DDR4 RAM, four NVIDIA A100 GPUs connected via NVLink, a pair of local 1.6TB SSDs in RAID0 for user use, and a pair of Slingshot 11 network adapters. There are two nodes per chassis, seven chassis per rack, and 40 racks for a total of 560 nodes. More detailed specifications are as follows:
 
 ## Polaris Compute Nodes
-| Polaris COMPUTE | DESCRIPTION | PER NODE | AGGREGATE |
+| POLARIS COMPUTE | DESCRIPTION | PER NODE | AGGREGATE |
 |-----------------|-------------|----------|-----------|
 | Processor (Note 1) | 2.8 GHz 7543P | 1 | 560 |
 | Cores/Threads | AMD Zen 3 (Milan) | 32/64 | 17,920/35,840 |
@@ -62,7 +62,7 @@ There are four login nodes available to users for editing code, building code, s
 
 All users share the same login nodes, so please be courteous and respectful of your fellow users. For example, please do not run computationally or I/O intensive pre- or post-processing on the logins and keep the parallelism of your builds to a reasonable level.
 
-| Polaris LOGIN | DESCRIPTION | PER NODE | AGGREGATE |
+| POLARIS LOGIN | DESCRIPTION | PER NODE | AGGREGATE |
 |---------------|-------------|----------|-----------|
 | Processor (Note 1) | 2.0 GHz 7713 | 2 | 12 |
 | Cores/Threads | AMD Zen 3 (Milan) | 128/256 | 768/1,536 |
@@ -79,4 +79,4 @@ There are 50 gateway nodes. These nodes are not user-accessible but are used tra
 
 ## Storage
 
-Polaris has access to the ALCF global file systems. Details on storage can be found our [file systems & storage page](../data-management/filesystem-and-storage/index.md).
+Polaris has access to the ALCF global file systems. For details on storage, see the [file systems & storage page](../data-management/filesystem-and-storage/index.md).
