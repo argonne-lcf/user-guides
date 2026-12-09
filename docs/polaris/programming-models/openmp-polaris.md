@@ -48,7 +48,7 @@ To switch from `PrgEnv-nvidia` to `PrgEnv-gnu`, you can run:
 module switch PrgEnv-nvidia PrgEnv-gnu
 ```
 
-The GCC/gfortran on Polaris was not built with GPU support.
+`gcc` and `gfortran` on Polaris weren't built with GPU support.
 
 ### Using `PrgEnv-cray`
 
