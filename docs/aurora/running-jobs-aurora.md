@@ -29,9 +29,9 @@ There are four production queues you can target in your qsub (`-q <queue>`):
 | large           | 2000     | 10,624[^1] | 5 min    | 24 hrs   |                                                                                                                                                                                                                                                                       |
 | backfill-small  | 256      | 1024       | 5 min    | 12 hrs   | Low priority, negative project balance                                                                                                                                                                                                                                |
 | backfill-medium | 1025     | 1999       | 5 min    | 18 hrs   | Low priority, negative project balance.                                                                                                                                                                                                                               |
-| backfill-large  | 2000     | 10,624[^1] | 5 min    | 24 hrs   | Low priority, negative project balance; theoretical max; stable max nodecount may vary; see [pbsnodes](../running-jobs/index.md#pbsnodes) and [pbs-tui](https://github.com/saforem2/pbs-tui) for current nodecount. |
+| backfill-large  | 2000     | 10,624[^1] | 5 min    | 24 hrs   | Low priority, negative project balance; theoretical max; stable max nodecount may vary; see [pbsnodes](../running-jobs/working-with-pbs.md#pbsnodes) and [pbs-tui](https://github.com/saforem2/pbs-tui) for current nodecount. |
 
-[^1]: Theoretical max node count. The stable max node count may vary; see [pbsnodes](../running-jobs/index.md#pbsnodes) and [pbs-tui](https://github.com/saforem2/pbs-tui) for current node count.
+[^1]: Theoretical max node count. The stable max node count may vary; see [pbsnodes](../running-jobs/working-with-pbs.md#pbsnodes) and [pbs-tui](https://github.com/saforem2/pbs-tui) for current node count.
 
 /// warning
 
@@ -74,7 +74,7 @@ Recommended PBSPro options follow.
 #PBS -q <queue>
 ```
 
-More information on the PBS options above, as well as other PBS options, can be found [here](../running-jobs/index.md).
+More information on the PBS options above, as well as other PBS options, can be found in [Working with PBS](../running-jobs/working-with-pbs.md#qsub).
 
 ## Working around node failures
 
@@ -126,7 +126,7 @@ This includes, for example, settings to select different optional sub-algorithms
 
 ## Running MPI+OpenMP+SYCL Applications
 
-A simple MPI+OpenMP+SYCL code snippet (hello_affinity_aurora.out) will be used to clarify the mappings between MPI ranks, CPU logical processors, OpenMP threads, GPU visiblity and GPU-affinity mappings.
+A simple MPI+OpenMP+SYCL code snippet (hello_affinity_aurora.out) will be used to clarify the mappings between MPI ranks, CPU logical processors, OpenMP threads, GPU visibility and GPU-affinity mappings.
 
 ```c++ linenums="1"
 #include <stdlib.h>
@@ -300,7 +300,7 @@ Each node on Aurora has 2 sockets, each with 1 CPU and 3 PVC GPUs. Each CPU has 
 
 A visual representation of node in Aurora is shown below. Each socket is represented by a large blue bubble. Inside, each CPU is represented by a red bubble. Inside of CPU, the white boxes represent the physical cores, and the two grey squares in each tile represent the two logical processors. Each GPU is represented by a large white box, with two grey boxes inside to represent the two tiles. As mentioned in the warning above, the cores 0 and 52 are reserved for the OS, and so are crossed out in red.
 
-![Aurore node](images/aurora_node_simple.png){ width="1000" }
+![Aurora node](images/aurora_node_simple.png){ width="1000" }
 /// caption
 Simplified representation of Aurora node
 ///
@@ -375,7 +375,7 @@ MPI 003 - OMP 001 - HWT 4 (Running on: 004) - Node x4707c0s1b0n0 - RT_GPU_ID 0,1
 - `OMP_NUM_THREADS=2` launches two threads per MPI rank
 - `OMP_PLACES=threads` says to bind the OpenMP threads to logical processors
 
-This is the same as explictly using the `--cpu-bind=list` argument. Each MPI rank is bound to the logical processors that are listed between `:`. Between :, the logical processors to bind to are listed in a comma-separated manner. So here, rank 0 is bound to logical processors 1 and 2, rank 2 to logical processors 3 and 4. `OMP_PLACES=threads` then binds the specific threads to the logical processors in the list.
+This is the same as explicitly using the `--cpu-bind=list` argument. Each MPI rank is bound to the logical processors that are listed between `:`. Between :, the logical processors to bind to are listed in a comma-separated manner. So here, rank 0 is bound to logical processors 1 and 2, rank 2 to logical processors 3 and 4. `OMP_PLACES=threads` then binds the specific threads to the logical processors in the list.
 
 ```bash
 $ OMP_PLACES=threads OMP_NUM_THREADS=2 mpiexec -n 4 -ppn 2 --cpu-bind=list:1,2:3,4 ./hello_affinity_aurora.out | sort
@@ -414,7 +414,7 @@ Example 3 Mapping
 
 #### Example 4: 1 node, 12 ranks/node
 
-This setup is a common case for applications: 12 ranks/node, where each rank will offload to one of the 12 GPU tiles. Note that explicit list binding to logical processors is needed here to avoid binding a MPI rank to a logical core on different socket than the GPU it might be targetting (as would happen if cpu_bind=depth was used).
+This setup is a common case for applications: 12 ranks/node, where each rank will offload to one of the 12 GPU tiles. Note that explicit list binding to logical processors is needed here to avoid binding a MPI rank to a logical core on different socket than the GPU it might be targeting (as would happen if cpu_bind=depth was used).
 
 ```bash
 $ export OMP_NUM_THREADS=1
@@ -518,7 +518,7 @@ exec "$@"
 Caution: This will narrow the affinity mask down and generate PyTorch warnings. If you want to avoid that, don't use this binding script and do the binding manually inside your apps. 
 More information on `ZE_FLAT_DEVICE_HIERARCHY` can be found in [Intel's online documentation](https://www.intel.com/content/www/us/en/developer/articles/technical/flattening-gpu-tile-hierarchy.html).
 
-If an application prefers to bind MPI ranks to entire GPU devices rather than individual tiles, the `gpu_dev_compact.sh` script (also available in your default path) can be used. Binding to a full device instead of a tile is refered to as "Implicit Scaling". Users with different MPI-GPU affinity needs, such as assigning multiple GPUs/tiles per MPI rank, are encouraged to modify a local copy of `gpu_tile_compact.sh` (`which gpu_tile_compact.sh` will show the location of the script) to suit their needs.
+If an application prefers to bind MPI ranks to entire GPU devices rather than individual tiles, the `gpu_dev_compact.sh` script (also available in your default path) can be used. Binding to a full device instead of a tile is referred to as "Implicit Scaling". Users with different MPI-GPU affinity needs, such as assigning multiple GPUs/tiles per MPI rank, are encouraged to modify a local copy of `gpu_tile_compact.sh` (`which gpu_tile_compact.sh` will show the location of the script) to suit their needs.
 
 ##### Example 1: (Explicit Scaling) 1 node, 12 ranks/node, 1 thread/rank, 1 rank/GPU-tile
 This example below shows a common mapping of MPI ranks to cores and GPUs.
@@ -760,9 +760,9 @@ export ftp_proxy="http://proxy.alcf.anl.gov:3128"
 In the future, though we don't have a timeline on this because it depends on future features in slingshot and internal software development, we intend to have public IP addresses be a schedulable resource.  For instance, if only your head node needed public access your select statement might looks something like: `-l select=1:pubnet=True+63`.
 
 ## Controlling Where Your Job Runs
-If you wish to have your job run on specific nodes form your select like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>...` . Obviously, that gets tedious for large jobs.
+If you wish to have your job run on specific nodes form your select like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>...` . Obviously, that gets tedious for large jobs.
 
-If you want to control the location of a few nodes, for example 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<node name1>+1:vnode=<node name2>+62:system=foo`.
+If you want to control the location of a few nodes, for example 2 out of 64, but the rest don't matter, you can do something like this: `-l select=1:vnode=<hostname>+1:vnode=<hostname>+62:system=foo`.
 
 <!--
 ## Network: Rack and Dragonfly Group Mappings
@@ -824,7 +824,7 @@ resources_available.tier1 = x4000c0
 To check if a specific node is available:
 
 ```console
-> pbsnodes -Sv <node>
+> pbsnodes -Sv <hostname>
 ```
 
 Another useful shell function for querying the compute node IDs and statuses available in a given `at_queue` (use `lustre_scaling`) and (optionally) matching status type `{free, job-exclusive, down}`:

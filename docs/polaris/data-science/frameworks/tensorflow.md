@@ -28,7 +28,10 @@ Then, you can load TensorFlow in `python` as usual (below showing results from t
 This installation of TensorFlow was built from source, and the CUDA libraries it uses are found via the `CUDA_HOME` environment variable (below showing results from the `conda/2026-10-01` module):
 
 ```bash
-$ echo $CUDA_HOME
+echo $CUDA_HOME
+```
+
+``` { .output .no-copy }
 /soft/compilers/cudatoolkit/cuda-13.0.3/
 ```
 

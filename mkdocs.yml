@@ -336,6 +336,7 @@ plugins:
         'aurora/services/gitlab-ci.md': 'services/ci/gitlab-ci.md'
         'support/ai-guidance.md': 'dev-environment/ai-guidance.md'
         'support/vscode.md': 'dev-environment/vscode.md'
+        'running-jobs/job-and-queue-scheduling.md': 'running-jobs/working-with-pbs.md'
         'ai-testbed/sn40l_inference/using_an_inference_endpoint.md': 'services/inference-endpoints/index.md'
         # 'data-management/filesystem-and-storage/file-systems.md': 'data-management/filesystem-and-storage/index.md'
 
@@ -442,6 +443,7 @@ nav:
           - APS: aurora/performance-tools/aps.md
           - Advisor: aurora/performance-tools/advisor.md
           - VTune: aurora/performance-tools/vtune.md
+          - HPCToolkit: aurora/performance-tools/hpctoolkit.md
 #        - Services:
         - Visualization:
           - aurora/visualization/index.md
@@ -606,6 +608,8 @@ nav:
 
   - Running Jobs with PBS:
     - running-jobs/index.md
+    - PBS Quick Start: running-jobs/pbs-quick-start.md
+    - Working with PBS: running-jobs/working-with-pbs.md
     - Example Job Scripts: running-jobs/example-job-scripts.md
     - Common PBS Issues: running-jobs/known-issues.md
     - Machine Reservations: running-jobs/machine-reservations.md
@@ -617,6 +621,7 @@ nav:
       - HPSS: data-management/filesystem-and-storage/hpss.md
       - Disk Quota: data-management/filesystem-and-storage/disk-quota.md
     - Transfer & Sharing:
+      - data-management/data-transfer/index.md
       - SFTP and SCP: data-management/data-transfer/sftp-scp.md
       - Using Globus: data-management/data-transfer/using-globus.md
       - ALCF Community Data Co-Op: data-management/acdc/acdc.md
@@ -624,8 +629,10 @@ nav:
 
   - Development Environment & AI:
     - dev-environment/index.md
+    - Configure SSH and X11 Forwarding: dev-environment/ssh.md
     - Python Environments: dev-environment/python-environments.md
     - AI Guidance: dev-environment/ai-guidance.md
+    - AI Coding Agents: dev-environment/ai-coding-agents.md
     - VS Code (Remote SSH): dev-environment/vscode.md
 
   - Services:

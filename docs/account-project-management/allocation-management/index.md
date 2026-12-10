@@ -38,7 +38,7 @@ Depending on the allocation program, users can choose from some or all of the fo
   
 **File Systems:**
 
-- Eagle/Grand
+- Eagle
 - Flare
 
 ## Policy Information Related to Allocations

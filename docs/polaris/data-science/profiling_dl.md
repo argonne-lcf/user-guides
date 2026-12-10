@@ -1,6 +1,6 @@
 # Profiling Deep Learning Applications
 
-We can use both a framework-specific (for example, PyTorch-specific) native profiler and the vendor-specific NVIDIA [Nsys profiler](https://developer.nvidia.com/nsight-systems/get-started) to get high-level profiling information and a timeline of execution for an application. For kernel-level information, we may use [Nsight Compute profiler](https://developer.nvidia.com/tools-overview/nsight-compute/get-started). Refer to the respective documentation for more details:
+Both a framework-specific (for example, PyTorch-specific) native profiler and the vendor-specific NVIDIA [Nsys profiler](https://developer.nvidia.com/nsight-systems/get-started) provide high-level profiling information and a timeline of execution for an application. For kernel-level information, use the [Nsight Compute profiler](https://developer.nvidia.com/tools-overview/nsight-compute/get-started). Refer to the respective documentation for more details:
 
 - [Nsight System User Guide](https://docs.nvidia.com/nsight-systems/UserGuide/index.html)
 - [Nsight Compute Documentation](https://docs.nvidia.com/nsight-compute/)

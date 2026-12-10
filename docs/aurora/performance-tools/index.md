@@ -1,6 +1,6 @@
 # Performance Tools Overview
 
-## Light-weight profiling tools
+## Lightweight profiling tools
 
 * [THAPI/iprof](./iprof.md)
 * [Intel unitrace](./unitrace.md)
@@ -13,5 +13,5 @@
 * [Intel APS (Application Performance Snapshot)](./aps.md)
 
 ## Community tools
-* [HPCToolkit at 2025 ALCF Hands-on HPC workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/HPCToolkit-ANL-2025-10.pdf)
+* [HPCToolkit](./hpctoolkit.md) ([slides from the 2025 ALCF Hands-on HPC Workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/HPCToolkit-ANL-2025-10.pdf))
 * [TAU at 2025 ALCF Hands-on HPC workshop](https://www.alcf.anl.gov/sites/default/files/2025-11/TAU_HPC25.pdf)

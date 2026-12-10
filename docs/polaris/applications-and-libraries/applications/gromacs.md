@@ -3,21 +3,21 @@ tags:
   - Molecular Dynamics
 ---
 
-# Gromacs on Polaris
+# GROMACS on Polaris
 
-## What is Gromacs?
+## What is GROMACS?
 GROMACS is a versatile package to perform molecular dynamics, i.e., simulate the Newtonian equations of motion for systems with hundreds to millions of particles. It is primarily designed for biochemical molecules like proteins, lipids, and nucleic acids that have a lot of complicated bonded interactions. However, since GROMACS is extremely fast at calculating the nonbonded interactions (which usually dominate simulations), many groups are also using it for research on non-biological systems, e.g., polymers.
 
 ## Using GROMACS at ALCF
 ALCF offers assistance with building binaries and compiling instructions for GROMACS. For questions, contact us at support@alcf.anl.gov.
 
-## Building Gromacs
+## Building GROMACS
 
 1. Download the latest source code: [GROMACS Download](https://manual.gromacs.org/documentation/)
 2. Extract the tarball: `tar -xzf gromacs-2026.4.tar.gz`
 3. Swap programming environments: `module swap PrgEnv-nvidia PrgEnv-gnu`
 4. Unload the Darshan environment module: `module unload darshan`
-5. Load a prerequisite environment module for Cmake: `module load spack-pe-base/0.10.1`
+5. Load a prerequisite environment module for CMake: `module load spack-pe-base/0.10.1`
 6. Load CMake module: `module load cmake`
 7. Change directory: `cd gromacs-2026.4`
 8. Create a build directory: `mkdir build`
@@ -33,12 +33,12 @@ ALCF offers assistance with building binaries and compiling instructions for GRO
 11. Install the binaries: `make install`
 12. The installed binary is `build/bin/gmx_mpi`.
 
-## Running Gromacs on Polaris
+## Running GROMACS on Polaris
 Prebuilt GROMACS binaries can be found in the directory `/soft/applications/gromacs`.
 
 A sample PBS script follows that will run GROMACS on two nodes, using 4 MPI ranks per node, and each rank with four OpenMP threads. The PME kernel owns one MPI rank and one GPU per node, while the nonbonded kernel uses 3 MPI ranks and 3 GPUs per node.
 
-```sh
+```bash
 #!/bin/sh
 #PBS -l select=2:system=polaris
 #PBS -l place=scatter

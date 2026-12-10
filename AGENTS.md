@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Codex, Copilot, Cursor, Claude Code, and others) and for human contributors working in this repository. `CLAUDE.md` imports this file. `REVIEW.md` is a short list of review rules for code-review tools (Copilot code review reads it), kept under about 4,000 characters; update it when a rule here changes what reviewers should flag.
+Guidance for AI coding agents (Codex, Copilot, Cursor, Claude Code, and others) and for human contributors working in this repository. `CLAUDE.md` imports this file. `REVIEW.md` is a short list of review rules for code-review tools (Copilot code review reads it), kept under about 4,000 characters; update it when a rule here changes what reviewers should flag. `STYLE_GUIDE.md` covers prose voice, tone, and terminology, not covered here; Claude Code can check a diff against it with the `style-check` skill.
 
 Source for the ALCF User Guides (https://docs.alcf.anl.gov/), an MkDocs site using the Material theme. Content is Markdown under `docs/`; the sidebar and site configuration are in `mkdocs.yml`.
 
@@ -25,6 +25,10 @@ make build-docs   # what CI runs: mkdocs build --strict, then the inbound-link c
 
 Preview with `make serve`, not a Markdown preview in an editor or on GitHub: this site uses Python-Markdown with many extensions, which renders differently from GitHub-flavored Markdown. There are no unit tests. `make build-docs` fails on broken relative links, missing anchors, pages missing from `nav`, and missing snippet files; run it after changes and before opening a PR.
 
+## Linting (Vale)
+
+Several of the rules below are also enforced mechanically by [Vale](https://vale.sh): `.vale.ini` enables the `alcf-style` package in `.github/styles/alcf-style/` (product/system name spellings, placeholders, `$ ` prompts, `sh` vs `bash`, legacy `!!!`/`???`/`===` blocks, raw `<details>`/`<strong>`/`<a name>`, heading space and single H1, sample-output blocks, `++key++` syntax, link text and relative links), and pre-commit runs it at `suggestion` level, so spelling suggestions show too. If Vale is installed locally (`.venv` via `uv`; activate with `source .venv/bin/activate`), run it on your changed files — `source .venv/bin/activate && vale --config=.vale.ini <files>` or `pre-commit run vale --files <files>` — and fix what it reports. If it isn't installed, apply the same rules as written in this file ("Writing and style" and "Markdown pitfalls" below) by hand; the sections repeat them so the guidance works either way.
+
 ## Contributing rules
 
 - **Facts about ALCF systems must be verifiable.** Queue names and limits, hostnames, module names, paths, versions, and core/GPU counts come from the live system or the staff who own it, not from a model's memory or another system's page. Say in the PR how each factual change was checked. Copy-paste drift between systems is a recurring problem: Cobalt syntax (Theta's scheduler; all current systems use PBS), another system's hardware counts, or "Polaris" left on an Aurora page.
@@ -42,7 +46,7 @@ Preview with `make serve`, not a Markdown preview in an editor or on GitHub: thi
 - **Commands to copy** go in a fenced block with a language, without a `$ ` prompt, which the copy button would include. Use `bash` for shell commands (not `shell` or `sh`), `python` for Python.
 - **Sample output** goes in a separate block that can't be copied: `` ``` { .output .no-copy } ``. Keep commands and their output in separate blocks rather than one `console` block.
 - **Full scripts** (job scripts, source files) get line numbers and, when useful, a file name: `` ```bash linenums="1" title="job.sh" ``.
-- **Placeholders:** use `<username>`, `<project>`, `<jobid>`, `<queue>`, `<path>`, and `<name>` (a person's name), always inside backticks or code blocks. Prefer an environment variable that already has the right value where the command runs: `$USER` and `$HOME` in commands run on ALCF systems. Keep `<username>` in commands run on the reader's own machine (`ssh <username>@aurora.alcf.anl.gov`), where `$USER` is their local name. Explain in prose what a `<path>` should point to, rather than inventing a longer placeholder. Never use a real person's project, username, or home path.
+- **Placeholders:** use `<username>`, `<project>`, `<jobid>`, `<queue>`, `<path>`, `<hostname>` (a node's hostname), and `<name>` (a person's name), always inside backticks or code blocks. Prefer an environment variable that already has the right value where the command runs: `$USER` and `$HOME` in commands run on ALCF systems. Keep `<username>` in commands run on the reader's own machine (`ssh <username>@aurora.alcf.anl.gov`), where `$USER` is their local name. Explain in prose what a `<path>` should point to, rather than inventing a longer placeholder. Never use a real person's project, username, or home path.
 - **Use the Material/pymdownx features the site already uses**, not raw HTML. Admonitions, collapsible blocks, tabs, and captions use the pymdownx Blocks syntax: a `/// name | Title` line, the body (not indented), and a closing `///`. Options go on lines indented 4 spaces right after the opening line.
     - admonitions: `/// note`, `/// warning`, `/// tip`, `/// danger`, with an optional title (`/// warning | Known issue`); the option `attrs: {class: inline end}` makes a short side note;
     - collapsible blocks: `/// details | Title`, with options `type: example` for the icon and color and `open: True` to start open; not `<details>`;
@@ -51,7 +55,7 @@ Preview with `make serve`, not a Markdown preview in an editor or on GitHub: thi
     - keys: `++ctrl+c++`.
 - **Raw HTML** only where Markdown has no equivalent, such as a `<br>` inside a table cell or an `<iframe>` embed. Use a blank line instead of `<br>` and `**bold**` instead of `<strong>`. Don't add `<a name>` anchors: link to the automatic heading ID, or if you need a fixed ID, use `## Heading {#id}` (`attr_list`). Note that `{#id}` replaces the automatic ID, so existing links to it break.
 - **Headings:** exactly one `# H1` per page, matching its purpose; don't skip levels (`##` then `####`), or the table of contents breaks. A system's overview page (its `index.md`) is titled "`<System>` Machine Overview".
-- **Names:** write product and system names as their owners do: Aurora, Polaris, PBS, Slurm, TensorFlow, PyTorch, oneAPI, conda/Miniforge (don't recommend Anaconda). Sidebar labels in `nav` use Title Case.
+- **Names:** write product and system names as their owners do: Aurora, Polaris, PBS, Slurm, TensorFlow, PyTorch, oneAPI, macOS, conda/Miniforge (don't recommend Anaconda). Sidebar labels in `nav` use Title Case.
 - **Links:** link to other pages with relative paths to the `.md` file (`../running-jobs/index.md#section`), not `docs.alcf.anl.gov` URLs; MkDocs checks relative links at build time. Use descriptive link text, not "here".
 - **Images:** Markdown `![alt text](path)` with meaningful alt text, stored in the nearest existing `images/` folder (e.g. `docs/aurora/images/`, `docs/images/`) or next to the page.
 - **Acronyms:** add new ones to `docs/acronyms.md`. `includes/abbreviations.md` adds hover definitions on every page; many entries are commented out because they were too noisy, so check the comments before re-enabling one.
