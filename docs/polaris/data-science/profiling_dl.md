@@ -66,7 +66,7 @@ To view the produced trace files, we need to use NVIDIA's Nsight Systems on the 
 
 [Getting Started, Download Nsys](https://developer.nvidia.com/nsight-systems/get-started)
 
-#### Deployment
+### Deployment
 
 The wrapper above can be deployed using the following PBS job script:
 
@@ -88,10 +88,10 @@ NSYS_WRAPPER=${WORK_DIR}/nsys_wrapper.sh
 NNODES=`wc -l < $PBS_NODEFILE`
 NRANKS_PER_NODE=4
 
-let NRANKS=${NNODES}*${NRANKS_PER_NODE}
+NRANKS=$((NNODES * NRANKS_PER_NODE))
 
 module use /soft/modulefiles/
-module load conda/2024-04-29
+module load conda
 conda activate
 
 mpiexec -n ${NRANKS} -ppn ${NRANKS_PER_NODE} --env TMPDIR=${TEMPORARY_DIR} -l --line-buffer \

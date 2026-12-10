@@ -22,9 +22,10 @@ dragon-config add --ofi-runtime-lib=/opt/cray/libfabric/1.22.0/lib64
 
 The last installation step that calls `dragon-config` is necessary to enable `dragon` to use high-speed RDMA transfers across Aurora's Slingshot network.  Skipping this step will result in `dragon` using slower TCP transfers for cross node communication and data transfer.
 
-!!! info "Managing GPU Devices on Aurora"
-   * Dragon uses `xpu-smi` to discover devices Intel GPU devices, however this tool is not available by default on Aurora. To make the best use of Dragon's internal GPU discovery utilities, add `module load xpu-smi` to your job scripts.
-   * Dragon is able to support both composite and flat settings for the GPU device hierarchy (set with `ZE_FLAT_DEVICE_HIERARCHY=COMPOSITE` and `ZE_FLAT_DEVICE_HIERARCHY=FLAT`, respectively). In composite mode, 6 GPU devices are exposed, each with 2 sub-devices (tiles). In flat mode, 12 GPU devices are exposed (tile-as-device). Most applications on Aurora benefit from the flat mode, which is set by default when loading the `frameworks` module. 
+/// info | Managing GPU Devices on Aurora
+* Dragon uses `xpu-smi` to discover devices Intel GPU devices, however this tool is not available by default on Aurora. To make the best use of Dragon's internal GPU discovery utilities, add `module load xpu-smi` to your job scripts.
+* Dragon is able to support both composite and flat settings for the GPU device hierarchy (set with `ZE_FLAT_DEVICE_HIERARCHY=COMPOSITE` and `ZE_FLAT_DEVICE_HIERARCHY=FLAT`, respectively). In composite mode, 6 GPU devices are exposed, each with 2 sub-devices (tiles). In flat mode, 12 GPU devices are exposed (tile-as-device). Most applications on Aurora benefit from the flat mode, which is set by default when loading the `frameworks` module. 
+///
 
 
 
@@ -42,7 +43,7 @@ Alternatively, it can be launched with the python binary but the `-m` flag shoul
 python -m dragon my_dragon_script.py
 ```
 
-Dragon needs access to the PBS `qstat` command in order to run (this is used to determine the nodes have been allocated by PBS as opposed to SLURM or LSF and determines how dragon will discover nodes and launch the runtime). 
+Dragon needs access to the PBS `qstat` command in order to run (this is used to determine the nodes have been allocated by PBS as opposed to Slurm or LSF and determines how dragon will discover nodes and launch the runtime). 
 
 ## Policies for Aurora Nodes
 

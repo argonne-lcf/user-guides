@@ -1,3 +1,8 @@
+---
+tags:
+  - OpenMP
+---
+
 # OpenMP on Aurora
 
 ## Overview
@@ -54,7 +59,7 @@ $ cat submit.sh
 #PBS -l walltime=0:30:00
 #PBS -l filesystems=<fs1:fs2>
 #PBS -q <queue> 
-#PBS -A <ProjectName>
+#PBS -A <project>
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
@@ -129,3 +134,7 @@ $ mpiexec -n 1 ./f_test
 Number of devices:            6
 Hello world from accelerator
 ```
+
+## More Examples
+
+The [OpenMP offload demos from the ALCF Hands-on HPC Workshop](https://github.com/argonne-lcf/ALCF_Hands_on_HPC_Workshop/tree/master/programmingModels/OpenMP/demo) cover offloading to the GPU, expressing parallelism, and mapping data, in C++ and Fortran. Their job commands use the workshop's queue and project; use your own `<queue>` and `<project>` instead.
