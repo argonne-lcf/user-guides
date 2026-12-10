@@ -74,7 +74,7 @@ Access to SSDs is enabled by default on Polaris.
 ### SSD Information
 
 - Local scratch SSD storage on compute nodes for running jobs
-- Completely local non-parallel filesystem
+- Completely local non-parallel file system
 - Located at `/local/scratch` on Polaris computes
 - Wiped between PBS jobs
 - No automatic backups provided
@@ -82,13 +82,15 @@ Access to SSDs is enabled by default on Polaris.
 
 **Polaris SSD Specs**
 
-Model PM1725a drives [specifications](https://semiconductor.samsung.com/resources/brochure/Brochure_Samsung_PM1725a_NVMe_SSD_1805.pdf)
+Each compute node has two HPE `MO001600KWZQP` NVMe drives, each on its own PCIe Gen4 x4 link, combined in RAID 0 as one ext4 file system.
 
-| Model PM1725a drives | -------         |
+| HPE `MO001600KWZQP` drives | Per node (two drives in RAID 0) |
 | ---------------------|-----------------|
-| Capacity             | 1.6 TB          |
-| Sequential Read      | 3300 MB/s       |
-| Sequential Write     | 3300 MB/s       |
+| Capacity             | 3.2 TB (2 × 1.6 TB) |
+| Sequential Read      | 13 GB/s         |
+| Sequential Write     | 5 GB/s          |
+
+The read and write rates were measured with `fio` on a few nodes (four sequential streams of 1 MiB blocks, direct I/O, queue depth 32 each); they aren't vendor ratings. A single stream reading one 1 MiB block at a time gets about 2.5 GB/s.
 
 ## Tape Storage
 ALCF operates three 10,000-slot Spectralogic tape libraries using LTO8 tape technology. The LTO tape drives have built-in hardware compression which typically achieves compression ratios between 1.25:1 and 2:1 depending on the data, yielding an effective capacity of approximately 186PB.
