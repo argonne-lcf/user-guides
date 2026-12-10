@@ -318,7 +318,7 @@ if [[ -n "$SSH_CONNECTION" && $- != *i* ]]; then
 fi
 ```
 
-This applies to every command run over non-interactive SSH, not only VS Code, so prefer the VS Code setting.
+This applies to every command run over non-interactive SSH and to terminals opened in VS Code, so prefer the VS Code setting.
 
 ### `ssh` Issues
 
