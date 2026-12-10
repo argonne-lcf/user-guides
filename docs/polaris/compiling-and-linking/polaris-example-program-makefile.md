@@ -49,8 +49,11 @@ CC -g -O3 -std=c++0x -cuda main.cpp -o vecadd
 
 The `craype-accel-nvidia80` module in the default environment will add the `-gpu` compiler flag for `nvhpc` compilers along with appropriate include directories and libraries. It is left to the user to provide an additional flag to the `nvhpc` compilers to select the target GPU programming model. In this case, `-cuda` is used to indicate compilation of CUDA code. The application can then be launched within a batch job submission script or as follows on one of the compute nodes.
 
-```console
-$ ./vecadd 
+```bash
+./vecadd
+```
+
+``` { .output .no-copy }
 # of devices= 4
   [0] Platform[ Nvidia ] Type[ GPU ] Device[ NVIDIA A100-SXM4-40GB ]
   [1] Platform[ Nvidia ] Type[ GPU ] Device[ NVIDIA A100-SXM4-40GB ]
@@ -80,8 +83,11 @@ CC -g -O3 -std=c++0x -acc=gpu -gpu=cc80,cuda11.0 main.cpp -o vecadd
 ```
 In this example, each MPI rank sees all four GPUs on a Polaris node and GPUs are bound to MPI ranks round-robin within the application.
 
-```console
-$ mpiexec -n 4 ./vecadd
+```bash
+mpiexec -n 4 ./vecadd
+```
+
+``` { .output .no-copy }
 # of devices= 4
 Using single-precision
 
@@ -104,8 +110,11 @@ CC -o vecadd -g -O3 -std=c++0x  -I${NVIDIA_PATH}/cuda/include main.o -L${NVIDIA_
 ```
 
 This simple example can be run on a Polaris compute node as follows.
-```console
-$ ./vecadd
+```bash
+./vecadd
+```
+
+``` { .output .no-copy }
 Running on GPU!
 Using single-precision
 
@@ -128,8 +137,11 @@ CC -g -O3 -std=c++0x -mp=gpu -gpu=cc80,cuda11.0 -c main.cpp -o vecadd
 ```
 
 Similar to the OpenACC example above, this code binds MPI ranks to GPUs in a round-robin fashion. 
+```bash
+mpiexec -n 4 ./vecadd
 ```
-$ mpiexec -n 4 ./vecadd
+
+``` { .output .no-copy }
 # of devices= 4
 Rank 0 running on GPU 0!
 Rank 1 running on GPU 1!

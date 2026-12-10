@@ -37,9 +37,9 @@ DAOS is currently in its production configuration with 800 out of 1024 servers i
 
 See the [DAOS](data-management/daos/daos-overview.md) page for how to use DAOS on Aurora, including its [known issues and workarounds](data-management/daos/daos-overview.md#known-issues-and-workarounds).
 
-#### Grand/Eagle
+#### Eagle
 
-These Lustre file systems are mounted on Polaris but not on Aurora, and Flare is not mounted on Polaris. DTNs and [Globus](../data-management/data-transfer/using-globus.md) are the best means to transfer data between Polaris and Aurora.
+This Lustre file system is mounted on Polaris but not on Aurora, and Flare is not mounted on Polaris. DTNs and [Globus](../data-management/data-transfer/using-globus.md) are the best means to transfer data between Polaris and Aurora.
 
 ### Scaling out of Flare (Lustre) and `/soft` (NFS)
 
