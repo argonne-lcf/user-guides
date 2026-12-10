@@ -82,7 +82,7 @@ Access to SSDs is enabled by default on Polaris.
 
 **Polaris SSD Specs**
 
-Each compute node has two HPE `MO001600KWZQP` NVMe drives, each on its own PCIe Gen4 x4 link, combined in RAID 0 as one ext4 file system.
+Each compute node has two HPE `MO001600KWZQP` NVMe drives from the Samsung PM1733/PM1735 series ([Samsung brochure](https://download.semiconductor.samsung.com/resources/brochure/PM1733%20NVMe%20SSD.pdf)), each on its own PCIe Gen4 x4 link, combined in RAID 0 as one ext4 file system.
 
 | HPE `MO001600KWZQP` drives | Per node (two drives in RAID 0) |
 | ---------------------|-----------------|
@@ -90,7 +90,7 @@ Each compute node has two HPE `MO001600KWZQP` NVMe drives, each on its own PCIe 
 | Sequential Read      | 13 GB/s         |
 | Sequential Write     | 5 GB/s          |
 
-The read and write rates were measured with `fio` on a few nodes (four sequential streams of 1 MiB blocks, direct I/O, queue depth 32 each); they aren't vendor ratings. A single stream reading one 1 MiB block at a time gets about 2.5 GB/s. Buffered writes, which go through the page cache as most programs' writes do, are slower: about 1.3 GB/s for one stream and 3 GB/s for four, counting the final flush to the drives.
+The read and write rates were measured with `fio` (four sequential streams of 1 MiB blocks, direct I/O, queue depth 32 each); they aren't vendor ratings. A single stream reading one 1 MiB block at a time gets about 2.5 GB/s. Buffered writes, which go through the page cache as most programs' writes do, are slower: about 1.3 GB/s for one stream and 3 GB/s for four, counting the final flush to the drives.
 
 ## Tape Storage
 ALCF operates three 10,000-slot Spectralogic tape libraries using LTO8 tape technology. The LTO tape drives have built-in hardware compression which typically achieves compression ratios between 1.25:1 and 2:1 depending on the data, yielding an effective capacity of approximately 186PB.
