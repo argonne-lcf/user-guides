@@ -622,17 +622,29 @@ icon = "fontawesome/brands/facebook"
 link = "https://www.facebook.com/argonne.lcf/"
 
 # Not supported by Zensical: MkDocs hooks (hooks/*.py; each file's docstring
-# says what it does) and the group plugin. git-revision-date-localized is
-# supported since Zensical 0.1.3 but not configured here. Without the plugin and
-# hooks/page_history.py, pages show no Created or Last Updated dates or
-# contributors; without hooks/page_metadata.py, there's no page-metadata.json
-# for the page status dashboard or `make check-verified`.
+# says what it does) and the group plugin. Without hooks/page_history.py, pages
+# show the plugin's plain Created and Last Updated dates and no contributors;
+# without hooks/page_metadata.py, there's no page-metadata.json for the page
+# status dashboard or `make check-verified`.
 
 [project.plugins.search]
 # No camelCase split (Material's suggested (?!\b)(?=[A-Z][a-z])): it indexed
 # "PyTorch" as "Py" + "Torch", so lowercase queries like "pytorch",
 # "tensorflow", "jupyterhub", or "sambanova" missed those pages.
 separator = '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;'
+
+# Created and Last Updated dates from git history, shown with last_verified by
+# overrides/partials/source-file.html. Needs full history (fetch-depth: 0 in CI).
+[project.plugins.git-revision-date-localized]
+type = "iso_date"
+timezone = "America/Chicago"
+ignored_commits_file = ".git-blame-ignore-revs"
+enable_creation_date = true
+enable_git_follow = false  # see hooks/page_history.py
+exclude = [
+  "index.md",  # only the home page (section index pages get dates): its tiles link elsewhere
+  "inbound-links.md",  # generated
+]
 
 [project.plugins.minify]
 minify_html = true
