@@ -12,8 +12,10 @@ swap:
   apptainer: Apptainer
   aurora: Aurora
   'auto train': AutoTrain
+  'auto-train': AutoTrain
   autotrain: AutoTrain
   'big mem': bigmem
+  'big-mem': bigmem
   cerebras: Cerebras
   cmake: CMake
   cpu: CPU
@@ -56,6 +58,7 @@ swap:
   osx: macOS
   overburn: Overburn
   'pass code': passcode
+  'pass-code': passcode
   pbs: PBS
   polaris: Polaris
   pytorch: PyTorch
