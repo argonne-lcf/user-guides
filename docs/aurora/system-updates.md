@@ -27,9 +27,10 @@ Everything else appears as a standalone dated entry: firmware refreshes, fabric 
 | 2025-06-13 | [Lower memory limit on compute nodes](#2025-06-13-lower-memory-limit-on-compute-nodes-effective-2025-06-23) |
 | 2025-04-28 | **Major update:** [Agama 1099.12 drivers and oneAPI 2025.0.5](#major-update-2025-04) |
 
-## Firmware Update {#2026-12-07-firmware-update}
+## 2026-12-07: Firmware update
 
-* PVC IFWI (firmware) updated to 26WW34.5. Default PVC Frequency now 1600 MHz, previously 1500 MHz.
+- PVC IFWI (GPU firmware) updated to 26WW34.5
+- Default GPU frequency raised from 1500 MHz to 1600 MHz
 
 ## Major update: Agama 1146.78 drivers and oneAPI 2026.1.0 (Sep 2026) { #major-update-2026-09 }
 
