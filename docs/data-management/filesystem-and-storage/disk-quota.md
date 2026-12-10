@@ -2,7 +2,7 @@
 
 ## Overview
 
-Disk quotas are enabled on project directories. ALCF's HPC systems use the agile-home file system located at `/lus/agile/home`, where quotas are also enforced. Details on the home file system are listed in [file systems](index.md). Below are descriptions and examples for the home file system, as well as the Eagle project filesystems.
+Disk quotas are enabled on project directories. ALCF's HPC systems use the agile-home file system located at `/lus/agile/home`, where quotas are also enforced. Details on the home file system are listed in [file systems](index.md). Below are descriptions and examples for the home file system, as well as the Eagle project file systems.
 
 ## Home Directory Quotas
 
@@ -50,7 +50,7 @@ To request a new project with an allocation on Eagle (with or without a compute 
 
 ## Extending a Quota
 
-If you need to extend an expiring quota for your project directory, please send an email to [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with the project name, filesystem, requested extension length, and reason for the extension.
+If you need to extend an expiring quota for your project directory, please send an email to [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with the project name, file system, requested extension length, and reason for the extension.
 
 ## Quota Increases
 
@@ -58,4 +58,4 @@ If you need to extend an expiring quota for your project directory, please send 
 If you need a quota increase for Director's Discretionary allocations, please fill out the [Director's Discretionary allocation form](https://my.alcf.anl.gov/accounts/#/allocationRequests).
 --->
 
-If you need a quota increase for your project directory, please send an email to [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with the project name, filesystem, new quota amount, and reason for the increase.
+If you need a quota increase for your project directory, please send an email to [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with the project name, file system, new quota amount, and reason for the increase.

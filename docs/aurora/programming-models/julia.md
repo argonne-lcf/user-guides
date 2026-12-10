@@ -44,7 +44,7 @@ Even in bash this is easy to get wrong: a login shell reads `~/.bash_profile` (o
 The module reads `JULIA_DEPOT_PATH` at load time to derive other settings, so exporting it afterwards leaves those pointing at the wrong place. Always `export` first, then `module load`.
 ///
 
-If `$JULIA_DEPOT_PATH` is not set, it defaults to `~/.julia` and the module prints a warning when you load it. Make sure the filesystem holding your depot is also listed in the job's `#PBS -l filesystems=` directive, or the compute nodes will not be able to reach it.
+If `$JULIA_DEPOT_PATH` is not set, it defaults to `~/.julia` and the module prints a warning when you load it. Make sure the file system holding your depot is also listed in the job's `#PBS -l filesystems=` directive, or the compute nodes will not be able to reach it.
 
 ### What the module sets for you
 

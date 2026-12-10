@@ -164,7 +164,7 @@ You can restrict a reservation to particular resources in the select statement j
 ##  <a name="removing_blocks"></a>Removing Blocking Resources
 There is a current behavior in PBS where reservations may inherit server defaults as restrictions and may not check other server values.  This may result in jobs running unexpectedly, or may cause a job to not be queued.  
 
-To fix jobs not being queued, some resources_max restrictions may have to be removed from the reservation queue, for example, you can clear filesystems and project_priority with the following:  
+To fix jobs not being queued, some resources_max restrictions may have to be removed from the reservation queue, for example, you can clear `filesystems` and `project_priority` with the following:  
 `gmgr -c "unset queue <reservation queue name> resources_max.filesystems"`  
 `gmgr -c "unset queue <reservation queue name> resources_max.project_priority"`
 

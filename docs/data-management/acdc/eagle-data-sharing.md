@@ -7,7 +7,7 @@ tags:
 
 ## Overview
 
-Collaborators throughout the scientific community have the ability to write data to and read scientific data from the Eagle filesystem using Globus sharing capability. This capability provides PIs with a natural and convenient storage space for collaborative work.
+Collaborators throughout the scientific community have the ability to write data to and read scientific data from the Eagle file system using Globus sharing capability. This capability provides PIs with a natural and convenient storage space for collaborative work.
 
 /// note
 

@@ -97,7 +97,7 @@ Include with the request:
 - [ ] The ALCF Project shortname
 - [ ] The PI’s name
 
-GitLab-CI jobs run as the triggering user on relevant systems. The triggering user's home directory will be used by Jacamar-CI to copy the git repository and cache files into `~/.jacamar-ci`. This job will run out of their home directory and consume filesystem quota. If you need more space, you should try to reference files in any ALCF Project allocations you have on shared filesystems. Unfortunately, the initial git clone must run out of `~/.jacamar-ci` in your home directory.
+GitLab-CI jobs run as the triggering user on relevant systems. The triggering user's home directory will be used by Jacamar-CI to copy the git repository and cache files into `~/.jacamar-ci`. This job will run out of their home directory and consume file system quota. If you need more space, you should try to reference files in any ALCF Project allocations you have on shared file systems. Unfortunately, the initial git clone must run out of `~/.jacamar-ci` in your home directory.
 
 The triggering user is defined as the user account who caused the CI/CD pipeline to execute, via scheduling a recurring job, pushing commits up to the server, creating a merge request, and/or merging a branch. When the CI/CD jobs run, they will run as that user on the relevant systems. For a job to succeed, the `triggering user` must have appropriate permissions and access to all relevant systems and files.
 
@@ -545,12 +545,12 @@ GitLab Pages is not available on the ALCF GitLab-CI environment. Job artifacts a
 
 ## Storage Use and Policy
 ### GitLab Project Quota
-Each repository has a default quota of 1GB. Quota increases may be requested by emailing [Support](mailto:support@alcf.anl.gov). This quota is separate from the storage quotas allocated to ALCF Projects and ALCF Users on the HPC clusters and shared filesystems.
+Each repository has a default quota of 1GB. Quota increases may be requested by emailing [Support](mailto:support@alcf.anl.gov). This quota is separate from the storage quotas allocated to ALCF Projects and ALCF Users on the HPC clusters and shared file systems.
 
-### CI/CD Filesystem Usage
+### CI/CD File System Usage
 CI/CD jobs will run out of your home directory by default. Each job will begin by cloning the repository into a path under `~/.jacamar-ci` and will continue to write there unless you reference other destinations in your CI/CD job. You will need to ensure that you have the minimum amount of space for this runner operation. If you do not, the job will fail to run. Each GitLab runner will create a new subdirectory under `~/.jacamar-ci` for itself; however, it will reuse space for subsequent pipelines launched for that project on that runner.
 
-It is recommended that if you need more space than your home directory can provide, you leverage any ALCF Project space you may have been allocated on a shared filesystem.
+It is recommended that if you need more space than your home directory can provide, you leverage any ALCF Project space you may have been allocated on a shared file system.
 
 ## GitLab-CI Access Termination Policy
 
