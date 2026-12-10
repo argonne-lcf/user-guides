@@ -310,6 +310,8 @@ To work around it, switch Remote - SSH back to its older server startup mechanis
 "remote.SSH.useExecServer": false
 ```
 
+This setting isn't enough if you use the Dev Containers extension, which starts the newer server anyway and can hang the same way. Disable the extension, or use the next workaround instead.
+
 Alternatively, ignore the system OpenSSL configuration in non-interactive SSH sessions, which VS Code uses to start its server. On the ALCF system, add the following to `~/.bashrc` if your login shell is bash, or to `~/.zshenv` if it is zsh, above any line that returns early for non-interactive shells:
 
 ```bash
