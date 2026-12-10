@@ -54,7 +54,7 @@ Below are the documents curated in the vector database used by AskALCF.
 Ask specific questions about ALCF systems, programming models, and HPC documentation. The more specific your question, the better the response. Examples include:
 
 - How do I log in to Aurora?
-- How do I request 8 Aurora nodes all within the same rack using PBS, using the following job parameters? Script:`pbs_submit_script.sh`, Project: `RackTest`, Queue: `prod`, Duration: `1 hr`, Filesystem: `grand`.
+- How do I request 8 Aurora nodes all within the same rack using PBS, using the following job parameters? Script:`pbs_submit_script.sh`, Project: `RackTest`, Queue: `prod`, Duration: `1 hr`, File system: `flare`.
 - Will my ALCF HPSS home directory remain accessible for my group members after my account termination?
 - What is the best environment variable setting for oneCCL?
 - How should I use copper to run a Python job at scale on Aurora?

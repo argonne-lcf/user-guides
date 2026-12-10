@@ -299,6 +299,27 @@ With these steps, users can:
 
 ## Known Issues
 
+### Connection hangs at "Waiting for server log..."
+
+After the November 2026 system updates, Remote - SSH connections to Aurora and Crux login nodes can hang indefinitely at "Waiting for server log...".
+The VS Code CLI that Remote - SSH starts on the login node bundles OpenSSL 3.1.4, which hangs on the `seed=JITTER` setting in the system's `/etc/ssl/openssl.cnf`. This was seen with VS Code 1.150 and Remote - SSH 0.128.
+
+To work around it, switch Remote - SSH back to its older server startup mechanism. Open your **local** VS Code user settings (**Preferences: Open User Settings (JSON)** in the Command Palette) and add:
+
+```json
+"remote.SSH.useExecServer": false
+```
+
+Alternatively, ignore the system OpenSSL configuration in non-interactive SSH sessions, which VS Code uses to start its server. On the ALCF system, add the following to `~/.bashrc` if your login shell is bash, or to `~/.zshenv` if it is zsh, above any line that returns early for non-interactive shells:
+
+```bash
+if [[ -n "$SSH_CONNECTION" && $- != *i* ]]; then
+    export OPENSSL_CONF=/dev/null
+fi
+```
+
+This applies to every command run over non-interactive SSH and to terminals opened in VS Code, so prefer the VS Code setting.
+
 ### `ssh` Issues
 
 If your VS Code ends abruptly then zombie processes will likely remain due to incomplete clean-up when you were disconnected.

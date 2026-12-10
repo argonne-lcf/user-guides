@@ -4,7 +4,7 @@ Review rules for pull requests to the ALCF User Guides (MkDocs, Material theme).
 
 ## Flag these
 
-1. System facts that look copied from another system or can't be verified from the diff: hostnames, queue names and limits, module names, paths, versions, core/GPU counts. Cobalt syntax (`qsub -A ... -t`, `-n`) is wrong on PBS systems. Ask how the change was checked.
+1. System facts that look wrong or copied from another system: hostnames, queue names and limits, module names, paths, versions, core/GPU counts. Cobalt syntax (`qsub -A ... -t`, `-n`) is wrong on PBS systems. If the PR names no source for new facts, ask once; any one-line source is enough.
 2. Changes that don't change the rendered page: re-wrapped lines, reindented text, whitespace-only edits. Also deleted HTML comments or `--8<--` snippet lines, and added horizontal rules.
 3. Content PRs that also touch plugins, `markdown_extensions`, CSS, JavaScript, `overrides/`, workflows, or `requirements.txt`.
 4. A new Markdown page under `docs/` that isn't added to `nav` or `not_in_nav` in `mkdocs.yml`.
@@ -26,5 +26,7 @@ Review rules for pull requests to the ALCF User Guides (MkDocs, Material theme).
 
 - Line wrapping style in new text, as long as existing lines aren't re-wrapped.
 - Wording or style preferences in otherwise correct text.
+- How thoroughly a fact was tested, once the PR names a source. Don't ask for more testing, staff confirmation, or testing caveats on the page.
+- Differences in wording or certainty between the PR description and the page.
 - Content inside the submodule directories; it's edited upstream.
 - Pages under `not_in_nav/`, `docs/unused/`, or `docs/old/` that the PR doesn't touch.
