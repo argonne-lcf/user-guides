@@ -477,7 +477,7 @@ print("Job canceled." if response.status_code == 204 else response.json())
 ///
 
 /// info | File System Access
-Access to the file system is currently limited to those who have an allocation on at least one of the following clusters: Polaris, Sophia, Crux.
+Currently, only those who have an allocation on at least one of the following clusters can access the file system: Polaris, Sophia, Crux.
 ///
 
 All file system operations are asynchronous and return a task ID. See [Get a Task](#4-tasks) for how to retrieve your results. The output size of each task is limited to 9.5Mb.
