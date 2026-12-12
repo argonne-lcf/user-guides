@@ -81,6 +81,7 @@ Globus
 GNNs
 GPU
 Graphcore
+Grinberg
 GROMACS
 Gronk
 Groq
@@ -106,12 +107,14 @@ ifx
 InfiniBand
 initio
 inode
+Insley
 IPUs
 ipykernel
 Jacobians?
 JAX
 Jin
 (?i)jobid(s)?
+Karniadakis
 Keras
 keytab
 Khronos
@@ -249,6 +252,7 @@ torchvision
 UANs
 ulimit
 umask(s)?
+(?i)unhide
 unitrace
 unprofiled
 UUID
