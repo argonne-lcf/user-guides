@@ -114,7 +114,7 @@ To fix, throttle the number of concurrently eligible subjobs with `%<num_concurr
 
 ```bash
 #PBS -J 0-99%10                    # at submission
-qalter -J 0-99%10 <job_array_id>[] # on an existing array
+qalter -A <project> -J 0-99%10 <job_array_id>[] # on an existing array
 ```
 
 If you need more subjobs eligible at once than `prod` permits, use the `preemptable` queue (higher limit) or a [workflow management tool](../polaris/workflows/balsam.md) such as Balsam instead. See [Limits on job arrays](example-job-scripts.md#limits-on-job-arrays) for details.

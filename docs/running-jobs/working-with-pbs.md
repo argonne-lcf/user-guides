@@ -298,10 +298,10 @@ qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, A
 `qalter` changes a job that hasn't started running yet. It takes the same options as `qsub`, and each new value replaces the old one. For example, if you set the walltime to 300 minutes instead of 30, fix it with:
 
 ```bash
-qalter -l walltime=30:00 <jobid>
+qalter -A <project> -l walltime=30:00 <jobid>
 ```
 
-To change several jobs at once, list all of their job IDs after the options.
+`qalter` needs `-A <project>` even when you're not changing the project; without it, PBS rejects the change with an `account_check` hook error. To change several jobs at once, list all of their job IDs after the options.
 
 ## `qdel`: Delete a queued or running job {#qdel}
 
