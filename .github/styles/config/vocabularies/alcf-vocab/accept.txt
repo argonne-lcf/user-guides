@@ -82,6 +82,7 @@ GNNs
 GPU
 Graphcore
 GROMACS
+Gronk
 Groq
 (?i)help desk
 high-performance computing

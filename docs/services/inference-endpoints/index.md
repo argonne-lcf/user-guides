@@ -219,7 +219,7 @@ Four clusters are currently available, with additional systems coming soon:
 
 ## Notifications
 
-To receive notifications regarding new model support, maintenances, and policy updates, please join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
+To receive notifications about new models, scheduled maintenance, and policy updates, please join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
 
 ## Acknowledgements
 
