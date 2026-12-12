@@ -171,7 +171,7 @@ Nsight
 Numba
 NumPy
 nvc
-nvcc
+(?:NVCC|nvcc)
 nvfortran
 NVIDIA
 NVLinks?
