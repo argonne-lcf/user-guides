@@ -86,6 +86,7 @@ Gronk
 Groq
 (?i)help desk
 high-performance computing
+Hongwei
 Horovod
 (?i)hostfile(s)?
 HPC
@@ -109,6 +110,7 @@ IPUs
 ipykernel
 Jacobians?
 JAX
+Jin
 (?i)jobid(s)?
 Keras
 keytab
