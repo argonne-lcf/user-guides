@@ -200,4 +200,4 @@ from dragon.infrastructure.facts import PMIBackend
 
 pg = ProcessGroup(pmi=PMIBackend.PMIX) 
 ```
-Processes can be added to the `ProcessGroup` according to your application needs.  See the the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo or the Dragon [documentation](https://dragonhpc.github.io/dragon/doc/_build/html/uses/orchestrate_mpi.html) on orchestrating MPI applications.
+Processes can be added to the `ProcessGroup` according to your application needs.  See the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo or the Dragon [documentation](https://dragonhpc.github.io/dragon/doc/_build/html/uses/orchestrate_mpi.html) on orchestrating MPI applications.

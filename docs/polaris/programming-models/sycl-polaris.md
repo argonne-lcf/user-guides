@@ -39,8 +39,7 @@ This module (compilers, libraries) is built periodically from the latest open-so
 
 ## Example: How to use SYCL with MPI and OpenMP 
 
-<details>
-<summary>Toggle for SYCL example with OpenMP & MPI for CPU-side</summary>
+/// details | Toggle for SYCL example with OpenMP & MPI for CPU-side
 
 ```c++
 #include <stdlib.h>
@@ -136,7 +135,7 @@ int main(int argc, char *argv[]){
   return 0;
 }
 ```
-</details>
+///
 
 Compile and Run
 ```bash

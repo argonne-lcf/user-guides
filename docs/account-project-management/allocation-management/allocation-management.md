@@ -42,7 +42,7 @@ To determine which platforms have an active balance, check our allocation accoun
 
 ## Allocation Expiration
 
-Projects and allocations at the ALCF are different. A project can have multiple allocations of compute and/or storage. For example, a discretionary project that has been renewed multiple times will have multiple allocations, with only one or a few of them as active. If a project's allocations have expired (.i.e. allocation end date is in the past), jobs will not be able to run. Consult the the above two sections to determine if your project has active allocations.
+Projects and allocations at the ALCF are different. A project can have multiple allocations of compute and/or storage. For example, a discretionary project that has been renewed multiple times will have multiple allocations, with only one or a few of them as active. If a project's allocations have expired (.i.e. allocation end date is in the past), jobs will not be able to run. Consult the above two sections to determine if your project has active allocations.
 
 ## Getting More Time
 

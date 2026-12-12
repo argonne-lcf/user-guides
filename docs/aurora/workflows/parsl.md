@@ -170,7 +170,7 @@ python my_parsl_workflow.py
 
 When executing this script, the script will block until all tasks are completed. You may wish to check the scheduler to verify that Parsl queues a job to execute the tasks.
 
-## Parsl Config for Ensemble of Multinode MPI tasks tasks run over many PBS Jobs
+## Parsl Config for Ensemble of Multinode MPI tasks run over many PBS Jobs
 
 In the previous example, `mpiexec` was used as a launcher, rather than an executor.  In order to run applications that have MPI communication, `mpiexec` has to be used a different way by Parsl.  To run MPI applications, use the `SimpleLauncher` and the `MPIExecutor`.  Note that the configuration has to set `max_workers_per_block` to align with the resource needs of the application.  The `MPIExecutor` can only run tasks that use more than one node.
 
@@ -326,7 +326,7 @@ aurora_single_tile_config = Config(
 )
 ```
 
-Then submit the the workflow with a PBS batch script:
+Then submit the workflow with a PBS batch script:
 ```bash linenums="1"
 #!/bin/bash -l
 #PBS -l select=1

@@ -18,7 +18,7 @@ Globus is a service that provides research data management, including managed tr
 
 ## Logging into Globus with your ALCF Login
 
-ALCF researchers can use their ALCF Login username and passcode to access Globus. Go to the [Globus website](https://www.globus.org/) and click on Log In in the upper right corner of the page.
+ALCF researchers can use their ALCF Login username and passcode to access Globus. Go to the [Globus website](https://www.globus.org/) and click **Log In** at the upper right of the page.
 
 ![Logging into Globus](files/login-screen.png){ width="700" }
 /// caption

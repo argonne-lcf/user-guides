@@ -50,7 +50,7 @@ Polaris and Eagle to be upgraded between Aug 17 - Aug 19, 2026.
 - Upgrade to SLES 15 SP7
 - Upgrade to HPE PE 26.03
 - Upgrade to NVIDIA driver/cuda
-  - NVIDIA driver Driver Version: 580.65.06 CUDA Version: 13.0
+  - NVIDIA driver 580.65.06, CUDA 13.0
   - NVIDIAN hpc_sdk 25.9 CUDA Version: 13.0
 - Upgrade to Slingshot Host stack to 14.0.1
 
