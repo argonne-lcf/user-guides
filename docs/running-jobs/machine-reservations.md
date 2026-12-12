@@ -12,7 +12,7 @@ A **5-business-day** lead time is recommended to ensure timely approval. Request
 
 /// info | Disclaimer
 
-Approval for reservation requests is subject to their appropriateness and machine availability. Not all requests will be approved. It is particularly difficult to accommodate reservation requests during busy times of the year, e.g., Supercomputing, end of the ALCC and INCITE allocation cycles.
+Approval for reservation requests is subject to their appropriateness and machine availability. Not all requests will be approved. Reservations are especially hard to fit in at busy times of the year, such as around the annual Supercomputing (SC) conference and its submission deadlines, and at the end of the ALCC and INCITE allocation cycles.
 ///
 
 /// info | Kindness Policy

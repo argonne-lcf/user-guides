@@ -220,6 +220,7 @@ SSH’s
 strided
 (?i)suballocation(s)?
 (?i)subjob(s)?
+(?i)supercomputing
 SYCL
 telegraf
 TensorFlow
