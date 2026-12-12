@@ -435,7 +435,7 @@ PBS will *accept* a job array submission to `prod` with up to 100 subjobs, but i
 You can also apply the throttle to an already-submitted array without resubmitting:
 
 ```bash
-qalter -A <project> -J 0-99%10 <job_array_id>[]
+qalter -A <project> -J 0-99%10 <arrayid>[]
 ```
 
 If you cannot express your work within the concurrent limit (for example you want many subjobs running at once), submit the array to `preemptable` (limit 20) instead of `prod`, or drive the tasks with a [workflow management tool](../polaris/workflows/balsam.md) such as Balsam rather than a job array.
