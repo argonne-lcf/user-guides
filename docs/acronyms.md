@@ -42,7 +42,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | GTL     | GPU Transfer Library (HPE Cray) |
 | HBM     | High Bandwidth Memory |
 | HDR     | High Data Rate (InfiniBand) |
-| HPC     | High Performance Computing |
+| HPC     | High-Performance Computing |
 | HPCM    | HPE Performance Cluster Manager |
 | HPE     | Hewlett Packard Enterprise |
 | HSI     | High-Speed Interface |
