@@ -3,6 +3,8 @@ level: error
 message: "Please use '%s' instead of '%s'."
 ignorecase: true
 scope: text
+# A hyphenated key (auto-train) also has to be added to the exception in
+# .vale.ini's TokenIgnores, or it never matches in plain prose (#1437).
 swap:
   acknowledgment: acknowledgement
   acknowledgments: acknowledgements

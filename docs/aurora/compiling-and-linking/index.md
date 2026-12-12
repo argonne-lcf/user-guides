@@ -13,9 +13,9 @@ keywords:
 
 If your build system does not require GPUs for the build process, the compilation of GPU-accelerated codes is generally expected to work well on the Aurora login nodes. If your build system _does_ require GPUs, then currently that must be done on the compute nodes either via an [interactive](../running-jobs-aurora.md#interactive-jobs-on-compute-nodes) or batch job submission. Doing this interactively in a single-node job may be the preferred route as it also provides an opportunity to quickly test the executable.
 
-## Filesystem
+## File System
 
-It is helpful to realize that the home filesystem is `gecko` and the `project` spaces reside on the Lustre filesystem called `Flare`. The filesystems are not backed up, and users should take care to retain copies of important files (e.g., local resources or ALCF's `eagle` filesystem).
+It is helpful to realize that the home file system is `gecko` and the `project` spaces reside on the Lustre file system called `Flare`. The file systems are not backed up, and users should take care to retain copies of important files (e.g., local resources or ALCF's `eagle` file system).
 
 ## oneAPI Programming Environment
 

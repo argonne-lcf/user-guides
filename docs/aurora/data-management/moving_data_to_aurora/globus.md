@@ -10,10 +10,10 @@ keywords:
 
 # Transferring Files through Globus
 
-## Flare filesystem
+## Flare file system
 For transfers to/from [Flare](../lustre/flare.md), you may use the Globus collection [`alcf#dtn_flare`](https://app.globus.org/file-manager?origin_id=f39a7a0f-5bfc-46ce-9615-ba9f8592814f&two_pane=false).
 
-## Home filesystem
+## Home file system
 Currently, for transfers to/from Aurora `/home`, only Globus Connect Personal is supported. Perform the following steps to transfer data to/from there:
 
 1. On a fresh connection to the login nodes, ensure no proxies are being set (which may require commenting out the proxy settings in the `~/.bashrc` or `~/.bash_profile` files), and execute:

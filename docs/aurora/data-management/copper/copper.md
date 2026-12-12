@@ -9,7 +9,7 @@ Copper is a read-only cooperative caching layer for scalable metadata and data r
 
 ## Introduction
 
-Copper is designed to address a common bottleneck in large jobs: many compute nodes trying to load the same files at the same time. Rather than having every rank repeatedly hit the filesystem for identical metadata and data, Copper allows those reads to be coordinated through a read-only cooperative cache. In practice, this reduces redundant filesystem traffic, eases contention during startup, and improves scalability for distributed workloads that repeatedly read the same inputs.
+Copper is designed to address a common bottleneck in large jobs: many compute nodes trying to load the same files at the same time. Rather than having every rank repeatedly hit the file system for identical metadata and data, Copper allows those reads to be coordinated through a read-only cooperative cache. In practice, this reduces redundant file system traffic, eases contention during startup, and improves scalability for distributed workloads that repeatedly read the same inputs.
 
 Copper places a read-only FUSE mount in front of selected input paths and uses an RPC overlay tree so that data can be fetched once and reused efficiently across the allocation. This helps limit unnecessary pressure on the storage system and network while making better use of the high-speed interconnect for repeated read-mostly access patterns.
 
@@ -58,7 +58,7 @@ time mpirun --np ${NRANKS} --ppn ${RANKS_PER_NODE} \
 stop_copper.sh -d ${APP_BASE}/copper-logs-dir -v ${MY_COPPER_MOUNT}
 ```
 
-If you omit the Copper-prefixed path, your application reads directly from the filesystem as usual.
+If you omit the Copper-prefixed path, your application reads directly from the file system as usual.
 
 ## Starting and Stopping Copper
 
