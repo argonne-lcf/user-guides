@@ -399,12 +399,12 @@ Within a subjob, the environment variable `PBS_ARRAY_INDEX` will contain the ind
 ### Interacting with job arrays
 
 The status of job arrays can be queried with the command:
-```shell
+```bash
 qstat -t
 ```
 
 When interacting with a job array with commands like `qdel` or `qalter`, include the brackets with the jobid, e.g.:
-```shell
+```bash
 qdel 1991684[]
 ```
 

@@ -105,14 +105,14 @@ If you submit a [job array](example-job-scripts.md#job-array-example) to the Pol
 
 To diagnose, look at the array and its subjobs:
 
-```shell
+```bash
 qstat -t <job_array_id>[]
 qstat -was1 <job_array_id>[]
 ```
 
 To fix, throttle the number of concurrently eligible subjobs with `%<num_concurrent>` so it never exceeds the queue limit (e.g. `%10` for Polaris `prod`). You can do this at submit time or on an already-submitted array:
 
-```shell
+```bash
 #PBS -J 0-99%10                    # at submission
 qalter -J 0-99%10 <job_array_id>[] # on an existing array
 ```

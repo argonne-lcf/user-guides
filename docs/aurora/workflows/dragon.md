@@ -33,13 +33,13 @@ The last installation step that calls `dragon-config` is necessary to enable `dr
 
 Dragon driver scripts written with the Python API should be executed with the `dragon` application:
 
-```shell
+```bash
 dragon my_dragon_script.py
 ```
 
 Alternatively, it can be launched with the python binary but the `-m` flag should be set to `dragon`:
 
-```shell
+```bash
 python -m dragon my_dragon_script.py
 ```
 
