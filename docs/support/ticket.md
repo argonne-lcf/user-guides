@@ -15,8 +15,8 @@ Before contacting ALCF Support, be sure to check the **Known Issues** pages for 
   
 When emailing support, include:
 
-- Your ALCF Username
-- Your project shortname
+- Your ALCF username
+- Your project short name (what you pass to `qsub -A`)
 - The system(s) you're having issues with (Polaris, Sophia, Aurora, etc.)
 - Additional information to help us debug your issue. See [Job Failures](./ticket.md#job-failures), [Python Issues](./ticket.md#python-issues), [Installation/compilation issues](./ticket.md#installation-compiling-issues) sections below for additional details to be included in your ticket
 
