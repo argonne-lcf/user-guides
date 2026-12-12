@@ -74,7 +74,7 @@ In particular, it retains the core 4D parallelism[^4d] functionality of the [NVI
     TP=2 NLAYERS=10 DATA_FILE_LIST=ALCF/data-lists/aurora/books.txt bash train_aGPT_7B.sh
     ```
 
-    This will launch a distributed pre-training run with:
+    This will launch a distributed pretraining run with:
 
     - `NLAYERS=10`: Llama style model consisting of 10 layers
 
