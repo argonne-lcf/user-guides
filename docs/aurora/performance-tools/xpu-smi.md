@@ -8,9 +8,11 @@ This is a tool for monitoring and managing Intel data center GPUs and it is desi
 ## Instruction
 
 ### Loading the module
+```bash
+module load xpu-smi
+xpu-smi --version
 ```
-$ module load xpu-smi
-$ xpu-smi --version
+``` { .output .no-copy }
 xpu-smiCLI:
     Version: 1.2.39.20240906
     Build ID: 11f3c29a
@@ -23,8 +25,10 @@ Service:
 ```
 
 ### Usage of `xpu-smi`
+```bash
+xpu-smi -h
 ```
-$ xpu-smi -h
+``` { .output .no-copy }
 Intel XPU System Management Interface -- v1.2
 Intel XPU System Management Interface provides the Intel datacenter GPU model. It can also be used to update the firmware.
 Intel XPU System Management Interface is based on Intel oneAPI Level Zero. Before using Intel XPU System Management Interface, the GPU driver and Intel oneAPI Level Zero should be installed rightly.
@@ -53,9 +57,12 @@ Subcommands:
   stats                       List the GPU statistics.
   dump                        Dump device statistics data.
   log                         Collect GPU debug logs.
+```
 
-
-$ xpu-smi -h dump
+```bash
+xpu-smi -h dump
+```
+``` { .output .no-copy }
 Dump device statistics data.
 
 Usage: xpu-smi dump [Options]
@@ -126,8 +133,10 @@ Options:
 
 ### Discover the GPU devices on an Aurora compute node
 
+```bash
+xpu-smi discovery
 ```
-$ xpu-smi discovery
+``` { .output .no-copy }
 +-----------+--------------------------------------------------------------------------------------+
 | Device ID | Device Information                                                                   |
 +-----------+--------------------------------------------------------------------------------------+
@@ -179,8 +188,10 @@ $ xpu-smi discovery
 
 ### Monitoring GPU utilization, GPU power, GPU frequency and GPU memory utilization of six GPUs on an Aurora compute node
 
+```bash
+xpu-smi dump -d 0 1 2 3 4 5 -m 0 1 2 5
 ```
-$ xpu-smi dump -d 0 1 2 3 4 5 -m 0 1 2 5
+``` { .output .no-copy }
 Timestamp, DeviceId, GPU Utilization (%), GPU Power (W), GPU Frequency (MHz), GPU Memory Utilization (%)
 23:48:25.043,    0,  N/A, 280.50, 1600.00,  N/A
 23:48:25.043,    1,  N/A, 286.91, 1600.00,  N/A

@@ -30,7 +30,9 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
 
 1.  Check the current version
    ```bash
-    $ popc --version
+    popc --version
+   ```
+   ``` { .output .no-copy }
     POPLAR version 3.1.0 (e12d5f9f01)
     clang version 15.0.0 (bab932b4fc4cdb58bb009370384b2c41579bd9d9)
    ```

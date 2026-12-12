@@ -62,8 +62,11 @@ See `csctl -h` for more options.
 
 Add `-h` to a command for help for that command, e.g. `csctl get -h` or `csctl cancel -h`. 
 
-```console
-$ csctl -h
+```bash
+csctl -h
+```
+
+``` { .output .no-copy }
 Cerebras cluster command line tool.
 
 Usage:

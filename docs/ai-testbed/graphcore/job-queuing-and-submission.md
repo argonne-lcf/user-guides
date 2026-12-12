@@ -45,8 +45,11 @@ sbatch --ipus=1 --output=mnist-poptorch-output.log submit-mnist-poptorch-job.sh
 
 The `squeue` command provides information about jobs located in the Slurm scheduling queue.
 
-```console
-$ squeue
+```bash
+squeue
+```
+
+``` { .output .no-copy }
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
               2572       p64 Graphcor username  R       1:12      1 gc-poplar-02
 ```
@@ -55,8 +58,11 @@ $ squeue
 
 SInfo is used to view partition and node information for a system running Slurm.
 
-```console
-$ sinfo
+```bash
+sinfo
+```
+
+``` { .output .no-copy }
 PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
 p64*         up   infinite      3   idle gc-poplar-[02-04]
 ```

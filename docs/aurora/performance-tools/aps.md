@@ -18,17 +18,23 @@ Application Performance Snapshot displays key optimization areas and suggests sp
 ## Instruction
 
 ### Loading the module
+```bash
+module load oneapi
+aps --version
 ```
-$ module load oneapi
-$ aps --version
+
+``` { .output .no-copy }
 Intel(R) VTune(TM) Profiler 2025.0.1 (build 629235) Command Line Tool
 Copyright (C) 2009 Intel Corporation. All rights reserved.
 
 ```
 
 ### Usage of `aps` and `aps-report`
-```console
-$ aps -h
+```bash
+aps -h
+```
+
+``` { .output .no-copy }
 Intel(R) VTune(TM) Profiler 2025.0.1 (build 629235) Command Line Tool
 Copyright (C) 2009 Intel Corporation. All rights reserved.
 Usage: 1. aps [--result-dir=<dir> | -r=<dir>] [--start-paused] [--collection-mode=<mode> | -c=<mode>] <app>
@@ -50,11 +56,13 @@ Usage: 1. aps [--result-dir=<dir> | -r=<dir>] [--start-paused] [--collection-mod
 4. Show additional product info. Where <option> can be:
      --help, -h show this help and exit
      --version show version information and exit
+```
 
+```bash
+aps-report -h
+```
 
-
-
-$ aps-report -h
+``` { .output .no-copy }
 Usage: aps-report [keys] [options] <file-name(s)>
 
 General KEYS:
@@ -185,13 +193,13 @@ FILE-NAMES:
 ### Running with an MPI application
 
 #### Collection on compute nodes
-```
-$ mpirun <mpi arguments> aps -r <aps_result_dir> <application> <args>
+```bash
+mpirun <mpi arguments> aps -r <aps_result_dir> <application> <args>
 ```
 
 #### HTML report generation
-```
-$ aps --report <aps_result_dir>
+```bash
+aps --report <aps_result_dir>
 ```
 
 ## Simple examples
@@ -200,8 +208,11 @@ $ aps --report <aps_result_dir>
 
 #### Collection
 
+```bash
+mpirun -n 48 --ppn 12 gpu_tile_compact.sh aps -r aps_report_amr-wind_4N ../amr_wind abl_godunov_4N_ST100.inp 
 ```
-$ mpirun -n 48 --ppn 12 gpu_tile_compact.sh aps -r aps_report_amr-wind_4N ../amr_wind abl_godunov_4N_ST100.inp 
+
+``` { .output .no-copy }
 ==============================================================================
                 AMR-Wind (https://github.com/exawind/amr-wind)
 
@@ -224,8 +235,11 @@ vtune: Warning: EMON Collector Message: Warning: PMU counter(s) [FP0 FP1 FP2 ] i
 
 #### Report
 
+```bash
+aps --report /lus/flare/projects/Aurora_deployment/jkwack/JK_AT_Tools/Apps/amr-wind_v3.4.2/build_20250513/jk_test/aps_report_amr-wind_4N
 ```
-$ aps --report /lus/flare/projects/Aurora_deployment/jkwack/JK_AT_Tools/Apps/amr-wind_v3.4.2/build_20250513/jk_test/aps_report_amr-wind_4N
+
+``` { .output .no-copy }
 | Summary information
 |--------------------------------------------------------------------
   Application                   : amr_wind
@@ -354,8 +368,11 @@ Download the HTML file and open it on a web browser.
 
 #### `aps-report` CLI interface for the details
 
+```bash
+aps-report --metrics=? aps_report_amr-wind_4N/
 ```
-$ aps-report --metrics=? aps_report_amr-wind_4N/
+
+``` { .output .no-copy }
 | Available Metrics:
 |--------------------
 Elapsed Time
@@ -423,9 +440,13 @@ XVE State: Active Per Device
 XVE State: Stalled Per Device
 XVE State: Idle Per Device
 GPU Occupancy Per Device
+```
 
+```bash
+aps-report --metrics="GPU Stack Utilization Per Device, OpenMP Offload Time, GPU Accumulated Time Per Device, MPI Time" aps_report_amr-wind_4N
+```
 
-$ aps-report --metrics="GPU Stack Utilization Per Device, OpenMP Offload Time, GPU Accumulated Time Per Device, MPI Time" aps_report_amr-wind_4N
+``` { .output .no-copy }
 | Metric Table%
 |--------------------------------------------------------------------------------------------------------------------------------
 Metric Name                                Node Name           Rank    Device Type      Device Name   Metric Value   Outlier Type

@@ -22,11 +22,19 @@ This new virtual environment can then be used in a batch job as in this simple `
 ---8<--- "./GettingStarted/Examples/Crux/python/hello_world.py"
 ```
 
-```console
-$ qsub ./submit.sh
-12345.crux-pbs-0001.head.cm.crux.alcf.anl.gov
+```bash
+qsub ./submit.sh
+```
 
-$ cat submit.sh.o12345
+``` { .output .no-copy }
+12345.crux-pbs-0001.head.cm.crux.alcf.anl.gov
+```
+
+```bash
+cat submit.sh.o12345
+```
+
+``` { .output .no-copy }
 NUM_OF_NODES= 2 TOTAL_NUM_RANKS= 8 RANKS_PER_NODE= 4 THREADS_PER_RANK= 1
 Hello World from rank 0 of 8 on x1000c0s0b1n1
 Hello World from rank 1 of 8 on x1000c0s0b1n1

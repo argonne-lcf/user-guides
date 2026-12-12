@@ -11,9 +11,15 @@ The Spack PE is loaded into the environment by default as part of the Aurora PE.
 When a module within the Spack PE is loaded, several environment variables are updated to integrate the package into the user's environment. Additionally, the `PACKAGE_ROOT` variable is set to contain the path to the installation prefix of the package. For example, after loading `cmake`:
 
 ```bash
-$ echo $CMAKE_ROOT
+echo $CMAKE_ROOT
+```
+``` { .output .no-copy }
 /opt/aurora/23.275.2/spack/gcc/0.6.1/install/linux-sles15-x86_64/gcc-12.2.0/cmake-3.27.7-mbl7dvgbiblpavhu53h5cheyrmpaikdz
-$ ls -a $CMAKE_ROOT
+```
+```bash
+ls -a $CMAKE_ROOT
+```
+``` { .output .no-copy }
 .  ..  bin  doc  share  .spack
 ```
 

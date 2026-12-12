@@ -39,7 +39,10 @@ For applications consisting of a mix of programming languages that use MPI, it i
 A suite of build tools and libraries are available in the default Aurora PE environment. Users can look at the list of available modules with `module avail` to find build tools such as `cmake`.
 
 ```bash
-$ module load cmake
-$ cmake --version
+module load cmake
+cmake --version
+```
+
+``` { .output .no-copy }
 cmake version 3.31.11
 ```
