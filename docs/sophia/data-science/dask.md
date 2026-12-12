@@ -8,7 +8,7 @@ tags:
 [Dask](https://www.dask.org/) is a Python library for parallel and distributed computing. A Dask cluster is composed of one scheduler that coordinates the job of many workers, which can have access to CPU or GPU resources. 
 
 [RAPIDS](https://rapids.ai/) is a suite of software libraries by NVIDIA for "building end-to-end data science and analytics pipelines on GPUs". 
-For example, RAPIDS' [`cuDF`](https://github.com/rapidsai/cudf), [`cuPY`](https://github.com/cupy/cupy), [`cuML`](https://github.com/rapidsai/cuml) libraries implement common Pandas, Numpy and Scikit-learn APIs, respectively, allowing to run them at scale on a GPU cluster, using Dask.
+For example, RAPIDS' [`cuDF`](https://github.com/rapidsai/cudf), [`cuPY`](https://github.com/cupy/cupy), [`cuML`](https://github.com/rapidsai/cuml) libraries implement common Pandas, NumPy and Scikit-learn APIs, respectively, allowing to run them at scale on a GPU cluster, using Dask.
 
 Here we show how to install RAPIDS and Dask in a conda environment on Sophia and how to start a cluster with GPU workers.
 

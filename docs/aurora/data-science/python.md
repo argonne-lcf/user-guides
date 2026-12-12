@@ -81,7 +81,7 @@ In addition, the number of GPU devices visible on each node depends on the `ZE_F
 
 On Aurora, users can access Intel's Python stack comprising of compilers and libraries for programming heterogeneous devices, namely the Data Parallel Extensions for Python (DPEP). DPEP is composed of three main packages for programming on CPUs and GPUs:
 
-- [dpnp](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for Numpy is a library that implements a subset of Numpy that can be executed on any data parallel device. The subset is a drop-in replacement of core Numpy functions and numerical data types, similar to CuPy for CUDA devices.
+- [dpnp](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for NumPy is a library that implements a subset of NumPy that can be executed on any data parallel device. The subset is a drop-in replacement of core NumPy functions and numerical data types, similar to CuPy for CUDA devices.
 - [dpctl](https://github.com/IntelPython/dpctl) - Data Parallel Control library provides utilities for device selection, allocation of data on devices, tensor data structure along with Python Array API Standard implementation (deprecated - see details below), and support for creation of user-defined data-parallel extensions.
 - [numba_dpex](https://github.com/IntelPython/numba-dpex) - Data Parallel Extensions for Numba is an extension to Numba compiler for programming data-parallel devices similar to developing programs with Numba for CPU or CUDA devices.
 
@@ -280,7 +280,7 @@ Note that the numba-dpex kapi allows for more complex data parallel kernels (e.g
 
 ### DLPack
 
-Thanks to dpctl supporting the Python Array API standard, both dpnp and dpctl provide interoperability with other Python libraries that follow the same standards, such as Numpy and PyTorch, through DLPack. This allows for zero-copy data access across the Python ecosystem.
+Thanks to dpctl supporting the Python Array API standard, both dpnp and dpctl provide interoperability with other Python libraries that follow the same standards, such as NumPy and PyTorch, through DLPack. This allows for zero-copy data access across the Python ecosystem.
 
 An example of using DLPack to pass arrays between dpnp and PyTorch is shown below
 
@@ -317,7 +317,7 @@ PyTorch view of dpnp array: tensor([-3,  1,  2,  3], device='xpu:0')
 
 /// info | DLPack notes on Aurora
 - `ZE_FLAT_DEVICE_HIERARCHY` must be set to `FLAT`
-- Zero-copy interoperability is supported between dpnp, dpctl, and PyTorch on CPU and GPU, and between Numpy as well on CPU only
+- Zero-copy interoperability is supported between dpnp, dpctl, and PyTorch on CPU and GPU, and between NumPy as well on CPU only
 - Numba-dpex does not directly support DLPack, however numba-dpex kernels take as inputs dpnp and dpctl arrays, thus interoperability between PyTorch and numba-dpex is available through those packages
 ///
 
