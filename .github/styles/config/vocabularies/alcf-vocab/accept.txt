@@ -139,6 +139,7 @@ Mellanox
 memhook
 memkind
 MEPs
+(?i)metacharacters?
 (?i)metamodules?
 Milvus
 Miniforge
