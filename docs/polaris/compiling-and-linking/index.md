@@ -54,9 +54,9 @@ The compilers invoked by the Cray MPI wrappers are listed for each programming e
 
 | Module | C   | C++   | Fortran   |
 |--------|-----|-------|-----------|
-| MPI Compiler Wrapper | cc  | CC    | ftn       |
-| PrgEnv-nvidia         | nvc | nvc++ | nvfortran |
-| PrgEnv-gnu           | gcc | g++   | gfortran  |
+| MPI Compiler Wrapper | `cc`  | `CC`    | `ftn`       |
+| `PrgEnv-nvidia`      | `nvc` | `nvc++` | `nvfortran` |
+| `PrgEnv-gnu`         | `gcc` | `g++`   | `gfortran`  |
 
 Note, while `gcc` and `g++` may be available in the default environment, the `PrgEnv-gnu` module is needed to provide gfortran.
 
