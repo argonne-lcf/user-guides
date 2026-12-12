@@ -57,7 +57,7 @@ After installation, you can start VS Code from your applications menu or from a 
 The Remote - SSH extension lets you use any remote machine with an SSH server as your development environment from inside VS Code.
 
 1. Open VS Code on your local machine.
-2. Click the **Extensions** view icon on the Activity Bar (or press `Ctrl+Shift+X`).
+2. Click the **Extensions** view icon on the Activity Bar (or press ++ctrl+shift+x++).
 3. In the search box, type `remote ssh`.
 4. Install **Remote - SSH** (publisher: Microsoft).
 
@@ -76,7 +76,7 @@ The VS Code Remote - SSH extension can work without configuration directly with 
 
 VS Code can guide you through creating or updating the SSH configuration file. For example, to add an entry for Aurora:
 
-1. Open the **Command Palette** (`Ctrl+Shift+P`).
+1. Open the **Command Palette** (++ctrl+shift+p++).
 2. Run **Remote-SSH: Add New SSH Host...**.
 3. When prompted, enter either:
     - `user@aurora.alcf.anl.gov`
@@ -133,7 +133,7 @@ After connecting, VS Code runs in a remote context, and you can open folders and
 
 ### Connect using the Command Palette
 
-1. Open the **Command Palette** (`Ctrl+Shift+P`).
+1. Open the **Command Palette** (++ctrl+shift+p++).
 2. Run **Remote-SSH: Open SSH Host...**.
 3. Enter `user@host-or-ip` if you have not configured `~/.ssh/config`, or choose a host from the list if you have.
 4. Once connected, use **File > Open Folder...** to open a directory on the remote host where your project files reside.
@@ -145,7 +145,7 @@ The status bar will show that VS Code is connected to the remote host, and you w
 To work efficiently with C and C++ code on the remote Linux server, install Microsoft’s C/C++ extension **in the remote context**.
 
 1. Connect to the remote host via Remote - SSH.
-2. In the remote VS Code window, open the **Extensions** view (`Ctrl+Shift+X`).
+2. In the remote VS Code window, open the **Extensions** view (++ctrl+shift+x++).
 3. Search for `C/C++` (publisher: Microsoft).
 4. Install the **C/C++** extension; VS Code will install it where your code and compiler live (on the remote host).
 
@@ -165,7 +165,7 @@ To configure the compilers on the remote host:
    module load oneapi # on Aurora
    ```
 3. **Open your C++ project folder** on the remote host in VS Code.
-4. Use **Terminal > Run Build Task...** or `Ctrl+Shift+B`. The C/C++ extension can:
+4. Use **Terminal > Run Build Task...** or ++ctrl+shift+b++. The C/C++ extension can:
     - Detect `CC` or `mpicxx` in your environment.
     - Offer to create a default `tasks.json` that compiles the active file.
 
@@ -248,7 +248,7 @@ Environment Modules ensure these commands point to the compiler version selected
 
 ### 4. Configure a build task
 
-1. In VS Code, open the **Command Palette** (`Ctrl+Shift+P`).
+1. In VS Code, open the **Command Palette** (++ctrl+shift+p++).
 2. Run **Tasks: Configure Default Build Task** or **C/C++: Edit Configurations (UI)**.
 3. If prompted, select `g++` (GCC) or `clang++` (Clang) as your compiler.
 4. VS Code will create a `.vscode/tasks.json` see example above.
@@ -258,7 +258,7 @@ Environment Modules ensure these commands point to the compiler version selected
 
 1. Make sure `helloworld.cpp` is the active editor tab.
 2. Run the default build task:
-    - Press `Ctrl+Shift+B`, or
+    - Press ++ctrl+shift+b++, or
     - Use **Terminal > Run Build Task...** and select the `C/C++: ... build active file` task.
 3. VS Code will invoke `g++` or `clang++` (provided by the loaded module) and produce an executable named `helloworld` in the same folder.
 4. Build output and any compiler errors appear in the integrated terminal.
