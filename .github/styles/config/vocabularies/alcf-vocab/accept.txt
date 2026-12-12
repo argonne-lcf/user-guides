@@ -272,6 +272,8 @@ VTune
 (?i)wireframe(s)?
 workdir
 Xeon
+Xming
 XPUs
 XQuartz
+Xwayland
 YAML
