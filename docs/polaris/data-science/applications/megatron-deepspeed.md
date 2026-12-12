@@ -89,4 +89,4 @@ various training options.
 
 [`ALCF/launch.sh`](https://github.com/argonne-lcf/Megatron-DeepSpeed/blob/main/ALCF/launch.sh)
 
-:   Identify available resources and build the command to be run, i.e., figure out how many: `{nodes, GPUs per node, GPUs total}`, to pass to `mpi{run,exec}` then, use this to build `mpiexec <mpiexec-args> python3 pretrain_gpt.py`.
+:   Identify available resources and build the command to be run, i.e., figure out how many: `{nodes, GPUs per node, GPUs total}`, to pass to `mpi{run,exec}` then, use this to build `mpiexec <args> python3 pretrain_gpt.py`.

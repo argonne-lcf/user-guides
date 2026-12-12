@@ -121,7 +121,7 @@ qsub -l select=1 -l walltime=01:00:00 -A <project> -k doe -l filesystems=flare:d
 You need to mount the container on all compute nodes. This is done via the `launch-dfuse.sh` script, which runs a `clush` command for `start-dfuse.sh`:
 
 ```bash linenums="1"
-launch-dfuse.sh ${DAOS_POOL}:${DAOS_CONT} # launched using clush on all compute nodes, mounted at: /tmp/<pool>/<container>
+launch-dfuse.sh ${DAOS_POOL}:${DAOS_CONT} # launched using clush on all compute nodes, mounted at: /tmp/${DAOS_POOL}/${DAOS_CONT}
 mount | grep dfuse # To confirm it is mounted
 
 ls /tmp/${DAOS_POOL}/${DAOS_CONT}/

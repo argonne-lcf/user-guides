@@ -92,9 +92,9 @@ rm ./${TMP_EXE}
 
 1. Start the Dask cluster
    ```bash
-   ./dask_start.sh <num_gpus> &
+   ./dask_start.sh <N> &
    ```
-   where `<num_gpus>` is the number of GPUs per node requested (the default is 8).
+   where `<N>` is the number of GPUs per node requested (the default is 8).
 
 
 ## Connect to the Dask cluster from Python

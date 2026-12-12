@@ -66,7 +66,7 @@ Recommended PBSPro options follow.
 ```bash linenums="1"
 #!/bin/bash -l
 #PBS -A <project>
-#PBS -N <your_JobName>
+#PBS -N my_job
 #PBS -l walltime=<value>
 #PBS -l filesystems=<requested_fs1:requested_fs2>
 #PBS -k doe

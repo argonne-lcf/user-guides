@@ -118,7 +118,7 @@ All of these install into your own directories. None of them needs `sudo`, and n
 | [`uv`](https://docs.astral.sh/uv/) | `uv tool install <package>` | `uv venv`, then `uv pip install <package>` | Fast. Creates [environments](https://docs.astral.sh/uv/pip/environments/) with pip interface. Can run [tools](https://docs.astral.sh/uv/guides/tools/) or [scripts](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies) without activating anything.  Not tied to a Python version. [Installs Python](https://docs.astral.sh/uv/guides/install-python/) itself. [Manages projects](https://docs.astral.sh/uv/guides/projects/) via `pyproject.toml`.  |
 | [`pipx`](https://pipx.pypa.io/) | `pipx install <package>` | n/a | One isolated environment per tool, linked into `~/.local/bin`. |
 | `pip` + `venv` | `pip install <package>` in an activated virtual environment | `python -m venv .venv`, then `pip install <package>` | Available everywhere. Requires activating the environment first. Tied to the base installation of a specific Python version. |
-| `conda` | `pip install <package>` in an activated environment | `conda create -n <env> python`, then `pip install <package>` | Use Conda for the environment and `pip` for packages that are only on PyPI. |
+| `conda` | `pip install <package>` in an activated environment | `conda create -n myenv python`, then `pip install <package>` | Use Conda for the environment and `pip` for packages that are only on PyPI. |
 
 ## Running and Installing Tools
 

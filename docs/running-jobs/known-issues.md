@@ -110,7 +110,7 @@ qstat -t <arrayid>[]
 qstat -was1 <arrayid>[]
 ```
 
-To fix, throttle the number of concurrently eligible subjobs with `%<num_concurrent>` so it never exceeds the queue limit (e.g. `%10` for Polaris `prod`). You can do this at submit time or on an already-submitted array:
+To fix, throttle the number of concurrently eligible subjobs with `%<N>` so it never exceeds the queue limit (e.g. `%10` for Polaris `prod`). You can do this at submit time or on an already-submitted array:
 
 ```bash
 #PBS -J 0-99%10                    # at submission
