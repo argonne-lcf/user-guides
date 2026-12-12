@@ -118,7 +118,7 @@ Jin
 (?i)jobid(s)?
 Karniadakis
 Keras
-keytab
+(?i)keytabs?
 Khronos
 Kitware
 Kokkos
