@@ -109,7 +109,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | SYCL    | Single-source heterogeneous programming using C++ |
 | TCP     | Transmission Control Protocol |
 | TDP     | Thermal Design Power |
-| TOPS    | Tera Operations Per Second |
+| TOPS    | Trillion Operations Per Second |
 | UAN     | User Access Node |
 | UCX     | Unified Communication X |
 | UMD     | User Mode Driver |
