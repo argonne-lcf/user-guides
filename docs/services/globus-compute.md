@@ -366,7 +366,7 @@ with Executor(endpoint_id=endpoint_id,
 
 ### Using GPUs
 
-Polaris has 4 Nvidia A100 GPUs per node.  To distribute functions across GPUs in a Polaris job, use the configuration option `available_accelerators`.  To assign 1 GPU per worker, set `available_accelerators` to 4:
+Polaris has 4 NVIDIA A100 GPUs per node.  To distribute functions across GPUs in a Polaris job, use the configuration option `available_accelerators`.  To assign 1 GPU per worker, set `available_accelerators` to 4:
 
 ```python
 endpoint_id = "9a947ba5-f537-4681-acf3-cc66485aadec" # Polaris endpoint
@@ -390,7 +390,7 @@ This `user_endpoint_config` process 4 functions concurrently per node, pinning e
 
 The most common pitfall users will encounter is that the endpoint gets into a loop of queuing and running jobs that immediately fail.
 
-To stop this behavior, delete the pid file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, login to the target machine and execute this command:
+To stop this behavior, delete the PID file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, login to the target machine and execute this command:
 ```bash
 rm ~/.globus_compute/*/daemon.pid
 ```
@@ -442,7 +442,7 @@ If the version of `parsl` differs from the MEP environment version, you will get
 parsl.executors.errors.BadStateException: Executor GlobusComputeEngine-HighThroughputExecutor failed due to: Manager version info py.v=3.12 parsl.v=2026.04.20 does not match interchange version info py.v=3.13 parsl.v=2026.02.23
 ```
 
-To fix this, in your environment on the target machine (Polaris, Crux, etc.), install the correct parsl version:
+To fix this, in your environment on the target machine (Polaris, Crux, etc.), install the correct Parsl version:
 ```bash
 pip install --upgrade parsl==2026.02.23
 ```

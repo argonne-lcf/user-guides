@@ -144,7 +144,7 @@ multigrid
 (?i)multinode
 multiprocess
 multithreaded
-multiuser
+(?i)multiuser
 (?i)nanoscale
 NCCL
 ncu
