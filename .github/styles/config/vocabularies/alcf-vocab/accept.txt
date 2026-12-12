@@ -175,6 +175,7 @@ PBS
 pbsnodes
 PBSPro
 PCIe
+(?i)per se
 Perfetto
 Perlmutter
 PETSc
