@@ -62,8 +62,8 @@ PIs without an ALCF account should submit an ALCF account request by filling out
 There are multiple ways to navigate to the Collections tab in "Endpoints":
 
 1. [Click the link to get started](https://app.globus.org/file-manager/collections/05d2c76a-e867-4f67-aa57-76edeb0beda0/shares). It will take you to the Collections tab for Eagle. **OR**
-2. Click on 'Endpoints' located in the left panel of the [Globus web app](https://app.globus.org/endpoints). Type "alcf#dtn_eagle" (for Eagle) in the search box located at the top of the page and click the magnifying glass to search. Click on the Managed Public Endpoint "alcf#dtn_eagle" from the search results. Click on the Collections tab. **OR**
-3. Click on 'File Manager' located in the left panel of the Globus web app. Search for 'alcf#dtn_eagle' and select it in the Collection field. Select your project directory or a subdirectory that you would like to share with collaborators as a Globus guest collection. Click on 'Share' on the right side of the panel, which will take you to the Collections tab.
+2. Click on 'Endpoints' located in the left panel of the [Globus web app](https://app.globus.org/endpoints). Type `alcf#dtn_eagle` (for Eagle) in the search box located at the top of the page and click the magnifying glass to search. Click on the Managed Public Endpoint `alcf#dtn_eagle` from the search results. Click on the Collections tab. **OR**
+3. Click on 'File Manager' located in the left panel of the Globus web app. Search for `alcf#dtn_eagle` and select it in the Collection field. Select your project directory or a subdirectory that you would like to share with collaborators as a Globus guest collection. Click on 'Share' on the right side of the panel, which will take you to the Collections tab.
 
 **Note:** When you select an endpoint to transfer data to/from, you may be asked to authenticate with that endpoint. Follow the instructions on screen to activate the endpoint and to authenticate. You may also have to provide Authentication/Consent for the Globus web app to manage collections on this endpoint.
 
@@ -275,7 +275,7 @@ Groups are constructs that enable multi-user data collaboration. A PI (and an Ac
 
 **6. What are some of the Common Errors you see and what do they mean?**
 
-```output
+``` { .output .no-copy }
 - EndpointNotFound   -  Wrong endpoint name 
 - PermissionDenied    -  If you do not have permissions to view or modify the collection on <endpoint>
 - ServiceUnavailable  -  If the service is down for maintenance
@@ -322,7 +322,7 @@ Choose Access Manager and "Add Role"
 **6. What is the high-level workflow for setting up a guest collection?**
 
 1. PI requests a compute or data-only allocation project.
-2. Once the request is approved, ALCF staff sets up a project, unixgroup, and project directory.
+2. Once the request is approved, ALCF staff sets up a project, Unix group, and project directory.
 3. A Globus sharing policy is created for the project with appropriate access controls, provided the PI has an active ALCF account.
 4. PI creates a guest collection for the project, using the Globus mapped collection for the file system (`alcf#dtn_eagle`)
 
@@ -393,9 +393,9 @@ Yes, an Access Manager will see the "Permissions" tab at the top of the shared c
 
 No. An access manager cannot create a collection, only a PI can do that. The access manager can however share folders and sub-folders from the collections that are shared with them.
 
-**7. Can an Access Manager leave a globus group or withdraw membership request for collaborators?**
+**7. Can an Access Manager leave a Globus group or withdraw membership request for collaborators?**
 
-Yes. Go to `alcf#dtn_eagle` -> Groups > group_name -> Members -> click on specific user -> Role & Status -> Set the appropriate status.
+Yes. Go to `alcf#dtn_eagle` -> Groups -> your group -> Members -> click on specific user -> Role & Status -> Set the appropriate status.
 
 ![Permission denied](files/roles.png){ width="700" }
 /// caption
