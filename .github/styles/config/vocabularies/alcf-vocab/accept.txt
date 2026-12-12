@@ -190,6 +190,7 @@ PETSc
 pkgconfig
 PMIx
 Polaris
+Ponte
 precompilation
 preemptable
 (?i)pseudopotentials?
@@ -225,6 +226,7 @@ SSH’s
 strided
 (?i)suballocation(s)?
 (?i)subjob(s)?
+(?i)subslices?
 (?i)supercomputing
 SYCL
 telegraf

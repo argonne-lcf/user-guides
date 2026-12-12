@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This a performance tool for Intel(R) oneAPI applications. It traces and profiles host/device activities, interactions and hardware utilizations for Intel(R) GPU applications.
+This is a performance tool for Intel oneAPI applications. It traces and profiles host and device activity, their interactions, and hardware utilization for Intel GPU applications.
 
 ### Features
 * Level Zero (L0) or Level Zero + OpenCL tracking/profiling
