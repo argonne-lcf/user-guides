@@ -58,7 +58,11 @@ then your project allocation has expired. You can submit an allocation renewal [
 /// tip | Viewing PBS job comments
 
 You can view the PBS comment associated with your job ID with the following command: 
+
+```bash
 qstat -was1 <jobid>
+```
+
 ///
 
 ### Comment: ```job held, too many failed attempts to run```
