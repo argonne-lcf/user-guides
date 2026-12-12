@@ -6,7 +6,7 @@ Crux has AMD processors on the login nodes (crux-login-01,02) and AMD processors
 To launch an interactive job and acquire a compute node for compiling, use:
 
 ```bash
-qsub -I -q workq -A myProjectShortName -n 1 -t HH:MM:SS
+qsub -I -q workq -A <project> -l select=1 -l walltime=HH:MM:SS -l filesystems=home:eagle
 ```
 
 The default programming environment on the Crux compute nodes is currently Cray: `PrgEnv-cray`. The GNU programming environment `PrgEnv-gnu` is also available to users. It is recommended that the Cray MPI wrappers are used for building applications.
