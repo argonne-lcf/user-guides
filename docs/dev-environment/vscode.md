@@ -333,6 +333,6 @@ You can view your VS Code processes with the following command:
 
 Then you can delete those processes with the following:
 
-`kill -9 <PID>`
+`kill -9 <pid>`
 
 
