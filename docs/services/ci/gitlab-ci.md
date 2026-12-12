@@ -94,7 +94,7 @@ To gain access to the GitLab-CI environment, send an email to [support@alcf.anl.
 Include with the request:
 
 - [ ] That you are requesting access to the GitLab-CI environment at <https://gitlab-ci.alcf.anl.gov>
-- [ ] The ALCF Project shortname
+- [ ] The ALCF project short name
 - [ ] The PI’s name
 
 GitLab-CI jobs run as the triggering user on relevant systems. The triggering user's home directory will be used by Jacamar-CI to copy the git repository and cache files into `~/.jacamar-ci`. This job will run out of their home directory and consume file system quota. If you need more space, you should try to reference files in any ALCF Project allocations you have on shared file systems. Unfortunately, the initial git clone must run out of `~/.jacamar-ci` in your home directory.
