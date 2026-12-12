@@ -68,7 +68,7 @@ Suballocations let PIs control who in their team can run jobs, how much they are
 
 /// note
 
-Once submanagement is enabled for a project allocation, all job submissions must specify the suballocationID or the suballocationName. You can no longer submit jobs with just the project name.
+Once suballocation management is enabled for a project allocation, all job submissions must specify the suballocation ID or the suballocation name. You can no longer submit jobs with just the project name.
 ///
 
 ### Step 1: Create Suballocations (Project PI):
@@ -84,13 +84,13 @@ sbank new sub <allocationid> --name <nameofsuballoc>
 #### PI adds users to suballocations
 
 ```bash linenums="1"
-sbank e sub <project>::<nameofsuballoc> --add-user="<username1> <username2> ..."
+sbank e sub <project>::<suballocation> --add-user="<username1> <username2> ..."
 ```
 
 #### PI can change the name of a suballocation
 
 ```bash linenums="1"
-sbank e sub <suballocationID> --name=<new_name_of_suballocation>
+sbank e sub <suballocation> --name=<new_name_of_suballocation>
 ```
 
 By default, the primary suballocation (which is the default suballocation created when the allocation is created by ALCF) is unrestricted, i.e., enabled for all project members. That means all project members can submit jobs against the primary suballocation by default. All other suballocations are restricted by default, and users have to be added for each of them.
@@ -115,7 +115,7 @@ sbank e sub <primary suballocation id> --add-user="<username1> <username2> ..."
 #### PI changes start and end dates for a suballocation:
 
 ```bash linenums="1"
-sbank e sub <suballocationID> -S <start_date> -E <end_date>
+sbank e sub <suballocation> -S <start_date> -E <end_date>
 ```
 
 #### PI adds hours to a suballocation:
@@ -137,19 +137,19 @@ See `sbank e suballocation -h` for all the options.
 
 ### Step 3: Submit Jobs (Project team):
 
-Submit jobs to a suballocation. Note that the user should be on the suballocation’s user list. **Once submanagement is enabled for a project allocation, all job submissions must specify the `suballocationID` or the `suballocationName`.**
+Submit jobs to a suballocation. Note that the user should be on the suballocation’s user list. **Once suballocation management is enabled for a project allocation, all job submissions must specify the suballocation ID or the suballocation name.**
 
 Example:
 
 ```bash linenums="1"
-# Specify suballocationID
-qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <suballocationID> -q demand test.sh
+# Specify the suballocation ID
+qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <suballocation> -q demand test.sh
 ```
 or
 
 ```bash linenums="1"
 # Specify suballocation name
-qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <project>::<suballocationName> -q demand test.sh
+qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <project>::<suballocation> -q demand test.sh
 ```
 
 ### Useful commands:
