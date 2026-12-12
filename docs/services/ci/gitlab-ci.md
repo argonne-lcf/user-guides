@@ -482,7 +482,7 @@ The registry is served on port `8443` of the GitLab host. Image names therefore 
 gitlab-ci.alcf.anl.gov:8443/<group>/<subgroup>/<project>[/<image>]:<tag>
 ```
 
-Each project has its own registry namespace, browsable in the web UI under "Deploy" > "Container Registry". The exact image path for a project is shown on that page.
+Each project has its own registry namespace, which you can browse in the web UI under **Deploy** > **Container Registry**. The exact image path for a project is shown on that page.
 
 ### Enabling the Container Registry for a Project
 The registry follows the project's "Container Registry" feature toggle. If it is not visible, navigate to "Settings" > "General", expand "Visibility, project features, permissions", and ensure "Container Registry" is enabled.
