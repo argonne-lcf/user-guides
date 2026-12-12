@@ -11,13 +11,13 @@ qstat -u $USER
 ```
 
 ``` { .bash .no-copy }
-harms@aurora-uan-0009:~/working/all2all> qstat -u $USER
+<username>@<hostname>:~/working/all2all> qstat -u $USER
 
 aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov: 
                                                             Req'd  Req'd   Elap
 Job ID          Username Queue    Jobname    SessID NDS TSK Memory Time  S Time
 --------------- -------- -------- ---------- ------ --- --- ------ ----- - -----
-127750.aurora-* harms    workq    all2all       --    4   4    --  00:30 R   -- 
+127750.aurora-* <username> workq    all2all       --    4   4    --  00:30 R   -- 
 ```
 
 Next find a node the job is running on. Choose the first node in the list of `vnodes`:
@@ -26,7 +26,7 @@ qstat -f 127750 | grep exec_vnode
 ```
 
 ``` { .bash .no-copy }
-harms@aurora-uan-0009:~/working/all2all> qstat -f 127750 | grep exec_vnode
+<username>@<hostname>:~/working/all2all> qstat -f 127750 | grep exec_vnode
 exec_vnode = (x4305c2s6b0n0:ncpus=1)+(x4305c2s7b0n0:ncpus=1)+(x4305c4s0b0n0
 ```
 
@@ -43,12 +43,12 @@ CTI_WLM_IMPL=ssh gdb4hpc
     type: example
     open: True
 ``` { .output .no-copy }
-harms@aurora-uan-0009:~/working/all2all> ssh x4305c2s6b0n0
-harms@x4305c2s6b0n0:~> ps -eaf | grep mpiexec
-harms    108581 108569  0 16:05 ?        00:00:00 mpiexec -l --no-transfer --line-buffer --np 16 -ppn 4 --cpu-bind core ./a2a-p2p
-harms    109440 109354  0 16:11 pts/4    00:00:00 grep --color=auto mpiexec
-harms@x4305c2s6b0n0:~> module load gdb4hpc
-harms@x4305c2s6b0n0:~> CTI_WLM_IMPL=ssh gdb4hpc
+<username>@<hostname>:~/working/all2all> ssh x4305c2s6b0n0
+<username>@<hostname>:~> ps -eaf | grep mpiexec
+<username> 108581 108569  0 16:05 ?        00:00:00 mpiexec -l --no-transfer --line-buffer --np 16 -ppn 4 --cpu-bind core ./a2a-p2p
+<username> 109440 109354  0 16:11 pts/4    00:00:00 grep --color=auto mpiexec
+<username>@<hostname>:~> module load gdb4hpc
+<username>@<hostname>:~> CTI_WLM_IMPL=ssh gdb4hpc
 
 gdb4hpc 4.14.7 - Cray Line Mode Parallel Debugger
 With Cray Comparative Debugging Technology.
