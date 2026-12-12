@@ -270,7 +270,7 @@ print(f"Crux sum is {crux_future.result()}")
 
 ### Wrap Compiled Executable
 
-This is a simple example to show how to wrap a compiled executable with a python function for execution with a Globus Compute endpoint.  In this case, the shell command `hostname; sleep <sleeptime>` stands in for the path to an executable.
+This is a simple example to show how to wrap a compiled executable with a python function for execution with a Globus Compute endpoint.  In this case, the shell command `hostname; sleep <time>` stands in for the path to an executable.
 
 Paste your project name and the endpoint id in the script before execution.
 
