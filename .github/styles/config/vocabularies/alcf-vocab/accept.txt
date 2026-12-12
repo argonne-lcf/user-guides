@@ -16,6 +16,7 @@ bigmem
 (?i)biomolecular
 blaspp
 buildah
+(?i)callables
 Cass
 CCSs
 Cerebras
