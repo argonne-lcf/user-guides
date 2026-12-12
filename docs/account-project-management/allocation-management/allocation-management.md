@@ -90,7 +90,7 @@ sbank e sub <project>::<suballocation> --add-user="<username1> <username2> ..."
 #### PI can change the name of a suballocation
 
 ```bash linenums="1"
-sbank e sub <suballocation> --name=<new_name_of_suballocation>
+sbank e sub <suballocation> --name=<newname>
 ```
 
 By default, the primary suballocation (which is the default suballocation created when the allocation is created by ALCF) is unrestricted, i.e., enabled for all project members. That means all project members can submit jobs against the primary suballocation by default. All other suballocations are restricted by default, and users have to be added for each of them.
