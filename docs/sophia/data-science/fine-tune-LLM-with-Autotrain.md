@@ -3,13 +3,13 @@ tags:
   - LLMs
 ---
 
-# Autotrain
+# AutoTrain
 
-Autotrain, developed by Hugging Face, is a platform designed to simplify training cutting-edge models in various fields: NLP, LLM, CV, etc. [Read more](https://huggingface.co/docs/autotrain/main/en/tasks/llm_finetuning).
+AutoTrain, developed by Hugging Face, is a platform designed to simplify training cutting-edge models in various fields: NLP, LLM, CV, etc. [Read more](https://huggingface.co/docs/autotrain/main/en/tasks/llm_finetuning).
 
-## Create Python Virtual Environment for Autotrain
+## Create Python Virtual Environment for AutoTrain
 
-Let's first create a virtual environment for Autotrain, built on top of the minimal system Python installation located at `/usr/bin/python`:
+Let's first create a virtual environment for AutoTrain, built on top of the minimal system Python installation located at `/usr/bin/python`:
 
 ```bash
 mkdir -p venv_autotrain
@@ -18,7 +18,7 @@ source venv_autotrain/bin/activate
 pip3 install autotrain-advanced
 ```
 
-**Note:** If Autotrain doesn't work properly, you may have to reinstall `nvidia-ml-py`.
+**Note:** If AutoTrain doesn't work properly, you may have to reinstall `nvidia-ml-py`.
 
 ```bash
 pip3 uninstall nvidia-ml-py3 pynvml
@@ -68,7 +68,7 @@ hub:
 
 [More details](https://huggingface.co/docs/autotrain/en/config)
 
-## Run Autotrain to Fine-Tune Using the Config File
+## Run AutoTrain to Fine-Tune Using the Config File
 
 ```bash
 cd Path/to/save/the/adapter

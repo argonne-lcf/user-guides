@@ -594,7 +594,7 @@ nav:
       - Containers: sophia/containers/containers.md
       - Data Science:
         - Python: sophia/data-science/python.md
-        - Fine-tuning with Autotrain: sophia/data-science/fine-tune-LLM-with-Autotrain.md
+        - Fine-tuning with AutoTrain: sophia/data-science/fine-tune-LLM-with-Autotrain.md
         - Dask: sophia/data-science/dask.md
       - Visualization:
         - sophia/visualization/index.md
