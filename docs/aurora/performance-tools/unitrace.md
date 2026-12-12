@@ -130,7 +130,7 @@ AMReX (25.04-9-g30a9768150c4) finalized
 
 ```
 
-Download json files and open them with [Perfetto ](https://ui.perfetto.dev/#!/viewer)
+Download the JSON files and open them with [Perfetto](https://ui.perfetto.dev/#!/viewer)
 
 ![unitrace MPI/SYCL tracing](images/unitrace-perfetto-01.png "unitrace MPI/SYCL tracing") 
 
@@ -138,7 +138,7 @@ Download json files and open them with [Perfetto ](https://ui.perfetto.dev/#!/vi
 
 
 ## References
-[unitrace github repository](https://github.com/intel/pti-gpu/tree/master/tools/unitrace)  
+[unitrace GitHub repository](https://github.com/intel/pti-gpu/tree/master/tools/unitrace)  
 
 [2025 ALCF INCITE Hackathon virtual week](https://www.alcf.anl.gov/sites/default/files/2025-05/Part_1_light-weight-tools-iprof_unitrace_xpu-smi.pdf)
 
