@@ -40,6 +40,7 @@ Darshan
 Dask
 [Dd]ataflow
 (?i)dataloaders?
+(?i)datascience
 datetime
 deallocation
 debuginfo
