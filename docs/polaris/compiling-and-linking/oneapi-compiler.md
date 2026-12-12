@@ -28,7 +28,7 @@ icpx -std=c++17 -fsycl -fsycl-targets=nvptx64-nvidia-cuda -Xsycl-target-backend 
 ```
 
 ```
-harms@polaris-login-04:~/working/polaris/oneapi> icpx -v
+<username>@<hostname>:~/working/polaris/oneapi> icpx -v
 Intel(R) oneAPI DPC++/C++ Compiler 2023.2.0 (2023.2.0.20230721)
 Target: x86_64-unknown-linux-gnu
 Thread model: posix
@@ -60,10 +60,10 @@ ONEAPI_DEVICE_SELECTOR=cuda:gpu:3 ./a.out
 Expected output of sycl-ls and which platforms are available.
 
 ```
-harms@x3004c0s7b0n0:~> which sycl-ls
+<username>@<hostname>:~> which sycl-ls
 /soft/compilers/oneapi/release/2023.2/compiler/2023.2.1/linux/bin/sycl-ls
 
-harms@x3004c0s7b0n0:~> sycl-ls
+<username>@<hostname>:~> sycl-ls
 [opencl:acc:0] Intel(R) FPGA Emulation Platform for OpenCL(TM), Intel(R) FPGA Emulation Device 1.2 [2023.16.7.0.21_160000]
 [opencl:cpu:1] Intel(R) OpenCL, AMD EPYC 7543P 32-Core Processor                3.0 [2023.16.7.0.21_160000]
 [ext_oneapi_cuda:gpu:0] NVIDIA CUDA BACKEND, NVIDIA A100-SXM4-40GB 8.8 [CUDA 11.4]
