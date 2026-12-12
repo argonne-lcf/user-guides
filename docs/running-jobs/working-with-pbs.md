@@ -25,17 +25,17 @@ This page is the detailed reference for step one: requesting and managing resour
 
 
 ## Shell Commands:
-* [qsub](#qsub): Submit a job to run
-* [qstat](#qstat): Query the status of jobs/queues
-* [qalter](#qalter): Alter a queued job
-* [qdel](#qdel): Delete a queued or running job
-* [qmove](#qmove): Move a job to a different queue
-* [qhold,qrls](#qhold,qrls): Place/release a hold on a job in a queue
-* [qselect](#qselect): Utility to select JobIDs that meet criteria
-* [qmsg](#qmsg): Write a message into a job's output file
-* [qsig](#qsig): Send a signal to a job
-* [pbsnodes](#pbsnodes): Get information about the current state of nodes
-* [pbs-tui](https://github.com/saforem2/pbs-tui)[^uv]: A terminal user interface built with Textual for monitoring the scheduler
+* [`qsub`](#qsub): Submit a job to run
+* [`qstat`](#qstat): Query the status of jobs/queues
+* [`qalter`](#qalter): Alter a queued job
+* [`qdel`](#qdel): Delete a queued or running job
+* [`qmove`](#qmove): Move a job to a different queue
+* [`qhold,qrls`](#qhold,qrls): Place/release a hold on a job in a queue
+* [`qselect`](#qselect): Utility to select JobIDs that meet criteria
+* [`qmsg`](#qmsg): Write a message into a job's output file
+* [`qsig`](#qsig): Send a signal to a job
+* [`pbsnodes`](#pbsnodes): Get information about the current state of nodes
+* [`pbs-tui`](https://github.com/saforem2/pbs-tui)[^uv]: A terminal user interface built with Textual for monitoring the scheduler
     ```bash
     uvx pbs-tui
     ```
@@ -106,7 +106,7 @@ You also have to tell PBS how you want the chunks distributed across the physica
 
 - `-l place=[<arrangement>][: <sharing> ][: <grouping>]` where
     - arrangement is one of `free | pack | scatter | vscatter`
-        - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with ncpus=64, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
+        - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with `ncpus=64`, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
         - `free` means PBS can distribute them as it sees fit
         - `pack` means all chunks from one host. Note that this is not the minimum number of hosts, it is one host. If the chunks can't fit on one host, the qsub will fail.
         - `scatter` means take only one chunk from any given host.
@@ -343,7 +343,7 @@ Occasionally, the job will still show up in `qstat` after you try and `qdel` it.
 
 [Reference Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSReferenceGuide2022.1.pdf) Sec 2.7 page RG-36
 
-This is more for admins, but it can tell you what nodes are free (state), how many "CPUs" which is actually the number of threads (ncpus), how many GPUs (ngpus), and if the node is shared or not (sharing).
+This is more for admins, but it can tell you what nodes are free (`state`), how many "CPUs" which is actually the number of threads (`ncpus`), how many GPUs (`ngpus`), and if the node is shared or not (`sharing`).
 
 `pbsnodes <hostname>`: Everything there is to know about a node
 
