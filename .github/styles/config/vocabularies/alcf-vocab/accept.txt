@@ -1,3 +1,4 @@
+ACDC('s)?
 (?i)acknowledgement(s)?
 addressability
 ALCF
