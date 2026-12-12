@@ -97,9 +97,9 @@ rm ./${TMP_EXE}
    where `<num_gpus>` is the number of GPUs per node requested (the default is 8).
 
 
-## Connect to the Dask cluster from python
+## Connect to the Dask cluster from Python
 
-The following python script, `dask_example.py`, shows how to connect to a running Dask cluster, print the GPU uuid of each worker, and shut down the cluster:
+The following Python script, `dask_example.py`, shows how to connect to a running Dask cluster, print the GPU UUID of each worker, and shut down the cluster:
 
 ```python linenums="1" title="dask_example.py"
 from dask.distributed import Client
