@@ -14,7 +14,7 @@ We have a Globus collection each to move data to and from the `/projects` and `/
 + Use [`alcf#ai_testbed_projects`](https://app.globus.org/file-manager?origin_id=54b0a641-a1bf-4f51-af6e-4b6e7c97d28d&two_pane=false) for the `/projects` file system
 + Use [`alcf#ai_testbed_home`](https://app.globus.org/file-manager?origin_id=060f3154-422b-4db0-bae3-37b209e29753&two_pane=false) for the `/home` files system
 
-Relevant information regarding using globus can be found in [Using Globus on Theta](https://www.alcf.anl.gov/support-center/theta-and-thetagpu/using-globus-theta)
+For how to use Globus, see [Using Globus](../../data-management/data-transfer/using-globus.md).
 
 ## ALCF Storage Policies
 ALCF data policies are available in the **[Data Policy](../../policies/data-and-software-policies/data-policy.md)** 
