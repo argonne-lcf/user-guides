@@ -287,7 +287,7 @@ This model is run with the [imagenet dataset](https://image-net.org/).
 
 ### Output
 The expected output starts with this:
-```console
+``` { .output .no-copy }
 srun: job 10675 queued and waiting for resources
 srun: job 10675 has been allocated resources
 23:48:29.160 3555537 POPRUN [I] V-IPU server address picked up from 'vipu': 10.1.3.101:8090
@@ -316,7 +316,7 @@ srun: job 10675 has been allocated resources
 23:48:33.631 3555537 POPRUN [D] Using target options: {"ipuLinkDomainSize":"4","ipuLinkConfiguration":"default","ipuLinkTopology":"mesh","gatewayMode":"true","instanceSize":"4"}
 ```
 Expected output ends with this:
-```console
+``` { .output .no-copy }
 Graph compilation: 100%|██████████| 100/100 [00:04<00:00][1,0]<stderr>:2023-08-22T23:49:40.103248Z PO:ENGINE   3556102.3556102 W: WARNING: The compile time engine option debug.branchRecordTile is set to "5887" when creating the Engine. (At compile time it was set to 1471)
 [1,0]<stderr>:
 Loss:6.7539 [1,0]<stdout>:[INFO] Epoch 1████▌| 75/78 [02:42<00:06,  2.05s/it][1,0]<stderr>:
