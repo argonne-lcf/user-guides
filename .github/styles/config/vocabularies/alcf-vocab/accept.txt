@@ -12,6 +12,7 @@ backgrounding
 (?i)backtrace
 (?i)backtraces
 bigmem
+(?i)biomolecular
 blaspp
 buildah
 Cass
@@ -35,6 +36,7 @@ DAOS
 Darshan
 Dask
 [Dd]ataflow
+(?i)dataloaders?
 datetime
 deallocation
 debuginfo
@@ -54,6 +56,7 @@ EUs
 ezpz
 falkon
 Feedforward
+Fernbach
 FFmpeg
 (?i)file system(s)?
 filebeat
@@ -86,6 +89,7 @@ HPEs
 HPSS
 hwloc
 hyperthreading
+(?i)hyperthreads?
 hypre
 icpx
 icx
@@ -96,6 +100,7 @@ initio
 inode
 IPUs
 ipykernel
+Jacobians?
 JAX
 (?i)jobid(s)?
 Keras
@@ -115,6 +120,7 @@ logfile
 Lustre
 (?i)manpage
 MDTs
+Megatron
 Mellanox
 memhook
 memkind
@@ -136,6 +142,7 @@ multigrid
 multiprocess
 multithreaded
 multiuser
+(?i)nanoscale
 NCCL
 ncu
 NICs
@@ -176,6 +183,7 @@ PMIx
 Polaris
 precompilation
 preemptable
+(?i)pseudopotentials?
 PyTorch
 qalter
 qdel
@@ -218,6 +226,7 @@ torchcomms
 torchdata
 torchtune
 torchvision
+(?i)tracepoints?
 UANs
 ulimit
 umask(s)?
