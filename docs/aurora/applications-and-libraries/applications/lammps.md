@@ -19,9 +19,9 @@ ALCF provides assistance with build instructions, compiling executables, submitt
 
 LAMMPS is an open-source code, which can be downloaded from the [LAMMPS website](http://lammps.sandia.gov/download.html).
 
-## Building with KOKKOS package on Aurora
+## Building with the `KOKKOS` package on Aurora
 
-Users are encouraged to use CMake to build LAMMPS using the default compilers and the `kokkos-sycl-intel.cmake` configuration file included in the LAMMPS repo. An example helper script is provided where CMake is used to build LAMMPS using the KOKKOS package for GPU acceleration.
+Users are encouraged to use CMake to build LAMMPS using the default compilers and the `kokkos-sycl-intel.cmake` configuration file included in the LAMMPS repo. An example helper script is provided where CMake is used to build LAMMPS using the `KOKKOS` package for GPU acceleration.
 
 ```bash linenums="1"
 BASE=/path_to_lammps/

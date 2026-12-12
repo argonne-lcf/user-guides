@@ -56,7 +56,7 @@ squeue
 
 ## `sinfo`
 
-SInfo is used to view partition and node information for a system running Slurm.
+`sinfo` is used to view partition and node information for a system running Slurm.
 
 ```bash
 sinfo
@@ -67,11 +67,11 @@ PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
 p64*         up   infinite      3   idle gc-poplar-[02-04]
 ```
 
-For more information, see [SInfo](https://slurm.schedmd.com/sinfo.html).
+For more information, see the [`sinfo` documentation](https://slurm.schedmd.com/sinfo.html).
 
 ## `scancel`
 
-SCancel is used to signal or cancel jobs, job arrays, or job steps.
+`scancel` is used to signal or cancel jobs, job arrays, or job steps.
 
 ```bash
 scancel job_id

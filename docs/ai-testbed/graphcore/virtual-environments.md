@@ -4,8 +4,8 @@ For general guidance on creating and using Python environments, see [Python Envi
 
 ## Poplar SDK Setup
 
-The Poplar SDK is downloaded onto the graphcore systems at the `/software/graphcore/poplar_sdk/` location. The default poplar
-version (3.3.0) is enabled automatically upon logging into a graphcore node.
+The Poplar SDK is downloaded onto the Graphcore systems at the `/software/graphcore/poplar_sdk/` location. The default poplar
+version (3.3.0) is enabled automatically upon logging into a Graphcore node.
 
 Check if **Poplar** is setup correctly:
 
@@ -81,7 +81,7 @@ export PYTHONPATH=/software/graphcore/poplar_sdk/3.3.0/poplar-ubuntu_20_04-3.3.0
 
 ## PopTorch Environment Setup
 
-PopTorch is an extension of the Pytorch framework that is optimized for the IPU specific functionality. To activate the PopTorch environment, first create a virtual environment and activate it.
+PopTorch is an extension of the PyTorch framework that is optimized for the IPU specific functionality. To activate the PopTorch environment, first create a virtual environment and activate it.
 
 ```bash
 mkdir -p ~/venvs/graphcore

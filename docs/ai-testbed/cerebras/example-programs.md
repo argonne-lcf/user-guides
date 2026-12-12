@@ -22,7 +22,7 @@ export https_proxy=http://proxy.alcf.anl.gov:3128
 For all of these samples, if you want the training to use more than one CS3, either
 
 * add `--num_csx=2` (or 3 or 4) to the `cszoo fit` command line, or
-* add "trainer.init.backend.cluster_config.num_csx: 2" (or 3 or 4) to the config yaml, e.g.
+* add "trainer.init.backend.cluster_config.num_csx: 2" (or 3 or 4) to the config YAML, e.g.
 ```console
 trainer:
   init:
@@ -58,7 +58,7 @@ cszoo fit configs/bert_large_MSL128_sampleds.yaml --job_labels name=bert_pt --mo
 
 Note: the vocabulary file referenced in `/software/cerebras/dataset/bert_large/bert_large_MSL128_sampleds.yaml` is the same as the one at `/home/$(whoami)/R_2.10.0/modelzoo/src/cerebras/modelzoo/models/vocab/google_research_uncased_L-12_H-768_A-12.txt`. 
 
-The last parts of the output should resemble the following, with messages about cuda that should be ignored and are not shown.
+The last parts of the output should resemble the following, with messages about CUDA that should be ignored and are not shown.
 
 ```console
 2025-10-09 18:43:37,688 INFO:   Beginning appliance run
@@ -95,7 +95,7 @@ if [ -d "$MODEL_DIR" ]; then rm -Rf $MODEL_DIR; fi
 cszoo fit configs/params_gptj_6B_sampleds.yaml --job_labels name=gptj --model_dir $MODEL_DIR |& tee mytest.log
 ```
 
-Note: the validation has been commented out of the yaml to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_gptj_6B_sampleds.yaml`. 
+Note: the validation has been commented out of the YAML file to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_gptj_6B_sampleds.yaml`. 
 
 The last parts of the output should resemble the following:
 
@@ -129,7 +129,7 @@ if [ -d "$MODEL_DIR" ]; then rm -Rf $MODEL_DIR; fi
 cszoo fit configs/params_llama2_7b.yaml --job_labels name=llama2_7b --model_dir model_dir_llama2_7b |& tee mytest.log
 ```
 
-Note: the validation has been commented out of the yaml to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_llama2_7b.yaml`. 
+Note: the validation has been commented out of the YAML file to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_llama2_7b.yaml`. 
 
 Please find a sample output
 ```bash
@@ -184,7 +184,7 @@ if [ -d "$MODEL_DIR" ]; then rm -Rf $MODEL_DIR; fi
 cszoo fit configs/params_esm2_t12_35M_UR50D_modified.yaml --job_labels name=esm2_t12_35m --model_dir $MODEL_DIR |& tee mytest.log
 ```
 
-Note: the validation has been commented out of the yaml to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_esm2_t12_35M_UR50D_modified.yaml`. 
+Note: the validation has been commented out of the YAML file to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_esm2_t12_35M_UR50D_modified.yaml`. 
 
 Sample output for the end of a training run:
 ```bash
@@ -215,7 +215,7 @@ Saving checkpoint: 100%|██████████████████�
 ```
 
 ## Vision Transformer
-The cerebras transformer based vision classifier model implementation can be found at `modelzoo/models/vision/vision_transformer`. Configs for base and huge model of the vision transformer can be found at `modelzoo/models/vision/vision_transformer/configs`. This examples uses the ImageNet dataset preprocessed at path `/software/datasets/imagenet/`. 
+The Cerebras transformer based vision classifier model implementation can be found at `modelzoo/models/vision/vision_transformer`. Configs for base and huge model of the vision transformer can be found at `modelzoo/models/vision/vision_transformer/configs`. This examples uses the ImageNet dataset preprocessed at path `/software/datasets/imagenet/`. 
 
 First, source a Cerebras PyTorch virtual environment.
 ```bash
@@ -230,7 +230,7 @@ if [ -d "$MODEL_DIR" ]; then rm -Rf $MODEL_DIR; fi
 cszoo fit configs/params_vit_base_patch_16_imagenet_1k.yaml --job_labels name=vision_transformer --model_dir $MODEL_DIR |& tee mytest.log
 ```
 
-Note: the validation has been commented out of the yaml to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_vit_base_patch_16_imagenet_1k.yaml`. 
+Note: the validation has been commented out of the YAML file to decrease the run time of this sample. To run validation, uncomment the validation sections at the end of `configs/params_vit_base_patch_16_imagenet_1k.yaml`. 
 
 Sample output
 ```bash

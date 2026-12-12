@@ -131,7 +131,7 @@ You don't need to unmount the container on compute nodes; the PBS epilogue unmou
 
 To copy data into a container, see [DAOS data mover](../moving_data_to_aurora/datamover.md).
 
-Check different dfuse launching scripts at /soft/daos/bin.
+Check different `dfuse` launching scripts at `/soft/daos/bin`.
 
 Note: Applications which require mmap (specifically, torch titan) should use 
 ```bash linenums="1"

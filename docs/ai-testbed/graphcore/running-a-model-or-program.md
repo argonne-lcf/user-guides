@@ -3,7 +3,7 @@
 > **Note**:  Please be mindful of how you are using the system.
 For example, consider running larger jobs in the evening or on weekends.
 
-Running of any model or application includes graph compilation of the model that is then deployed on the IPUs. Below is the description of training a neural network for classification on the MNIST dataset using the PopTorch (pytorch framework optimized for IPU).
+Running of any model or application includes graph compilation of the model that is then deployed on the IPUs. Below is the description of training a neural network for classification on the MNIST dataset using the PopTorch (PyTorch framework optimized for IPU).
 
 ## Examples Repo
 
@@ -45,11 +45,11 @@ Execute the command:
 /opt/slurm/bin/srun --ipus=1 python mnist_poptorch.py
 ```
 
-All models are run using Slurm, with the `--ipus` indicating how many IPUs are need to be allocated for the model being run. This example uses a batch size of 8, and run for 10 epochs. It also set the device iteration to 50 which is the number of iterations the device should run over the data before returning to the user.  The dataset used in the example is derived from the TorchVision and the PopTorch dataloader is used to load the data required for the 50 device iterations from the host to the device in a single step.
+All models are run using Slurm, with the `--ipus` indicating how many IPUs are need to be allocated for the model being run. This example uses a batch size of 8, and run for 10 epochs. It also set the device iteration to 50 which is the number of iterations the device should run over the data before returning to the user.  The dataset used in the example is derived from `torchvision` and the PopTorch dataloader is used to load the data required for the 50 device iterations from the host to the device in a single step.
 
 The model used here is a simple CNN based model with an output from a classifier (softmax layer).
-A simple Pytorch model is translated to a PopTorch model using `poptorch.Options()`.
-`poptorch.trainingModel` is the model wrapping function on the Pytorch model. The first call to `trainingModel` will compile the model for the IPU. You can observe the compilation process as part of output of the above command.
+A simple PyTorch model is translated to a PopTorch model using `poptorch.Options()`.
+`poptorch.trainingModel` is the model wrapping function on the PyTorch model. The first call to `trainingModel` will compile the model for the IPU. You can observe the compilation process as part of output of the above command.
 
 ```console
 Graph compilation:   3%|▎         | 3/100 [00:00<00:03]2023-04-26T16:53:21.225944Z PL:POPLIN    3680893.3680893 W: poplin::preplanMatMuls() is deprecated! Use poplin::preplan() instead

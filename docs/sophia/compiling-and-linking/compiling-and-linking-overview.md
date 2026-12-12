@@ -25,7 +25,7 @@ For CUDA codes, please note that there is a new driver (v470) and default CUDA t
 
 - `nvcc`
 
-The default Nvidia installed software will be in your PATH on compute nodes (not on login nodes).
+The default NVIDIA installed software will be in your PATH on compute nodes (not on login nodes).
 
 ```bash
 which nvcc
