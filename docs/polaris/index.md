@@ -12,10 +12,11 @@ Polaris is a 560-node HPE Apollo 6500 Gen 10+ based system. Each node has a sing
 | Cores/Threads | AMD Zen 3 (Milan) | 32/64 | 17,920/35,840 |
 | RAM (Note 2) | DDR4 | 512 GiB | 280 TiB |
 | GPUs | NVIDIA A100 | 4 | 2,240 |
-| Local SSD | 1.6 TB | 2/3.2 TB | 1,120/1.8 PB |
+| Local SSD (Note 3) | 1.6 TB | 2 drives (3.2 TB) | 1,120 drives (1.8 PB) |
 
 - _Note 1_: 256 MB shared L3 cache, 512 KB L2 cache per core, 32 KB L1 cache per core
 - _Note 2_: 8 memory channels rated at 204.8 GiB/s
+- _Note 3_: HPE `MO001600KWZQP` NVMe drives (Samsung PM1733/PM1735 series), each on its own PCIe Gen4 x4 link; in RAID 0, about 13 GB/s sequential read and 5 GB/s sequential write per node, measured with `fio` (1 MiB blocks, direct I/O)
 
 ## Polaris A100 GPU Information
 | DESCRIPTION | A100 PCIe | A100 HGX (Polaris) |

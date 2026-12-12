@@ -14,7 +14,7 @@ The agile-home file system is regularly backed up to tape. The data file system 
 |--------------------------------------|-----------------|--------|-----------------------------------|------------|-----------|------------------------------------------------------------------------|
 | agile-home                           | Polaris, Crux, Sophia         | Lustre | `/home` or `/lus/agile/home`      | Yes        | Yes       | General use                                                     |
 | eagle                                | Polaris, Crux, Sophia         | Lustre | `/eagle` or `/lus/eagle/projects` | Yes        | No        | Community sharing via Globus; <br /> Intensive job output, large files |
-| Node SSD <br /> (Compute node only)  | Polaris         | xfs    | `/local/scratch`                  | Yes        | No        | Local node scratch during run                                          |
+| Node SSD <br /> (Compute node only)  | Polaris         | ext4   | `/local/scratch`                  | Yes        | No        | Local node scratch during run                                          |
 | gecko-home                           | Aurora          | Lustre | `/home` or `/lus/gecko/home`      | Yes        | No        | General use                                                            |
 | flare                                | Aurora          | Lustre | `/flare` or `/lus/flare/projects` | Yes        | No        | Intensive job output, large files |
 
@@ -76,19 +76,21 @@ Access to SSDs is enabled by default on Polaris.
 - Local scratch SSD storage on compute nodes for running jobs
 - Completely local non-parallel file system
 - Located at `/local/scratch` on Polaris computes
-- Wiped between Cobalt/PBS Pro jobs
+- Wiped between PBS jobs
 - No automatic backups provided
 - Information on the current SSD drives in use is below:
 
 **Polaris SSD Specs**
 
-Model PM1725a drives [specifications](https://semiconductor.samsung.com/resources/brochure/Brochure_Samsung_PM1725a_NVMe_SSD_1805.pdf)
+Each compute node has two HPE `MO001600KWZQP` NVMe drives from the Samsung PM1733/PM1735 series ([Samsung brochure](https://download.semiconductor.samsung.com/resources/brochure/PM1733%20NVMe%20SSD.pdf)), each on its own PCIe Gen4 x4 link, combined in RAID 0 as one ext4 file system.
 
-| Model PM1725a drives | -------         |
+| HPE `MO001600KWZQP` drives | Per node (two drives in RAID 0) |
 | ---------------------|-----------------|
-| Capacity             | 1.6 TB          |
-| Sequential Read      | 3300 MB/s       |
-| Sequential Write     | 3300 MB/s       |
+| Capacity             | 3.2 TB (2 × 1.6 TB) |
+| Sequential Read      | 13 GB/s         |
+| Sequential Write     | 5 GB/s          |
+
+The read and write rates were measured with `fio` (four sequential streams of 1 MiB blocks, direct I/O, queue depth 32 each); they aren't vendor ratings. A single stream reading one 1 MiB block at a time gets about 2.5 GB/s. Buffered writes, which go through the page cache as most programs' writes do, are slower: about 1.3 GB/s for one stream and 3 GB/s for four, counting the final flush to the drives.
 
 ## Tape Storage
 ALCF operates three 10,000-slot Spectralogic tape libraries using LTO8 tape technology. The LTO tape drives have built-in hardware compression which typically achieves compression ratios between 1.25:1 and 2:1 depending on the data, yielding an effective capacity of approximately 186PB.
