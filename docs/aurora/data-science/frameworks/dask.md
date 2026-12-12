@@ -212,7 +212,7 @@ If you have issues with the above sequence of `ssh` commands, check [issue 56 in
   conda activate dask
   jupyter lab --no-browser --port=23456
   ```
-- Copy the line starting with `http://localhost:23456/lab?token=<TOKEN>` at the end of the Jupyter command's output.
+- Copy the line starting with `http://localhost:23456/lab?token=<token>` at the end of the Jupyter command's output.
 - **On your local machine**, open a browser window and go to that URL.
 - **On the JupyterLab page**, select the `dask` kernel and use this script to connect to the Dask cluster:
   ```python linenums="1"

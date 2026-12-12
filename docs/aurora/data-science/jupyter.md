@@ -63,7 +63,7 @@ This is not recommended for compute-intensive or memory-intensive workloads. Run
 2. **Copy the Address**:
    The address will be displayed as the output of the previous command.
    ```
-   http://127.0.0.1:9999/?token=<provided-token>
+   http://127.0.0.1:9999/?token=<token>
    ```
 
 3. **Set Up SSH Tunneling**:
@@ -77,7 +77,7 @@ This is not recommended for compute-intensive or memory-intensive workloads. Run
 4. **Access JupyterLab**:
    Open your browser and navigate to the address copied above:
    ```
-   http://localhost:9999/?token=<provided-token>
+   http://localhost:9999/?token=<token>
    ```
 
 ---
@@ -144,7 +144,7 @@ You need a job running on Aurora to launch JupyterLab on a compute node. Below i
 2. **Access JupyterLab**:
    Open your browser and navigate to:
    ```
-   http://localhost:9999/?token=<your-token>
+   http://localhost:9999/?token=<token>
    ```
 
 ---

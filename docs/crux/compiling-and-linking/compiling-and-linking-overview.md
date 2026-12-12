@@ -40,5 +40,5 @@ module list
 To load new modules, use:
 
 ```bash
-module load <module_name>
+module load <module>
 ```

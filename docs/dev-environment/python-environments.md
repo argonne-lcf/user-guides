@@ -115,10 +115,10 @@ All of these install into your own directories. None of them needs `sudo`, and n
 
 | Manager | Install a CLI tool | Install a library | Notes |
 | ------- | ------------------ | ----------------- | ----- |
-| [`uv`](https://docs.astral.sh/uv/) | `uv tool install <pkg>` | `uv venv`, then `uv pip install <pkg>` | Fast. Creates [environments](https://docs.astral.sh/uv/pip/environments/) with pip interface. Can run [tools](https://docs.astral.sh/uv/guides/tools/) or [scripts](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies) without activating anything.  Not tied to a Python version. [Installs Python](https://docs.astral.sh/uv/guides/install-python/) itself. [Manages projects](https://docs.astral.sh/uv/guides/projects/) via `pyproject.toml`.  |
-| [`pipx`](https://pipx.pypa.io/) | `pipx install <pkg>` | n/a | One isolated environment per tool, linked into `~/.local/bin`. |
-| `pip` + `venv` | `pip install <pkg>` in an activated virtual environment | `python -m venv .venv`, then `pip install <pkg>` | Available everywhere. Requires activating the environment first. Tied to the base installation of a specific Python version. |
-| `conda` | `pip install <pkg>` in an activated environment | `conda create -n <env> python`, then `pip install <pkg>` | Use Conda for the environment and `pip` for packages that are only on PyPI. |
+| [`uv`](https://docs.astral.sh/uv/) | `uv tool install <package>` | `uv venv`, then `uv pip install <package>` | Fast. Creates [environments](https://docs.astral.sh/uv/pip/environments/) with pip interface. Can run [tools](https://docs.astral.sh/uv/guides/tools/) or [scripts](https://docs.astral.sh/uv/guides/scripts/#declaring-script-dependencies) without activating anything.  Not tied to a Python version. [Installs Python](https://docs.astral.sh/uv/guides/install-python/) itself. [Manages projects](https://docs.astral.sh/uv/guides/projects/) via `pyproject.toml`.  |
+| [`pipx`](https://pipx.pypa.io/) | `pipx install <package>` | n/a | One isolated environment per tool, linked into `~/.local/bin`. |
+| `pip` + `venv` | `pip install <package>` in an activated virtual environment | `python -m venv .venv`, then `pip install <package>` | Available everywhere. Requires activating the environment first. Tied to the base installation of a specific Python version. |
+| `conda` | `pip install <package>` in an activated environment | `conda create -n <env> python`, then `pip install <package>` | Use Conda for the environment and `pip` for packages that are only on PyPI. |
 
 ## Running and Installing Tools
 
@@ -131,15 +131,15 @@ uvx <package> --help          # same as: uv tool run <package> --help
 pipx run <package> --help
 ```
 
-These are convenient for one-off commands, and they default to running the latest release. If `uv` uses a stale cached version, `uvx <pkg>@latest` bypasses the cache.
+These are convenient for one-off commands, and they default to running the latest release. If `uv` uses a stale cached version, `uvx <package>@latest` bypasses the cache.
 
 If you wish to install the tool persistently, so that its command is always available, while keeping the benefits of automatic tool-scoped environment isolation, use:
 
 ```bash
-uv tool install <pkg>
+uv tool install <package>
 
 # Alternative:
-pipx install <pkg>
+pipx install <package>
 ```
 
 Both link the command into `~/.local/bin`. If that directory is not on your `PATH`, run `uv tool update-shell` or `pipx ensurepath` and start a new shell.
@@ -148,6 +148,6 @@ Both link the command into `~/.local/bin`. If that directory is not on your `PAT
 
 | Manager | Upgrade a tool | Upgrade a library |
 | ------- | --------------- | ------------------ |
-| `uv` | `uv tool upgrade <pkg>` | `uv pip install --upgrade <pkg>` |
-| `pipx` | `pipx upgrade <pkg>` | n/a |
-| `pip` / `conda` | `pip install --upgrade <pkg>` in the activated environment | `pip install --upgrade <pkg>` |
+| `uv` | `uv tool upgrade <package>` | `uv pip install --upgrade <package>` |
+| `pipx` | `pipx upgrade <package>` | n/a |
+| `pip` / `conda` | `pip install --upgrade <package>` in the activated environment | `pip install --upgrade <package>` |

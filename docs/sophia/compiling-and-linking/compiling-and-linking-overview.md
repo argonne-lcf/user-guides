@@ -57,7 +57,7 @@ module list
 To load new modules, use:
 
 ```bash
-module load <module_name>
+module load <module>
 ```
 
 **Usage:** csh and zsh users do not have to do anything special to their environments. Bash users, however, will need to add the following to any job scripts:
