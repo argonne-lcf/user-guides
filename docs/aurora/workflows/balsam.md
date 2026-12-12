@@ -99,7 +99,7 @@ To submit a batch job to PBS to execute the Balsam jobs in your site, you can do
 ```bash linenums="1"
 balsam queue submit -n 2 -t 10 -q debug-scaling -A <project> -j mpi
 ```
-This will submit a 2-node job (`-n` option) to the `debug-scaling` queue in mpi mode (`-j` option). MPI-mode batch jobs like this one will execute applications with `mpiexec`.  The time limit for the batch job is set to 10 minutes (`-t` option).
+This will submit a 2-node job (`-n` option) to the `debug-scaling` queue in `mpi` mode (`-j` option). MPI-mode batch jobs like this one will execute applications with `mpiexec`.  The time limit for the batch job is set to 10 minutes (`-t` option).
 
 You can also submit jobs with the Python API:
 ```python linenums="1" title="submit_mpi_mode.py"
