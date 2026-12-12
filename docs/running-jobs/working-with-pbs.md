@@ -229,7 +229,7 @@ To update the `filesystems` list for your job, use `qalter`.
 ### qsub examples
 
 - `qsub -A <project> -l select=4:system=polaris -l filesystems=home:eagle -l walltime=30:00 -q debug-scaling -- a.out`
-    - run a.out on 4 chunks on polaris with a walltime of 30 minutes in debug-scaling queue; charge `<project>`;
+    - run `a.out` on 4 chunks on Polaris with a walltime of 30 minutes in the `debug-scaling` queue; charge `<project>`;
     - Since we allocate full nodes on Polaris, 4 chunks will be 4 nodes. If we shared nodes, that would be 4 threads.
     - use the -- (dash dash) syntax when directly running an executable.
 - `qsub -A <project> -l place=scatter  -l filesystems=home:eagle -l select=32:ncpus=32 -q prod -l walltime=30:00 mpi_mm_64.sh`
