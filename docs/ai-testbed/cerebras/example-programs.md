@@ -275,7 +275,7 @@ Sample output
 
 
 ## Diffusion Transformer
-The Cerebras Diffusion Transformer[[1](https://arxiv.org/pdf/2212.09748.pdf)] model implementation can be found at `modelzoo/src/cerebras/modelzoo/models/vision/dit`. Three configs, for the large and xlarge models in the paper, and for a larger model, can be found in `modelzoo/src/cerebras/modelzoo/models/vision/dit/configs`. This example uses the ImageNet dataset, preprocessed at path `/software/cerebras/dataset/dit/`, and the config for the largest model.
+The Cerebras Diffusion Transformer[[1](https://arxiv.org/pdf/2212.09748.pdf)] model implementation can be found at `modelzoo/src/cerebras/modelzoo/models/vision/dit`. Three configs, for the large (L) and extra-large (XL) models in the paper, and for a larger model, can be found in `modelzoo/src/cerebras/modelzoo/models/vision/dit/configs`. This example uses the ImageNet dataset, preprocessed at path `/software/cerebras/dataset/dit/`, and the config for the largest model.
 
 First, source a Cerebras PyTorch virtual environment.
 ```bash

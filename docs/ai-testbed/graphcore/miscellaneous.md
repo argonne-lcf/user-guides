@@ -12,7 +12,7 @@ gc-monitor --no-card-info --all-partitions
 # or watch gc-monitor --no-card-info --all-partitions
 
 ```
-The IPUOF_VIPU_API_HOST environment variable can conflict with the running of poptorch programs. 
+The IPUOF_VIPU_API_HOST environment variable can conflict with the running of PopTorch programs. 
 The graphcore nodes have a convenience script that temporarily sets this environment variable.
 ```console
 wrapped_gc_monitor.sh --no-card-info --all-partitions

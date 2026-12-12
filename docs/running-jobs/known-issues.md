@@ -85,10 +85,10 @@ This is usually caused by the following:
 The ```Not Running: Not enough free nodes available``` comment is the most common comment to see when a job is still in the queued state. 
 This means that the resources you requested for your job are not yet available (i.e, if you requested 400 nodes, then there are not 400 nodes free yet due to other running jobs).
 
-/// warning | PBS ncpu and ngpu Flag Values
+/// warning | PBS `ncpus` and `ngpus` Values
 
-On Polaris and Aurora, the PBS 'ncpus' and 'ngpus' values are PER-NODE, not total for the job. 
-If you request an ncpu value that's greater than the total number of CPUs per compute node (i.e., ncpus=256) 
+On Polaris and Aurora, the PBS `ncpus` and `ngpus` values are PER-NODE, not total for the job. 
+If you request an `ncpus` value that's greater than the total number of CPUs per compute node (i.e., `ncpus=256`) 
 your job will never run, as the resource(s) you are requesting doesn't exist.
 ///
 

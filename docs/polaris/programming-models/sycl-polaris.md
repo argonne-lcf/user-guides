@@ -28,7 +28,7 @@ This module (compilers, libraries) is built periodically from the latest open-so
 | Compilers         | [DPC++](https://github.com/intel/llvm)                  |
 | oneMath Interface | [oneMath](https://github.com/uxlfoundation/onemath)     |
 | oneDPL            | [oneDPL](https://github.com/oneapi-src/onedpl)          |
-| SYCLomatic/DPCT   | [dpct](https://github.com/oneapi-src/syclomatic)        |
+| SYCLomatic/DPCT   | [`dpct`](https://github.com/oneapi-src/syclomatic)        |
 
 ## Dependencies
 - The SYCL programming model is supported through `oneapi` compilers that were built from source code.

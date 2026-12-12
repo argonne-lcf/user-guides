@@ -40,7 +40,7 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
   ```bash
   unset POPLAR_SDK_ENABLED
   ```
-3. Enable poplar and popart
+3. Enable Poplar and PopART
    ```bash
    source /software/graphcore/poplar_sdk/3.3.0/poplar-ubuntu_20_04-3.3.0+7857-b67b751185/enable.sh 
    source /software/graphcore/poplar_sdk/3.3.0/popart-ubuntu_20_04-3.3.0+7857-b67b751185/enable.sh 
@@ -51,13 +51,13 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
    POPLAR version 3.3.0 (de1f8de2a7)
    clang version 16.0.0 (2fce0648f3c328b23a6cbc664fc0dd0630122212)
    ``` 
-6. Set SDK env variable
+6. Set the SDK environment variable
    ```bash
    POPLAR_SDK_ROOT=/software/graphcore/poplar_sdk/3.3.0/
    export POPLAR_SDK_ROOT=$POPLAR_SDK_ROOT
    ```
 
-7. Create a new virtual environment with this SDK and install popTorch and or other frameworks as needed.
+7. Create a new virtual environment with this SDK and install PopTorch and/or other frameworks as needed.
    ```bash
    virtualenv ~/Graphcore/workspace/poptorch33_env
    source ~/Graphcore/workspace/poptorch33_env/bin/activate

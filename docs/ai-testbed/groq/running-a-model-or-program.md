@@ -1,5 +1,5 @@
 ---
-description: "Clone GroqFlow and run its proof_points samples on GroqRack nodes with PBS, in batch or interactive mode."
+description: "Clone GroqFlow and run its proof-point samples on GroqRack nodes with PBS, in batch or interactive mode."
 authors:
   - William Arnold
 last_verified: 2026-10-20

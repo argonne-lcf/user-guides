@@ -110,6 +110,7 @@ InfiniBand
 initio
 inode
 Insley
+iprof
 IPUs
 ipykernel
 Jacobians?
@@ -165,6 +166,8 @@ ncu
 NICs
 (?i)nodeboards?
 nodecount
+nofollow
+noindex
 nonbonded
 (?i)noninteractive
 ns
@@ -209,6 +212,7 @@ preemptable
 PyTorch
 qalter
 qdel
+qhold
 qstat
 qsub
 Rabenseifner

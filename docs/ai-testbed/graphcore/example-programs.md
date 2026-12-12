@@ -272,7 +272,7 @@ export PYTORCH_CACHE_DIR=~/graphcore/tmp/pt_cache/
 To run 4 replicas (a total for 4 IPUs) of the ResNet50 model:
 Make a script with the following contents, called poprun_unet.sh
 
-This script tells poprun to use the partition id of the partition created for the Slurm job used to run the script.
+This script tells `poprun` to use the partition id of the partition created for the Slurm job used to run the script.
 ```console
 #!/bin/bash
 poprun -vv --vipu-partition=slurm_${SLURM_JOBID} --num-instances=1 --num-replicas=4 --executable-cache-path=$PYTORCH_CACHE_DIR python3 /home/$USER/graphcore/examples/vision/cnns/pytorch/train/train.py --config resnet50-pod4 --imagenet-data-path /mnt/localdata/datasets/imagenet-raw-dataset --epoch 2 --validation-mode none --dataloader-worker 14 --dataloader-rebatch-size 256
@@ -283,7 +283,7 @@ chmod +x poprun_unet.sh
 /opt/slurm/bin/srun --ipus=4 poprun_unet.sh
 ```
 
-This model is run with the [imagenet dataset](https://image-net.org/).
+This model is run with the [ImageNet dataset](https://image-net.org/).
 
 ### Output
 The expected output starts with this:
@@ -340,7 +340,7 @@ Loss:6.2720 | Accuracy:2.48%: 100%|██████████| 78/78 [02:37<
 
 The scripts to train a GPT-2 pytorch model on the POD16 are located at [https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch](https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch)
 
-In order to run the GPT-2 Pytorch model, create a new popTorch virtual environment **poptorch33_gpt2** as described in the [virtual environment section](./virtual-environments.md#poptorch-environment-setup) and activate it.
+In order to run the GPT-2 PyTorch model, create a new PopTorch virtual environment **poptorch33_gpt2** as described in the [virtual environment section](./virtual-environments.md#poptorch-environment-setup) and activate it.
 
 ```console
 source ~/venvs/graphcore/poptorch33_gpt2/bin/activate

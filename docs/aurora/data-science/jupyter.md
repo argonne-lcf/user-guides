@@ -139,7 +139,7 @@ You need a job running on Aurora to launch JupyterLab on a compute node. Below i
    ```
    Please note that the `-J` option is used to specify the jump host, which is the Aurora login node.
    Replace `9999` with another port if it is unavailable.
-   Additionally, make sure to follow the [recommended steps](../../polaris/known-issues.md#sshing-between-polaris-compute-nodes) to enable ssh'ing from the login to the compute nodes and ensure that the public key from your local machine is added to `~/.ssh/authorized_keys` on Aurora.
+   Additionally, make sure to follow the [recommended steps](../../polaris/known-issues.md#sshing-between-polaris-compute-nodes) to enable SSH from the login nodes to the compute nodes and ensure that the public key from your local machine is added to `~/.ssh/authorized_keys` on Aurora.
 
 2. **Access JupyterLab**:
    Open your browser and navigate to:
