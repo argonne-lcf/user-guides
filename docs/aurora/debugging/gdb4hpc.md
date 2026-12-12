@@ -42,7 +42,7 @@ CTI_WLM_IMPL=ssh gdb4hpc
 /// details | Example output
     type: example
     open: True
-``` { .bash .no-copy}
+``` { .output .no-copy }
 harms@aurora-uan-0009:~/working/all2all> ssh x4305c2s6b0n0
 harms@x4305c2s6b0n0:~> ps -eaf | grep mpiexec
 harms    108581 108569  0 16:05 ?        00:00:00 mpiexec -l --no-transfer --line-buffer --np 16 -ppn 4 --cpu-bind core ./a2a-p2p

@@ -1513,7 +1513,7 @@ Returns a specific project allocation by its ID.
 access_token=$(alcf-tokens get-token iri)
 
 project_id="<project_id>"
-project_allocation_id="<allocation_id>"
+project_allocation_id="<allocation>"
 
 curl -X GET "https://api.alcf.anl.gov/api/v2/account/projects/${project_id}/project_allocations/${project_allocation_id}" \
      -H "Authorization: Bearer ${access_token}"
@@ -1534,7 +1534,7 @@ headers = {
 }
 
 project_id = "<project_id>"
-project_allocation_id = "<allocation_id>"
+project_allocation_id = "<allocation>"
 
 response = requests.get(
     f"https://api.alcf.anl.gov/api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}",

@@ -72,7 +72,7 @@ Projects can mix both styles: files requiring cross-file device calls (`SYCL_EXT
 To see whether an object file or an executable will JIT at first run, inspect its offload targets with `clang-offload-bundler`:
 
 ```bash
-clang-offload-bundler --type=o --input=<file> --list
+clang-offload-bundler --type=o --input=<path> --list
 ```
 
 A target named `spir64_gen` holds device code for PVC and will not JIT, while a target named `spir64` holds generic SPIR-V and will.

@@ -67,7 +67,7 @@ Recommended PBSPro options follow.
 #!/bin/bash -l
 #PBS -A <project>
 #PBS -N <your_JobName>
-#PBS -l walltime=<requested_walltime_value>
+#PBS -l walltime=<value>
 #PBS -l filesystems=<requested_fs1:requested_fs2>
 #PBS -k doe
 #PBS -l place=scatter

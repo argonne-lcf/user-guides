@@ -441,7 +441,7 @@ daos container create --type=POSIX  --chunk-size=2097152 --file-oclass=EC_16P3GX
 ```
 2. Create a subdirectory in the container and set the attribute on it. For example, if your container was created with `EC_16P3G32` and you wanted a subdirectory `<dir name>` to have `EC_16P3GX`, mount the container (this is described in the [Mounting Containers with DFUSE](#mounting-containers-with-dfuse) section) with directory `<dir name>` at `/tmp/${DAOS_POOL}/${DAOS_CONT}` and then:
 ```bash
-daos fs set-attr --path=/tmp/${DAOS_POOL}/${DAOS_CONT}/<dir_name> --oclass=EC_16P3GX
+daos fs set-attr --path=/tmp/${DAOS_POOL}/${DAOS_CONT}/<path> --oclass=EC_16P3GX
 ```
 By default any top-level directory created in a container will inherit the directory and file object class from the container, and any subdirectory inherits from its parent, so in this fashion you can change the default and have a mix of file object classes in the same container.
 
@@ -752,7 +752,7 @@ If you see failure messages, or if `Number of leaked OIDs in namespace` is great
 11. Run explicit DAOS pool/container health checks:
     ```bash linenums="1"
     daos pool autotest  ${DAOS_POOL}
-    daos container check -p <PATH_TO_MOUNTED_CONTAINER>
+    daos container check -p <path>
     ```
 
 **Escalation**
