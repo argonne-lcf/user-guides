@@ -128,36 +128,31 @@ deepspeed --hostfile=hostfile cifar10_deepspeed.py \
 /// details | `AssertionError: Micro batch size per gpu: 0 has to be greater than 0`
     type: bug
 
-Depending on the details of your specific job, it may be necessary to modify the provided `ds_config.json`.
+Depending on the size of your job, you may need to change the DeepSpeed config returned by `get_ds_config()` in `cifar10_deepspeed.py`.
 
-If you encounter an error:
+If you encounter this error:
+
+``` { .output .no-copy }
+AssertionError: Micro batch size per gpu: 0 has to be greater than 0
 ```
-x3202c0s31b0n0: AssertionError: Micro batch size per gpu: 0 has to be greater than 0
-```
-you can modify the `#!json "train_batch_size": 16` variable in the provided `ds_config.json` to the (total) number of available GPUs, and explicitly set `#!json "gradient_accumulation_steps": 1`, as shown below.
+
+set `#!python "train_batch_size"` to the total number of GPUs in the job, and set `#!python "gradient_accumulation_steps": 1`. The total is the number of nodes times the 12 GPU tiles on each node:
+
 ```bash
-export NHOSTS=$(wc -l < "${PBS_NODEFILE}")
-export NGPU_PER_HOST=$(nvidia-smi -L | wc -l)
-export NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
+NHOSTS=$(wc -l < "${PBS_NODEFILE}")
+NGPU_PER_HOST=12
+NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
 echo $NHOSTS $NGPU_PER_HOST $NGPUS
 ```
+
 ``` { .output .no-copy }
-24 4 96
+2 12 24
 ```
-```bash
-# replace "train_batch_size" with $NGPUS in ds_config.json
-# and write to `ds_config-polaris.json`
-sed \
-    "s/$(cat ds_config.json| grep batch | cut -d ':' -f 2)/ ${NGPUS},/" \
-    ds_config.json \
-    > ds_config-polaris.json
-cat ds_config-polaris.json
-```
-``` { .output .no-copy }
-{
-    "train_batch_size": 96,
-    "gradient_accumulation_steps": 1,
-    ...
-}
+
+For this 2-node job, the config would include:
+
+```python
+"train_batch_size": 24,
+"gradient_accumulation_steps": 1,
 ```
 ///
