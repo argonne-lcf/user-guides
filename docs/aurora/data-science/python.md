@@ -95,8 +95,8 @@ sqx_gpu = dpnp.square(x_gpu) # (1)!
 print(sqx_gpu.device) # (2)!
 ```
 
-1. `dpnp.square()` offloads to the "gpu" device
-2. `sqx_gpu` is created on the "gpu" device
+1. `dpnp.square()` offloads to the `"gpu"` device
+2. `sqx_gpu` is created on the `"gpu"` device
 
 /// details | Output
     type: example

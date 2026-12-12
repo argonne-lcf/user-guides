@@ -660,7 +660,7 @@ Here is how to submit an interactive job to, for example, edit/build/test an app
 qsub -I -l select=1,walltime=1:00:00,place=scatter -l filesystems=<fs1:fs2> -A <project> -q debug
 ```
 
-This command requests 1 node for a period of 1 hour in the `debug` queue. After waiting in the queue for a node to become available, a shell prompt on a compute node will appear. You may then start building applications and testing gpu affinity scripts on the compute node.
+This command requests 1 node for a period of 1 hour in the `debug` queue. After waiting in the queue for a node to become available, a shell prompt on a compute node will appear. You may then start building applications and testing GPU affinity scripts on the compute node.
 
 /// warning
 
