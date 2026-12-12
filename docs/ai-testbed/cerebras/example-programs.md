@@ -1,7 +1,7 @@
 # Example Programs
 
 ## Use a local copy of the model zoo
-Make a working directory and a local copy of the Cerebras **modelzoo** repository, if not previously done, as follows.
+Make a working directory and a local copy of the Cerebras `modelzoo` repository, if not previously done, as follows.
 
 ```bash
 mkdir ~/R_2.10.0
@@ -37,7 +37,7 @@ Note : The Cerebras CS3 cluster has 2 sets of MemX. One the larger memory group 
 
 ## BERT - PyTorch
 
-The modelzoo/modelzoo/transformers/pytorch/bert directory is a PyTorch implementation of [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
+The `modelzoo/modelzoo/transformers/pytorch/bert` directory is a PyTorch implementation of [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
 
 This BERT-large msl128 example uses a single sample dataset for both training and evaluation. See the README.md in the source directory for details on how to build a dataset from text input.
 First, source a Cerebras PyTorch virtual environment.
@@ -113,7 +113,7 @@ The last parts of the output should resemble the following:
 ```
 
 ## Llama2-7B 
-The Cerebras llama2 7B model implementation can be found at modelzoo/modelzoo/transformers/pytorch/llama and its overview at [https://github.com/Cerebras/modelzoo/blob/main/src/cerebras/modelzoo/models/nlp/llama/README.md](https://github.com/Cerebras/modelzoo/blob/main/src/cerebras/modelzoo/models/nlp/llama/README.md). This set up will use a subset of pile data (preprocessed at path /software/datasets/llama_data_32K/) to train with a 32K vocab size. 
+The Cerebras llama2 7B model implementation can be found at `modelzoo/modelzoo/transformers/pytorch/llama` and its overview in the [Llama README in the Cerebras `modelzoo` repository](https://github.com/Cerebras/modelzoo/blob/main/src/cerebras/modelzoo/models/nlp/llama/README.md). This set up will use a subset of pile data (preprocessed at path `/software/datasets/llama_data_32K/`) to train with a 32K vocab size. 
 
 
 First, source a Cerebras PyTorch virtual environment.
@@ -169,7 +169,7 @@ Please find a sample output
 
 ## ESM-2
 Evolutionary Scale Modeling ([ESM-2](https://www.science.org/doi/abs/10.1126/science.ade2574)) is a transformer protein language models from the Meta Fundamental AI Research Protein Team (FAIR). 
-The Cerebras ESM-2 model implementation can be found at `modelzoo/src/cerebras/modelzoo/models/nlp/esm2`. Configs available are listed at [https://github.com/Cerebras/modelzoo/tree/main/src/cerebras/modelzoo/models/nlp/esm2](https://github.com/Cerebras/modelzoo/tree/main/src/cerebras/modelzoo/models/nlp/esm2). This example will use the Uniref 50 dataset, preprocessed at path /software/datasets/ESM-2/, to train a small 35M parameter model.
+The Cerebras ESM-2 model implementation can be found at `modelzoo/src/cerebras/modelzoo/models/nlp/esm2`. Available configs are listed in the [ESM-2 directory of the Cerebras `modelzoo` repository](https://github.com/Cerebras/modelzoo/tree/main/src/cerebras/modelzoo/models/nlp/esm2). This example will use the UniRef50 dataset, preprocessed at path `/software/datasets/ESM-2/`, to train a small 35M parameter model.
 
 First, source a Cerebras PyTorch virtual environment.
 ```bash
