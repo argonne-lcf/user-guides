@@ -8,7 +8,7 @@ tags:
 
 ## Environment Setup
 
-The base `frameworks` environment on Aurora now comes with Microsoft's [DeepSpeed](https://github.com/microsoft/DeepSpeed) pre-installed, so **you do not need to install it yourself.**
+The base `frameworks` environment on Aurora now comes with Microsoft's [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) pre-installed, so **you do not need to install it yourself.**
 
 ```bash
 module load frameworks
@@ -59,12 +59,12 @@ Refer to [job scheduling and execution](../../running-jobs-aurora.md) for additi
 
 ## Running DeepSpeed on Aurora
 
-We focus on the `cifar` example provided in the [DeepSpeedExamples](https://github.com/microsoft/DeepSpeedExamples) repository, though this approach should be generally applicable for running any model with DeepSpeed support.
+We focus on the `cifar` example provided in the [DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples) repository, though this approach should be generally applicable for running any model with DeepSpeed support.
 
-Clone [microsoft/DeepSpeedExamples](https://github.com/microsoft/DeepSpeedExamples) and navigate into the directory:
+Clone [deepspeedai/DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples) and navigate into the directory:
 
 ```bash
-git clone https://github.com/microsoft/DeepSpeedExamples.git
+git clone https://github.com/deepspeedai/DeepSpeedExamples.git
 cd DeepSpeedExamples/training/cifar
 ```
 

@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This a tool for monitoring and managing Intel data center GPUs and it is designed to simplify administration, maximize reliability and uptime, and improve utilization. Intel(R) XPU System Management Interface (XPU-SMI) is the daemon-less version of XPU Manager and it only provides the local interface.
+This is a tool for monitoring and managing Intel data center GPUs and it is designed to simplify administration, maximize reliability and uptime, and improve utilization. Intel XPU System Management Interface (XPU-SMI) is the daemon-less version of XPU Manager and it only provides the local interface.
 
 
 ## Instruction

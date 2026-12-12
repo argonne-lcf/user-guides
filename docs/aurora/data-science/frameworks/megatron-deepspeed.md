@@ -11,7 +11,7 @@ tags:
 scalable, highly performant library for training large language models on _any_
 GPU[^any].
 
-In particular, it retains the core 4D parallelism[^4d] functionality of the [NVIDIA / `Megatron-LM`](https://github.com/NVIDIA/Megatron-LM) library, while leveraging the [microsoft / `DeepSpeed`](https://github.com/microsoft/DeepSpeed) library for efficient scaling and [🍋 saforem2 / `ezpz`](https://github.com/saforem2/ezpz) for automated device + backend selection.
+In particular, it retains the core 4D parallelism[^4d] functionality of the [NVIDIA / `Megatron-LM`](https://github.com/NVIDIA/Megatron-LM) library, while leveraging the [`deepspeedai` / `DeepSpeed`](https://github.com/deepspeedai/DeepSpeed) library for efficient scaling and [🍋 saforem2 / `ezpz`](https://github.com/saforem2/ezpz) for automated device + backend selection.
 
 [^4d]: 4D parallelism refers to data (DP), tensor (TP), pipeline (PP), and sequence (SP) parallelism degrees of freedom.
 
@@ -60,7 +60,7 @@ In particular, it retains the core 4D parallelism[^4d] functionality of the [NVI
        uv pip install --no-cache --link-mode=copy "git+https://github.com/saforem2/ezpz"  # PyPI's ezpz is unrelated — always use this URL
        ```
 
-    1. [microsoft / `DeepSpeed`](https://github.com/microsoft/DeepSpeed):
+    1. [`deepspeedai` / `DeepSpeed`](https://github.com/deepspeedai/DeepSpeed):
 
        ```bash
        python3 -m pip install deepspeed
