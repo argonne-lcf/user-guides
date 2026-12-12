@@ -390,7 +390,7 @@ This `user_endpoint_config` process 4 functions concurrently per node, pinning e
 
 The most common pitfall users will encounter is that the endpoint gets into a loop of queuing and running jobs that immediately fail.
 
-To stop this behavior, delete the PID file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, login to the target machine and execute this command:
+To stop this behavior, delete the PID file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, log in to the target machine and execute this command:
 ```bash
 rm ~/.globus_compute/*/daemon.pid
 ```
