@@ -75,7 +75,7 @@ Copper is a read-only cooperative cache in which a single process reads data fro
 
 Use `dbcast` to broadcast large tarballs (or a small number of large files) from one Lustre source to each compute node’s local `/tmp`.
 
-Do not use this pattern for untarred Python environment containers; for that case, use Copper.
+Don't use `dbcast` for Python environments unpacked into directories of many small files; use [Copper](../copper/copper.md) for those.
 
 To mitigate large-scale startup delays when staging big files into `/tmp`, `dbcast` reads a source file once from a global file system (such as Lustre) and broadcasts it to local storage on every node in the job.
 
