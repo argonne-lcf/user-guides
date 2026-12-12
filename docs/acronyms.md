@@ -94,7 +94,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | RPC     | Remote Procedure Call |
 | SCM     | Source Control Management |
 | SDK     | Software Development Kit |
-| sepdk   | Sampling Driver Kit (Intel VTune sampling drivers) |
+| `sepdk` | Sampling Driver Kit (Intel VTune sampling drivers) |
 | SFTP    | SSH File Transfer Protocol |
 | SHS     | Slingshot Host Software (HPE) |
 | SIMD    | Single Instruction, Multiple Data |
