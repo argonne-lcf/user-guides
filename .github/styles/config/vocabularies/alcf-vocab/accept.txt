@@ -63,6 +63,7 @@ filebeat
 flang
 Fortran
 FPGAs
+fs
 Gbps
 GCC
 GDB
