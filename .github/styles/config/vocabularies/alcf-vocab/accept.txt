@@ -215,6 +215,8 @@ Sophia
 Spack
 squashfs
 srun
+SSH's
+SSH’s
 strided
 (?i)suballocation(s)?
 (?i)subjob(s)?

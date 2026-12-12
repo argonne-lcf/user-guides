@@ -33,7 +33,7 @@ The Cerebras Grafana dashboard is only accessible from systems within ALCF's int
 * Under `Connection Settings` :
     * select `Manual proxy configuration` and `Proxy DNS when using SOCKS v5`
     * ![Firefox Connection Settings](files/grafanaproxy_03_firefox_conn_settings.png){width=60%}
-    * For `SOCKS Host` put in `127.0.0.1` and for the `Port` put 5555 (Or whatever port you used for ssh's -D option
+    * For `SOCKS Host` put in `127.0.0.1` and for the `Port` put 5555 (or whatever port you used for the `ssh` `-D` option
     * ![Firefox Connection SOCKS Settings](files/grafanaproxy_04_firefox_con_settings_socks.png){width=75%}
     * Click "OK" to save"
 * Exit out of Firefox settings/preferences tab
