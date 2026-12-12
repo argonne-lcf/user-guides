@@ -263,7 +263,7 @@ Timestamp, DeviceId, GPU Utilization (%), GPU Power (W), GPU Frequency (MHz), GP
 ```
 
 ## References
-[XPU manager github repository](https://github.com/intel/xpumanager)  
+[XPU Manager GitHub repository](https://github.com/intel/xpumanager)  
 
 [2025 ALCF INCITE Hackathon virtual week](https://www.alcf.anl.gov/sites/default/files/2025-05/Part_1_light-weight-tools-iprof_unitrace_xpu-smi.pdf)
 

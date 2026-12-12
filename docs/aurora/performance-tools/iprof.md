@@ -379,7 +379,7 @@ Download `out.pftrace` and open it with [Perfetto ](https://ui.perfetto.dev/#!/v
 
 
 ## References
-[THAPI github repository](https://github.com/argonne-lcf/THAPI)  
+[THAPI GitHub repository](https://github.com/argonne-lcf/THAPI)  
 
 [2025 ALCF INCITE Hackathon virtual week](https://www.alcf.anl.gov/sites/default/files/2025-05/Part_1_light-weight-tools-iprof_unitrace_xpu-smi.pdf)
 
