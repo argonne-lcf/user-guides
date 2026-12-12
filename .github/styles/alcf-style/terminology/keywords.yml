@@ -58,7 +58,6 @@ swap:
   openmp: OpenMP
   'os x': macOS
   osx: macOS
-  overburn: Overburn
   'pass code': passcode
   'pass-code': passcode
   pbs: PBS

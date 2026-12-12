@@ -175,7 +175,7 @@ oneMath
 OpenMP
 Optane
 OSTs
-Overburn
+(?i)overburn
 Parsl
 (?i)passcode(s)?
 PBS
