@@ -3,7 +3,7 @@
 The ALCF Facility API (IRI API) provides programmatic access to ALCF resources. This page covers authentication setup and usage examples. For questions or support, please contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Facility%20API). The OpenAPI specification for V1 and V2 can be found at [https://api.alcf.anl.gov/api/v1/openapi.json](https://api.alcf.anl.gov/api/v1/openapi.json) and [https://api.alcf.anl.gov/api/v2/openapi.json](https://api.alcf.anl.gov/api/v2/openapi.json), respectively.
 
 /// info | Access
-The ALCF IRI API is available to all users who can authenticate with their ALCF credentials. File system operations require an allocation on Polaris, Sophia, or Crux; see [File System](#3-file-system).
+The ALCF IRI API is available to all users who can authenticate with their ALCF credentials. `filesystem` operations require an allocation on Polaris, Sophia, or Crux; see [`filesystem`](#3-filesystem).
 ///
 
 ## Getting Your API Token
@@ -100,7 +100,7 @@ If available on your machine, you can add `| jq` at the end of your cURL command
 ///
 
 /// info | API v1
-These examples use API v2. API v1 is still available: for the status, compute, task, and account examples, replace `/api/v2/` with `/api/v1/`. File system requests changed more; see [File System](#3-file-system).
+These examples use API v2. API v1 is still available: for the status, compute, task, and account examples, replace `/api/v2/` with `/api/v1/`. `filesystem` requests changed more; see [`filesystem`](#3-filesystem).
 ///
 
 ### 1. Status
@@ -467,7 +467,7 @@ print("Job canceled." if response.status_code == 204 else response.json())
 ////
 ///
 
-### 3. File System
+### 3. `filesystem`
 
 /// info | Currently Supported File Systems
 - Flare (All paths must start with `/flare` or `/lus/flare/projects`) 
@@ -480,9 +480,9 @@ print("Job canceled." if response.status_code == 204 else response.json())
 Currently, only those who have an allocation on at least one of the following clusters can access the file system: Polaris, Sophia, Crux.
 ///
 
-All file system operations are asynchronous and return a task ID. See [Get a Task](#4-tasks) for how to retrieve your results. The output size of each task is limited to 9.5Mb.
+All `filesystem` operations are asynchronous and return a task ID. See [Get a Task](#4-tasks) for how to retrieve your results. The output size of each task is limited to 9.5Mb.
 
-**Changes from API v1**: All file system operations in API v2 are `POST` requests with a JSON body. In v1, most of them used `GET`, `PUT`, or `DELETE`; expand **API v1** in an example to see its v1 request.
+**Changes from API v1**: All `filesystem` operations in API v2 are `POST` requests with a JSON body. In v1, most of them used `GET`, `PUT`, or `DELETE`; expand **API v1** in an example to see its v1 request.
 
 /// details | 3.1. List Directory Contents (`ls`)
 
