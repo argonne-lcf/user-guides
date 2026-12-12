@@ -4,7 +4,7 @@
 
 Cerebras documentation for porting code to run on a Cerebras CS-3 system:
 
-[Port Pytorch Models to Cerebras](https://training-docs.cerebras.ai/rel-2.10.0/model-zoo/migration/porting-pytorch-models-to-cerebras#port-pytorch-models-to-cerebras)
+[Port PyTorch Models to Cerebras](https://training-docs.cerebras.ai/rel-2.10.0/model-zoo/migration/porting-pytorch-models-to-cerebras#port-pytorch-models-to-cerebras)
 
 ## Fine-tuning a model using CS-3s
 
