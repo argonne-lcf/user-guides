@@ -34,6 +34,7 @@ CPU
 Crux
 csh
 CUDA
+cuSPARSELt
 DAOS
 Darshan
 Dask
@@ -130,6 +131,7 @@ Mellanox
 memhook
 memkind
 MEPs
+(?i)metamodules?
 Milvus
 Miniforge
 MKL
