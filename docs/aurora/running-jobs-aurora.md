@@ -246,7 +246,7 @@ Once a submitted job is running calculations can be launched on the compute node
 * `-n` total number of MPI ranks
 * `-ppn` number of MPI ranks per node
 * `--cpu-bind` CPU binding for application
-* `--depth` number of cpus per rank (useful with `--cpu-bind`)
+* `--depth` number of CPUs per rank (useful with `--cpu-bind`)
 * `--env` set environment variables (`--env OMP_NUM_THREADS=2`)
 * `--hostfile` indicate file with hostnames (the default is `--hostfile $PBS_NODEFILE`)
 
@@ -493,7 +493,7 @@ Example 4 Mapping Which Splits a MPI Rank Across Sockets
 
 /// info
 
-For a script to help provide cpu-bindings, you can use [get_cpu_bind_aurora](https://github.com/argonne-lcf/pbs_utils/blob/main/get_cpu_bind_aurora). Please see [User Guide for Aurora CPU Binding Script](https://github.com/argonne-lcf/pbs_utils/blob/main/doc/guide-get_cpu_bind_aurora.md) for documentation.
+For a script to help provide CPU bindings, you can use [`get_cpu_bind_aurora`](https://github.com/argonne-lcf/pbs_utils/blob/main/get_cpu_bind_aurora). Please see [User Guide for Aurora CPU Binding Script](https://github.com/argonne-lcf/pbs_utils/blob/main/doc/guide-get_cpu_bind_aurora.md) for documentation.
 ///
 
 ### Binding MPI ranks to GPUs

@@ -84,7 +84,7 @@ sbank is the compute node hour accounting system at ALCF. It has historically be
 	Screenshot of the view options portion of sbank page.
 	/// 
 
-- **Output**: The output can be either text based or an html table that is filterable. This is done by toggling between ‘text output’ and ‘html output’ next to the output window. Output can be saved as .csv by clicking the ‘Save Output’ button next to the output window. Commands can also be saved by clicking the ‘save command’ button.
+- **Output**: The output can be either text or a filterable HTML table; toggle between text and HTML output next to the output window. Output can be saved as .csv by clicking the ‘Save Output’ button next to the output window. Commands can also be saved by clicking the ‘save command’ button.
 - **Popular Commands**: Popular commands are a set of preconfigured commands that will output useful information with no modification necessary.  ‘Popular Commands’ can be accessed by clicking the ‘Quick Commands’ bar. Each command can be run as is or can be copied to the clipboard for use in the command line or copied to the command builder.
 - **Saved Commands**: Commands that are likely to be repeated can be saved for later use with the ‘save command’ feature. ‘Save command’ buttons can be found next to the command bar or next to the output window. When you want to save a command, enter it via the command bar or by selecting options through the interface, click the save command button, and then enter a name and a brief description of the function. Once saved, the command will be accessible in the saved commands window unless deleted. The saved command can be run as is, copied to either the command builder or clipboard, edited (name and description), or deleted.
 
