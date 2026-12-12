@@ -139,7 +139,7 @@ hostname -I | awk '{print $1}'
 Next, open a new terminal window and SSH into the second compute node (the client node):
 
 ```bash
-ssh <client_hostname>
+ssh <hostname>
 cd VDB/milvus/multiNode
 ```
 

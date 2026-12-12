@@ -193,13 +193,15 @@ FILE-NAMES:
 ### Running with an MPI application
 
 #### Collection on compute nodes
+`<path>` is the directory where APS writes its results; use the same directory to generate the report.
+
 ```bash
-mpirun <mpi arguments> aps -r <aps_result_dir> <executable> <args>
+mpirun <mpi arguments> aps -r <path> <executable> <args>
 ```
 
 #### HTML report generation
 ```bash
-aps --report <aps_result_dir>
+aps --report <path>
 ```
 
 ## Simple examples

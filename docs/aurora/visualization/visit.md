@@ -40,7 +40,7 @@ Additional information for using VisIt in client/server mode is available in the
 
     /// warning
 
-    Don't change the contents of "launchMethod". It must be `qsub/aprun` even though Aurora does not use `aprun`.
+    Don't change the contents of `launchMethod`. It must be `qsub/aprun` even though Aurora does not use `aprun`.
     ///
 
 

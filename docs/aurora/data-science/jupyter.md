@@ -69,9 +69,9 @@ This is not recommended for compute-intensive or memory-intensive workloads. Run
 3. **Set Up SSH Tunneling**:
    Open a new terminal tab or window on your local machine and run the following command:
    ```bash
-   ssh -L 9999:127.0.0.1:9999 <username>@<login_node_hostname>
+   ssh -L 9999:127.0.0.1:9999 <username>@<hostname>
    ```
-   where `<login_node_hostname>` is the specific login node address noted in step 1.
+   where `<hostname>` is the specific login node address noted in step 1.
     - Replace `9999` with another port if it is unavailable.
 
 4. **Access JupyterLab**:
