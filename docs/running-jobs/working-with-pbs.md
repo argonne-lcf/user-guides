@@ -94,10 +94,10 @@ Section 2.57.2.6 RG-219 Requesting Resources and Placing jobs in the [Reference 
 Resources come in two flavors:
 
 - Job Wide: Walltime is the most common example of a job wide resource. You use the `-l` option to specify job wide resources, i.e. `-l walltime=06:00:00`. All the resources in the job have the same walltime.
-    - `-l <resource name>=<value>[,<resource name>=<value> ...]`
+    - `-l <resource>=<value>[,<resource>=<value> ...]`
 - Chunks: (see the [definition of a chunk](pbs-quick-start.md#Definitions-and-Notes)) This is how you describe what your needs are to run your job. You do this with the `-l select=` syntax. In the ALCF, we do whole node scheduling and every node has a resource called `system` which is set to the system name it belongs to (Polaris, Aurora, etc). This means you can typically get away with the very simple `-l select=128:system=foo` which will give you 128 complete nodes on system foo.
     - `-l select=[<N>:]<chunk>[+[<N>:]<chunk> ...]` where N specifies how many of that chunk and a chunk is of the form:
-    - `<resource name>=<value>[:<resource name>=<value> ...]`
+    - `<resource>=<value>[:<resource>=<value> ...]`
     - Here is a hypothetical example that would select resources with A100s and other resources with A40 GPUs. PBS takes care of co-scheduling the nodes on the two systems for you transparently. Note that in this case since we did not specify `system=` if there were multiple systems that could satisfy a chunk you wouldn't know ahead of time which system you would get.
 
 `-l select=128:ncpus=64:ngpus=4:gputype=A100+32:ncpus=64:ngpus=2:gputype=A40`
@@ -115,7 +115,7 @@ You also have to tell PBS how you want the chunks distributed across the physica
         - `excl` means this job gets the entire vnode
         - `shared` means the vnode could be shared with another job from another user.
         - `exclhost` means this job gets the entire host, even if it has multiple vnodes.
-    - group=`<resource name>`
+    - group=`<resource>`
         - As an example, for machines that use a dragonfly network topology, we provide a PBS resource named `tier1` indicating which dragonfly group a node is in. If you wanted to ensure that all the chunks came from a single dragonfly group, you could specify `place=group=tier1` as part of your qsub. `tier0` is rack granularity, so `group=tier0` would ensure your nodes all came from one rack. Note that if you requested more nodes than were available in a rack your job would never run and you would see something like `Not Running: Insufficient amount of resource: tier0`.
 
 /// note | Sharing mode
