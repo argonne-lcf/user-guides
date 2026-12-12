@@ -81,9 +81,9 @@ In addition, the number of GPU devices visible on each node depends on the `ZE_F
 
 On Aurora, users can access Intel's Python stack comprising of compilers and libraries for programming heterogeneous devices, namely the Data Parallel Extensions for Python (DPEP). DPEP is composed of three main packages for programming on CPUs and GPUs:
 
-- [dpnp](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for NumPy is a library that implements a subset of NumPy that can be executed on any data parallel device. The subset is a drop-in replacement of core NumPy functions and numerical data types, similar to CuPy for CUDA devices.
-- [dpctl](https://github.com/IntelPython/dpctl) - Data Parallel Control library provides utilities for device selection, allocation of data on devices, tensor data structure along with Python Array API Standard implementation (deprecated - see details below), and support for creation of user-defined data-parallel extensions.
-- [numba_dpex](https://github.com/IntelPython/numba-dpex) - Data Parallel Extensions for Numba is an extension to Numba compiler for programming data-parallel devices similar to developing programs with Numba for CPU or CUDA devices.
+- [`dpnp`](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for NumPy is a library that implements a subset of NumPy that can be executed on any data parallel device. The subset is a drop-in replacement of core NumPy functions and numerical data types, similar to CuPy for CUDA devices.
+- [`dpctl`](https://github.com/IntelPython/dpctl) - Data Parallel Control library provides utilities for device selection, allocation of data on devices, tensor data structure along with Python Array API Standard implementation (deprecated - see details below), and support for creation of user-defined data-parallel extensions.
+- [`numba_dpex`](https://github.com/IntelPython/numba-dpex) - Data Parallel Extensions for Numba is an extension to Numba compiler for programming data-parallel devices similar to developing programs with Numba for CPU or CUDA devices.
 
 The DPEP packages follow the compute-follows-data programming model, meaning that the offload target for a Python library call, or a hand-written kernel using numba-dpex, does not need to be specified directly when making the call. Instead, the offload target is inferred from the input arguments to the library call. With this programming model, the user only needs to specify the offload target when creating the tensor/ndarray objects. For example,
 
@@ -247,7 +247,7 @@ Similarly to dpnp, dpctl version > 0.17.0 runs all kernels asynchronously, there
 
 ### numba-dpex
 
-Numba-dpex is Intel's Data Parallel Extension for Numba which allows users to apply Numba's JIT compiler and generate performant, parallel code on Intel's GPU. Its LLVM-based code generator implements a new kernel programming API (kapi) in pure Python that is modeled after the SYCL API. The example below implements and launches simple vector addition as a range kernel. Range kernels implement a basic parallel-for calculation that is ideally suited for embarrassingly parallel operations, such as element-wise computations over n-dimensional arrays.
+Numba-dpex is Intel's Data Parallel Extension for Numba which allows users to apply Numba's JIT compiler and generate performant, parallel code on Intel's GPU. Its LLVM-based code generator implements a new kernel programming API (`numba_dpex.kernel_api`, imported below as `kapi`) in pure Python that is modeled after the SYCL API. The example below implements and launches simple vector addition as a range kernel. Range kernels implement a basic parallel-for calculation that is ideally suited for embarrassingly parallel operations, such as element-wise computations over n-dimensional arrays.
 
 ```python linenums="1"
 import dpnp
@@ -276,7 +276,7 @@ print("Sum completed successfully")
 The `vecadd` function, when decorated as a dpex kernel, is compiled with numba-dpex into a data-parallel function to be executed individually by a set of work items (`#!python item.get_id(0)`). Numba-dpex follows the SPMD programming model, wherein each work item runs the function for a subset of the elements of the input arrays.
 The set of work items is defined by the `dpex.Range()` object and the `dpex.call_kernel()` call instructs every work item in the range to execute the `vecadd` kernel for a specific subset of the data. Numba-dpex also follows the compute-follows-data programming model, meaning that the kernel is run on the same device as the dpnp and dpctl arrays passed as inputs.
 
-Note that the numba-dpex kapi allows for more complex data parallel kernels (e.g., nd-range kernels) and the ability to create device callable functions. For these and more features, we refer the users to the [numba-dpex documentation](https://intelpython.github.io/numba-dpex/latest/user_guide/kernel_programming/index.html#).
+Note that the numba-dpex kernel programming API allows for more complex data parallel kernels (e.g., nd-range kernels) and the ability to create device callable functions. For these and more features, we refer the users to the [numba-dpex documentation](https://intelpython.github.io/numba-dpex/latest/user_guide/kernel_programming/index.html#).
 
 ### DLPack
 
