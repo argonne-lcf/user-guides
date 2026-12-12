@@ -55,7 +55,9 @@ dpex
 dpnp
 EUs
 (?i)exascale
+(?i)executable['’]s
 ezpz
+(?i)fakeroot
 falkon
 Feedforward
 Fernbach
@@ -149,6 +151,7 @@ multithreaded
 NCCL
 ncu
 NICs
+(?i)nodeboards?
 nodecount
 nonbonded
 (?i)noninteractive
