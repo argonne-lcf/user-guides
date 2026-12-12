@@ -394,7 +394,7 @@ Details of the full changelog are below (**`next-eval` test queue only**):
         - Manually set `MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD=1000000` so large message above 1MB will use the new auto rndv mode which includes the pipeline algorithm.
         - Default tuning files
     - petsc: use 64-bit indices
-    - numpy: build with GCC to workaround compiler segfault
+    - `numpy`: build with GCC to workaround compiler segfault
     - hdf5 +map
     - apptainer: 1.4.1
     - kokkos, kokkos-kernels: 4.7.00
