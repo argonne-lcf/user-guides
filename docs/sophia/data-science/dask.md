@@ -20,7 +20,7 @@ Here we show how to install RAPIDS and Dask in a conda environment on Sophia and
    ssh <username>@sophia.alcf.anl.gov
    ```
 
-1. Start an interactive session. Follow the instructions specified [here](https://docs.alcf.anl.gov/sophia/queueing-and-running-jobs/running-jobs/) to start an interactive job on Sophia. 
+1. Start an interactive session. Follow the instructions specified [here](../queueing-and-running-jobs/running-jobs.md) to start an interactive job on Sophia. 
 In the example command below we request 2 GPUs:
    ```bash
    qsub -I -l select=2 -l walltime=HH:MM:SS -q by-gpu -A <project> -l filesystems=home:eagle

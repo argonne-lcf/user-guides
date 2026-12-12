@@ -151,7 +151,7 @@ To work efficiently with C and C++ code on the remote Linux server, install Micr
 
 ## Configuring compilers for VS Code (remote context)
 
-The VS Code installation does not include compilers; it calls the compilers that are available in the remote Linux environment, in this example. ALCF systems use Lmod to manage compilers and libraries. On `Polaris` or `Aurora`, you will typically use **GCC** , **Clang**, and **oneAPI**. See compiler documentation for [Polaris](https://docs.alcf.anl.gov/polaris/compiling-and-linking/) and [Aurora](https://docs.alcf.anl.gov/aurora/compiling-and-linking/) for more details.
+The VS Code installation does not include compilers; it calls the compilers that are available in the remote Linux environment, in this example. ALCF systems use Lmod to manage compilers and libraries. On `Polaris` or `Aurora`, you will typically use **GCC** , **Clang**, and **oneAPI**. See compiler documentation for [Polaris](../polaris/compiling-and-linking/index.md) and [Aurora](../aurora/compiling-and-linking/index.md) for more details.
 
 To configure the compilers on the remote host:
 
