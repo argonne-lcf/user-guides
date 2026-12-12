@@ -695,9 +695,6 @@ not_in_nav: |
 exclude_docs: |
   unused/
   old/
-  todo.md
-  TODO.md
-  notes.md
 
 # Pages still built during "mkdocs serve" for local testing, but not during "mkdocs build"
 # appears to suppress not_in_nav WARNINGs for these pages, too
