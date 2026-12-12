@@ -109,10 +109,15 @@ Some highlights of changes relative to previous versions of this module:
 - vLLM, verl, mamba-ssm, megatron-core, SGLang, uv, FlashInfer, and other packages added
 - Improved PyTorch compatibility with mpi4py and Cray MPICH
 
+<!-- This note names Anaconda to warn against it, which the conda/Miniforge swap rule doesn't allow for. -->
+<!-- vale off -->
+
 /// note
 
 The Anaconda defaults channel has been removed from the package manager’s list of channels. No packages in the base environment come from the defaults channel. We recommend that users avoid both re-adding defaults and installing any packages from the Anaconda distribution due to a change in their licensing model.
 ///
+
+<!-- vale on -->
 
 ## 2025-08-29: HPCM upgrade to SUSE 15 SP6
 
