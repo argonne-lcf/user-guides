@@ -77,7 +77,7 @@ Use `dbcast` to broadcast large tarballs (or a small number of large files) from
 
 Do not use this pattern for untarred Python environment containers; for that case, use Copper.
 
-To mitigate large-scale startup delays when staging big files into `/tmp`, `dbcast` reads a source file once from a global filesystem (such as Lustre) and broadcasts it to local storage on every node in the job.
+To mitigate large-scale startup delays when staging big files into `/tmp`, `dbcast` reads a source file once from a global file system (such as Lustre) and broadcasts it to local storage on every node in the job.
 
 Key mechanics include:
 
@@ -208,8 +208,8 @@ mpiexec  -np $((8*nnodes)) -ppn 8 --cpu-bind list:4:56:5:57:6:58:7:59 --no-vni -
 ## Guidance for performance optimization and robustness
 
 - Bandwidth generally increases as `select` node count increases, up to a point.
-- Achieved throughput depends on current network and filesystem load.
+- Achieved throughput depends on current network and file system load.
 - Adjust `walltime` accordingly.
-- Recommended max is 64 nodes to reduce impact on shared filesystems.
+- Recommended max is 64 nodes to reduce impact on shared file systems.
 - Scripts are set for 8 PPN; going higher may cause failures.
-- The documented `filesystems` resource uses `flare:daos_user_fs`; adjust as needed for other filesystems (for example, `home`).
+- The documented `filesystems` resource uses `flare:daos_user_fs`; adjust as needed for other file systems (for example, `home`).

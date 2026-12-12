@@ -48,7 +48,7 @@ All of these queues have a limit of one hundred (100) jobs queued (not accruing 
 
 Note: Jobs should be submitted only from your allocated project directory and not from your home directory or from `/soft/modulefiles`. Submitting an interactive job from `/soft/modulefiles` will result in your job ending abruptly.
 
-For example, a one-node interactive job requiring access to the `/flare` filesystem can be requested for 30 minutes with the following command, where `<project>` is replaced with an appropriate project name.
+For example, a one-node interactive job requiring access to the `/flare` file system can be requested for 30 minutes with the following command, where `<project>` is replaced with an appropriate project name.
 
 ```bash
 qsub -l select=1 -l walltime=30:00 -l filesystems=flare -A <project> -q debug -I
@@ -58,7 +58,7 @@ For DAOS access, users will need to include `daos_user_fs` in the `filesystems` 
 
 /// tip
 
-To view the available filesystem options, execute the `qstat -Bf` command and view the `resources_available.valid_filesystems` entry.
+To view the available file system options, execute the `qstat -Bf` command and view the `resources_available.valid_filesystems` entry.
 ///
 
 Recommended PBSPro options follow.

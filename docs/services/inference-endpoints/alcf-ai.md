@@ -43,7 +43,7 @@ Running `alcf-tokens login` without a service name authorizes all supported ALCF
 
 ### Authorizing ALCF Data Transfer
 
-Batch inference and the image segmentation models that stage data in or out read and write ALCF filesystems on your behalf, so they need your Globus collections authorized in the *same* login with `--authorize-transfer`. The flag accepts a collection UUID or a known alias (`home`, `eagle`, `flare`). Append `:data_access` for collections that require that scope for Transfer, or `:https` for direct HTTPS reads and writes:
+Batch inference and the image segmentation models that stage data in or out read and write ALCF file systems on your behalf, so they need your Globus collections authorized in the *same* login with `--authorize-transfer`. The flag accepts a collection UUID or a known alias (`home`, `eagle`, `flare`). Append `:data_access` for collections that require that scope for Transfer, or `:https` for direct HTTPS reads and writes:
 
 ```bash
 alcf-tokens login inference \

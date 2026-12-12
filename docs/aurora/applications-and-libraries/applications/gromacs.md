@@ -115,7 +115,7 @@ echo "COMMAND= ${COMMAND}"
 ${COMMAND}
 ```
 
-Where `<project>` is your allocation name, `home:flare` is the `<path>` filesystem request (see `qstat -Bf` for `valid_filesystems`), and each `<path>` in `EXE_ARG` is the TPR input, checkpoint file, and output prefix respectively.
+Where `<project>` is your allocation name, `home:flare` is the `<path>` file system request (see `qstat -Bf` for `valid_filesystems`), and each `<path>` in `EXE_ARG` is the TPR input, checkpoint file, and output prefix respectively.
 
 We strongly suggest that users try combinations of different numbers of nodes, MPI ranks per node, number of GPU tasks/devices, GPU task decomposition between nonbonded and PME kernels, and OMP threads per rank to find the optimal throughput for their particular workload.
 

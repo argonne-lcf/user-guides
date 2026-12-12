@@ -528,7 +528,7 @@ Due to the significant changes resulting from this PM, users will need to recomp
     - kokkos-kernels: add 4.5.01
         - Dropped 4.5.01 sycl variant: Build failed on oneAPI 2025.0.5
     - libceed: add sycl variant, track alcf fork
-    - mpich: aurora branch (6037a7a); variants: ze, filesystem, daos, misc configuration; add patches from ALCF + Intel; hardcode some configs.
+    - `mpich`: `aurora` branch (6037a7a); variants: `ze`, `filesystem`, `daos`, misc configuration; add patches from ALCF + Intel; hardcode some configs.
     - petsc: add patches, sycl-arch variant, kokkos dependencies
         - Dropped sycl variant: Build failed on oneAPI 2025.0.5
     - reframe: v4.7.4

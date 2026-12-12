@@ -59,7 +59,7 @@ Where:
 - `-k doe` is telling PBS to stream your output rather than buffer it on the compute nodes and then `scp` it at the end of the job. Note we will automatically add this if you don't specify it. We enforce this option, so if you try and specify any other output handling you will get an error.
 - \# of chunks (typically nodes). Each of our systems has a PBS "_resource_" called `system` defined and set to the system name (`polaris`, `aurora`, etc)
 - `walltime=HH:MM:SS` specifying a wall time is mandatory at the ALCF. Valid wall times depend on the queue you are using; see the queues for [Aurora](../aurora/running-jobs-aurora.md#queues), [Polaris](../polaris/running-jobs/index.md#queues), [Sophia](../sophia/queueing-and-running-jobs/running-jobs.md#queues), and [Crux](../crux/queueing-and-running-jobs/running-jobs.md#queues).
-- `filesystems=fs1:fs2:...` Specifying which filesystems your application uses is mandatory at ALCF. The reason for this is if a filesystem goes down, we have a way of making PBS aware of that and it won't run jobs that need that filesystem. If you don't specify filesystems you will receive the following error: `qsub: Resource: filesystems is required to be set.`
+- `filesystems=fs1:fs2:...` Specifying which file systems your application uses is mandatory at ALCF. The reason for this is if a file system goes down, we have a way of making PBS aware of that and it won't run jobs that need that file system. If you don't specify file systems you will receive the following error: `qsub: Resource: filesystems is required to be set.`
 - `place=scatter` is telling PBS you want each of your chunks on a separate
     vnode.
 
@@ -208,23 +208,23 @@ Users should add `-M` followed by their email address if they want notifications
 
 **Note:** For users with `<username>@alcf.anl.gov` email addresses, PBS will send out an email once the job has ended by default. If you do not want to receive these notifications, you will need to add `#PBS -m n` to your script.
 
-### Specifying Filesystems
+### Specifying File Systems
 
-**Note:** The `filesystems` attribute is mandatory. If you do not specify a filesystem(s) you will receive the following error message upon submission:
+**Note:** The `filesystems` attribute is mandatory. If you do not specify a file system(s) you will receive the following error message upon submission:
 
 `qsub: Resource: filesystems is required to be set.`
 
-Valid filesystems depend on the system; see the job documentation for [Aurora](../aurora/running-jobs-aurora.md), [Polaris](../polaris/running-jobs/index.md), [Sophia](../sophia/queueing-and-running-jobs/running-jobs.md), and [Crux](../crux/queueing-and-running-jobs/running-jobs.md). For example, to request the home and Eagle filesystems on Polaris, you would add `-l filesystems=home:eagle` to your `qsub` command.
+Valid file systems depend on the system; see the job documentation for [Aurora](../aurora/running-jobs-aurora.md), [Polaris](../polaris/running-jobs/index.md), [Sophia](../sophia/queueing-and-running-jobs/running-jobs.md), and [Crux](../crux/queueing-and-running-jobs/running-jobs.md). For example, to request the home and Eagle file systems on Polaris, you would add `-l filesystems=home:eagle` to your `qsub` command.
 
-If a job is submitted while a filesystem it requested is marked down, the job will be queued but will not run, with a message in the comment field of the job as to why it is not running. Run `qstat -f <jobid>` to see the comment field. For example, if the job requested for eagle and if Eagle is unavailable, the comment field will have `Can Never Run: Insufficient amount of server resource: eagle_fs (True != False)`). Once the affected filesystem has been returned to normal operation, and the filesystem is marked as being available, the job will then be scheduled normally. The job cannot run until all filesystems requested by the job are available.
+If a job is submitted while a file system it requested is marked down, the job will be queued but will not run, with a message in the comment field of the job as to why it is not running. Run `qstat -f <jobid>` to see the comment field. For example, if the job requested for eagle and if Eagle is unavailable, the comment field will have `Can Never Run: Insufficient amount of server resource: eagle_fs (True != False)`). Once the affected file system has been returned to normal operation, and the file system is marked as being available, the job will then be scheduled normally. The job cannot run until all file systems requested by the job are available.
 
-If a job requesting a filesystem that is marked down is already in the queue, the job will be not run until all of its requested filesystems are available.
+If a job requesting a file system that is marked down is already in the queue, the job will be not run until all of its requested file systems are available.
 
-An example of a job requesting filesystems:
+An example of a job requesting file systems:
 
 `qsub -l select=10:ncpus=64,walltime=30:00,filesystems=eagle:home -A <project> -q prod my_job.sh`
 
-To update the filesystems list for your job, use `qalter`.
+To update the `filesystems` list for your job, use `qalter`.
 
 ### qsub examples
 

@@ -271,7 +271,7 @@ int main(int argc, char **argv)
 }
 ```
 
-The full code is available on the Aurora filesystem within `/soft/daos/examples/src/`
+The full code is available on the Aurora file system within `/soft/daos/examples/src/`
 
 ### PyDAOS for PyTorch
 

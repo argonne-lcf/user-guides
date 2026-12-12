@@ -74,7 +74,7 @@ Access to SSDs is enabled by default on Polaris.
 ### SSD Information
 
 - Local scratch SSD storage on compute nodes for running jobs
-- Completely local non-parallel filesystem
+- Completely local non-parallel file system
 - Located at `/local/scratch` on Polaris computes
 - Wiped between Cobalt/PBS Pro jobs
 - No automatic backups provided

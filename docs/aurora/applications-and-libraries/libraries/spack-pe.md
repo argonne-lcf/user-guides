@@ -21,7 +21,7 @@ This variable can be used to inspect software installations. Additionally, Spack
 
 ## RPATH linking
 
-Spack PE packages are built with `RPATH` linking. `RPATH` hardcodes a default search path for dynamic runtime linking of binaries. By setting `RPATH`, the loader only needs to search a single path for each library, reducing the number of filesystem calls performed when loading libraries. However, this means `LD_LIBRARY_PATH` will be ignored when loading binaries installed in the Spack PE. This has been set both to provide a performance benefit and to guarantee proper compatibility of linked libraries.
+Spack PE packages are built with `RPATH` linking. `RPATH` hardcodes a default search path for dynamic runtime linking of binaries. By setting `RPATH`, the loader only needs to search a single path for each library, reducing the number of file system calls performed when loading libraries. However, this means `LD_LIBRARY_PATH` will be ignored when loading binaries installed in the Spack PE. This has been set both to provide a performance benefit and to guarantee proper compatibility of linked libraries.
 
 Software installed outside of the Spack PE tree, such as in `/soft`, will typically be installed with `RUNPATH` linking or with no runtime search path, both of which respect `LD_LIBRARY_PATH`. `RUNPATH` linking, like `RPATH`, hardcodes a default path, but it does not have precedence over `LD_LIBRARY_PATH`. Spack PE preview deployments in `/soft` are installed with `RUNPATH` linking.
 

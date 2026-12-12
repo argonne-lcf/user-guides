@@ -20,7 +20,7 @@ Aurora PE and oneAPI SDK versions can be viewed with `module avail` and switched
 
 ## Aurora PE and /soft
 
-The Aurora PE is installed in `/opt/aurora` and is mounted as a read-only squashfs. `/soft` is also available to provide software not present in the Aurora PE. However, loading libraries from shared filesystems like `/soft` can cause performance issues at scale. Modules in `/soft/modulefiles` are not part of the default environment in order to avoid adverse impacts. Users wishing to use software in `/soft` will need to first run `module use /soft/modulefiles` to access the modules.
+The Aurora PE is installed in `/opt/aurora` and is mounted as a read-only squashfs. `/soft` is also available to provide software not present in the Aurora PE. However, loading libraries from shared file systems like `/soft` can cause performance issues at scale. Modules in `/soft/modulefiles` are not part of the default environment in order to avoid adverse impacts. Users wishing to use software in `/soft` will need to first run `module use /soft/modulefiles` to access the modules.
 
 The Aurora PE has a longer-term upgrade cadence (on the order of months), so ad-hoc software requests will be fulfilled through software installations in `/soft`. `/soft` installations will be considered for incorporation into the Aurora PE during upgrade cycles.
 
