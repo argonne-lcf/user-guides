@@ -6,7 +6,7 @@ tags:
 
 # DeepSpeed
 
-The base `conda` environment on Polaris comes with Microsoft's [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) pre-installed. Instructions for using/cloning the base environment can be found [here](../python.md).
+The base `conda` environment on Polaris comes with Microsoft's [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) pre-installed. Instructions for using/cloning the base environment can be found on the [Polaris Python page](../python.md).
 
 We describe below the steps needed to get started with DeepSpeed on Polaris.
 

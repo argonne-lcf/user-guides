@@ -46,7 +46,7 @@ Projects and allocations at the ALCF are different. A project can have multiple 
 
 ## Getting More Time
 
-To request an extension of your existing discretionary allocation or to request additional hours, please complete an allocation renewal request [here](https://my.alcf.anl.gov/accounts/#/allocationRequests).
+To request an extension of your existing discretionary allocation or to request additional hours, please complete an [allocation renewal request](https://my.alcf.anl.gov/accounts/#/allocationRequests).
 
 To renew or extend storage allocations, email [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with answers to the following information:
 

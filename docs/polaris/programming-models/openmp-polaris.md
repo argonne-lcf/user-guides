@@ -38,7 +38,7 @@ module load mpiwrappers/cray-mpich-llvm
 module load cudatoolkit-standalone
 ```
 
-See the LLVM compiling page [here](../compiling-and-linking/llvm-compilers-polaris.md) for more information.
+See [LLVM Compilers on Polaris](../compiling-and-linking/llvm-compilers-polaris.md) for more information.
 
 ### Using PrgEnv-gnu
 

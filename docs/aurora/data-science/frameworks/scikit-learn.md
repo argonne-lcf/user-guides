@@ -32,9 +32,9 @@ bash conda-recipe/build.sh
 
 To accelerate existing scikit-learn code with minimal code changes, Extension for Scikit-learn uses patching: replacing stock scikit-learn algorithms with versions that utilize Intel oneAPI Data Analytics Library (oneDAL).
 
-Note that patching only affects supported algorithms and parameters. To see the current support, check Intel's page [here](https://uxlfoundation.github.io/scikit-learn-intelex/latest/algorithms.html). Otherwise, the Extension will fall back on stock scikit-learn, which has to run on the CPU. To know which version is being used, enable [Verbose Mode](https://uxlfoundation.github.io/scikit-learn-intelex/latest/verbose.html), for example, with the environment variable `SKLEARNEX_VERBOSE=INFO`. However, verbose mode is only available for supported algorithms.
+Note that patching only affects supported algorithms and parameters. To see the current support, check Intel's [list of supported algorithms](https://uxlfoundation.github.io/scikit-learn-intelex/latest/algorithms.html). Otherwise, the Extension will fall back on stock scikit-learn, which has to run on the CPU. To know which version is being used, enable [Verbose Mode](https://uxlfoundation.github.io/scikit-learn-intelex/latest/verbose.html), for example, with the environment variable `SKLEARNEX_VERBOSE=INFO`. However, verbose mode is only available for supported algorithms.
 
-There are multiple ways to patch scikit-learn with the Extension, as Intel documents [here](https://uxlfoundation.github.io/scikit-learn-intelex/latest/patching.html). For example, you can patch within the script, like this:
+There are multiple ways to patch scikit-learn with the Extension, as Intel documents in its [patching guide](https://uxlfoundation.github.io/scikit-learn-intelex/latest/patching.html). For example, you can patch within the script, like this:
 
 ```python linenums="1"
 from sklearnex import patch_sklearn
@@ -51,7 +51,7 @@ from sklearnex.neighbors import NearestNeighbors
 
 Extension for Scikit-learn can execute algorithms on the GPU via the [dpnp](https://intelpython.github.io/dpnp/) package, which should be included in the frameworks module. If not, refer to [Aurora's Python page > dpnp section](../python.md#dpnp). The dpnp library implements the NumPy API using DPC++ and is meant to serve as a drop-in replacement for NumPy, similar to CuPy for CUDA devices. It can use particular GPUs via [dpctl](https://intelpython.github.io/dpctl/latest/index.html) (Data Parallel Control library), which implements oneAPI concepts like queues and devices.
 
-As described in more detail in Intel's documentation [here](https://uxlfoundation.github.io/scikit-learn-intelex/latest/oneapi-gpu.html), there are two ways to run on the GPU.
+As described in more detail in Intel's documentation on [GPU support](https://uxlfoundation.github.io/scikit-learn-intelex/latest/oneapi-gpu.html), there are two ways to run on the GPU.
 
 1. Pass the input data to the algorithm as `dpnp.ndarray`. Then the algorithm will run on the same device as the data and return the result as an array on the same device.
 2. Configure Extension for Scikit-learn, for example, by setting a context: `sklearnex.config_context`.

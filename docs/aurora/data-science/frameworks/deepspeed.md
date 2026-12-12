@@ -22,7 +22,7 @@ deepspeed.__version__
 '0.19.3'
 ```
 
-However, if a user needs an updated version, it should be installed outside the `frameworks` module, e.g. in a virtual environment. Further instructions for working with the base environment can be found [here](../python.md).
+However, if a user needs an updated version, it should be installed outside the `frameworks` module, e.g. in a virtual environment. Further instructions for working with the base environment can be found in [Python on Aurora](../python.md).
 
 We describe below the steps needed to get started with DeepSpeed on Aurora.
 
@@ -98,13 +98,13 @@ mpiexec \
 
 //// tab | Launching with DeepSpeed
 
-1. Create a DeepSpeed compliant `hostfile`, specifying the `hostname` and number of GPUs (`slots`) for each of our available workers (more info [here](https://www.deepspeed.ai/getting-started/#resource-configuration-multi-node)):
+1. Create a DeepSpeed compliant `hostfile`, specifying the `hostname` and number of GPUs (`slots`) for each of our available workers (more info in the [DeepSpeed multi-node resource configuration docs](https://www.deepspeed.ai/getting-started/#resource-configuration-multi-node)):
 ```bash
 cat $PBS_NODEFILE > hostfile
 sed -e 's/$/ slots=12/' -i hostfile
 ```
 
-2. Create a `.deepspeed_env` (more info [here](https://www.deepspeed.ai/getting-started/#multi-node-environment-variables)) containing the environment variables our workers will need access to:
+2. Create a `.deepspeed_env` (more info in the [DeepSpeed multi-node environment variables docs](https://www.deepspeed.ai/getting-started/#multi-node-environment-variables)) containing the environment variables our workers will need access to:
 ```bash
 echo "PATH=${PATH}" >> .deepspeed_env
 echo "LD_LIBRARY_PATH=${LD_LIBRARY_PATH}" >> .deepspeed_env

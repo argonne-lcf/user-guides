@@ -5,7 +5,7 @@ tags:
 
 # AutoTrain
 
-AutoTrain, developed by Hugging Face, is a platform designed to simplify training cutting-edge models in various fields: NLP, LLM, CV, etc. [Read more](https://huggingface.co/docs/autotrain/main/en/tasks/llm_finetuning).
+AutoTrain, developed by Hugging Face, is a platform designed to simplify training cutting-edge models in various fields: NLP, LLM, CV, etc. Read more in the [AutoTrain LLM fine-tuning documentation](https://huggingface.co/docs/autotrain/main/en/tasks/llm_finetuning).
 
 ## Create Python Virtual Environment for AutoTrain
 

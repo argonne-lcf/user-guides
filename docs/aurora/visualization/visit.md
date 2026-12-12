@@ -12,7 +12,7 @@ Follow these steps to install VisIt on your local machine:
 
 Note: VisIt allows the user to download host profiles for ANL, but all these settings are outdated. We are working with the VisIt developers to update the ANL host list.
 
-Additional information for using VisIt in client/server mode is available [here](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.4.2/using_visit/ClientServer/index.html).
+Additional information for using VisIt in client/server mode is available in the [client/server section of the VisIt user manual](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.4.2/using_visit/ClientServer/index.html).
 
 ## Running VisIt
 

@@ -203,7 +203,7 @@ Here are the steps to start a Dask cluster and connect to it interactively from 
   ```
 /// failure
 
-If you have issues with the above sequence of `ssh` commands, check [this page](https://github.com/argonne-lcf/ALCF_Hands_on_HPC_Workshop/issues/56) for troubleshooting.
+If you have issues with the above sequence of `ssh` commands, check [issue 56 in the ALCF Hands-on HPC Workshop repository](https://github.com/argonne-lcf/ALCF_Hands_on_HPC_Workshop/issues/56) for troubleshooting.
 ///
 	
 - **On the compute node** where you land with the above ssh command, start JupyterLab:

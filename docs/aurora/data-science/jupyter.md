@@ -28,7 +28,7 @@ Please note that you only need a terminal (to SSH into Aurora) and a browser on 
    python3 -m venv myenv --system-site-packages
    ```
    Note that this command will create a directory called `myenv` in the current working directory, and `myenv` will also be the name of the virtual environment. You can change the name as you see fit.
-   You can find more information about creating a virtual environment on Aurora [here](./python.md).
+   You can find more information about creating a virtual environment on Aurora in [Python on Aurora](./python.md).
 
 3. **Install Required Packages**:
    The third step is to install `jupyterlab` and/or `notebook` as well as `ipykernel`.

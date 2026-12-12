@@ -51,7 +51,7 @@ submit to.
 ## Error: ```No active allocation found for project```...
 
 If you receive a ```No active allocation found for project <project> and resource <system_name>``` error when attempting to submit your job,
-then your project allocation has expired. You can submit an allocation renewal [here](https://my.alcf.anl.gov/accounts/#/allocationRequests).
+then your project allocation has expired. You can submit an [allocation renewal request](https://my.alcf.anl.gov/accounts/#/allocationRequests).
 
 ## Common PBS Comments and their Meanings
 

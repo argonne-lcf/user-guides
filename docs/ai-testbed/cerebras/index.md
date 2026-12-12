@@ -16,7 +16,7 @@ The ALCF CS-3 Cerebras Wafer-Scale Cluster, is designed to support large-scale m
 
 The Cerebras Wafer-Scale cluster is run as an appliance: a user submits a job to the appliance, and the appliance manages preprocessing and streaming of the data, IO, and device orchestration within the appliance. It provides programming via PyTorch. This installation supports Weight Streaming execution for models being pre-trained or fine-tuned.
 
-The public Cerebras documentation is available [here](https://training-docs.cerebras.ai/rel-2.10.0/getting-started/overview).
+See the [public Cerebras documentation](https://training-docs.cerebras.ai/rel-2.10.0/getting-started/overview).
 
 A typical Cerebras Wafer-Scale Cluster is shown in the figure below. Users connect via SSH to the login node, `cerebras.alcf.anl.gov` and then ssh to a user node, using either  `cer-usn-01` or `cer-usn-02`. 
 <!--- The rest of the nodes in the cluster infrastructure are not directly accessible, except by admins.--> 

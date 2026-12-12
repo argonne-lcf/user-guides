@@ -13,7 +13,7 @@ For details about the code and its usage, see the [LAMMPS](http://lammps.sandia.
 
 ## Using LAMMPS at ALCF
 
-ALCF provides assistance with build instructions, compiling executables, submitting jobs, and providing prebuilt binaries (upon request). A collection of Makefiles and submission scripts are available in the ALCF GettingStarted repo [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Applications/Polaris/LAMMPS). For questions, contact us at [support@alcf.anl.gov](mailto:support@alcf.anl.gov).
+ALCF provides assistance with build instructions, compiling executables, submitting jobs, and providing prebuilt binaries (upon request). A collection of Makefiles and submission scripts are available in the [ALCF GettingStarted repo](https://github.com/argonne-lcf/GettingStarted/tree/master/Applications/Polaris/LAMMPS). For questions, contact us at [support@alcf.anl.gov](mailto:support@alcf.anl.gov).
 
 ## Obtaining the source code
 
@@ -173,4 +173,4 @@ Please contact us at [support@alcf.anl.gov](mailto:support@alcf.anl.gov) for ass
 
 ## Performance Notes
 
-Some useful information on accelerator packages and expectations can be found on the LAMMPS website [here](https://docs.lammps.org/Speed_packages.html).
+Some useful information on accelerator packages and expectations can be found on the [Accelerator packages page of the LAMMPS documentation](https://docs.lammps.org/Speed_packages.html).

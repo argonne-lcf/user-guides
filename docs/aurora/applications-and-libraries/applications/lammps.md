@@ -97,7 +97,7 @@ ${COMMAND}
 
 ## Building with GPU package on Aurora
 
-Users are encouraged to use CMake to build LAMMPS using the default compilers. An example CMake config script is provided below and available in the ALCF GettingStarted repo [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Applications/Aurora/LAMMPS/cmake/presets). This file can be copied to your `/path_to_lammps/cmake/presets/` directory.
+Users are encouraged to use CMake to build LAMMPS using the default compilers. An example CMake config script is provided below and available in the [ALCF GettingStarted repo](https://github.com/argonne-lcf/GettingStarted/tree/master/Applications/Aurora/LAMMPS/cmake/presets). This file can be copied to your `/path_to_lammps/cmake/presets/` directory.
 
 ```cmake linenums="1" title="aurora.cmake"
 # preset that enables GPU package and selects OpenCL compilation with OpenMP
@@ -157,7 +157,7 @@ An example submission script for a GPU-enabled LAMMPS executable is below as an 
 
 A GPU affinity script, such as `gpu_tile_compact.sh` must be used to properly bind MPI ranks to GPU resources. As these affinity scripts only make a single device visible to each MPI rank, the LAMMPS command-line option requesting a number of GPUs should always be set to 1. In this example, each MPI rank is bound to a single tile of an Aurora GPU (12 per node). 
 
-When running with the GPU package, it will likely be beneficial to run with multiple MPI ranks bound to an individual GPU tile (i.e. 24 or 48 MPI ranks per node). Binding MPI ranks to individual compute-command-streamers can help to improve performance. This is likely the optimal configuration when running with the GPU package on Aurora. Example affinity scripts are available at the paths in example below and the ALCF GettingStarted repo [here](https://github.com/argonne-lcf/GettingStarted/tree/master/HelperScripts/Aurora). Additionally, 2 or 4 OpenMP threads per MPI rank (and appropriately updating the `cpu-bind` list) might further improve performance but this very much depends on specific workload.
+When running with the GPU package, it will likely be beneficial to run with multiple MPI ranks bound to an individual GPU tile (i.e. 24 or 48 MPI ranks per node). Binding MPI ranks to individual compute-command-streamers can help to improve performance. This is likely the optimal configuration when running with the GPU package on Aurora. Example affinity scripts are available at the paths in example below and the [ALCF GettingStarted repo](https://github.com/argonne-lcf/GettingStarted/tree/master/HelperScripts/Aurora). Additionally, 2 or 4 OpenMP threads per MPI rank (and appropriately updating the `cpu-bind` list) might further improve performance but this very much depends on specific workload.
 
 ```bash linenums="1"
 #!/bin/sh
@@ -224,4 +224,4 @@ Please contact us at [support@alcf.anl.gov](mailto:support@alcf.anl.gov) for ass
 
 ## Performance Notes
 
-Some useful information on accelerator packages and expectations can be found on the LAMMPS website [here](https://docs.lammps.org/Speed_packages.html).
+Some useful information on accelerator packages and expectations can be found on the [Accelerator packages page of the LAMMPS documentation](https://docs.lammps.org/Speed_packages.html).

@@ -17,7 +17,7 @@ Some GPU specific considerations:
 
 ### Binding MPI ranks to GPUs
 
-The Cray MPI on Polaris does not currently support binding MPI ranks to GPUs. For applications that need this support, this instead can be handled by use of a small helper script that will appropriately set `CUDA_VISIBLE_DEVICES` for each MPI rank. One example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu) where each MPI rank is similarly bound to a single GPU with round-robin assignment.
+The Cray MPI on Polaris does not currently support binding MPI ranks to GPUs. For applications that need this support, this instead can be handled by use of a small helper script that will appropriately set `CUDA_VISIBLE_DEVICES` for each MPI rank. One example is the [Polaris GPU affinity example](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu) in the ALCF GettingStarted repository, where each MPI rank is similarly bound to a single GPU with round-robin assignment.
 
 An example `set_affinity_gpu_polaris.sh` script follows where GPUs are assigned round-robin to MPI ranks.
 
@@ -65,7 +65,7 @@ The NVIDIA Multi-Process Service (MPS) is the supported way to run multiple conc
 
 ### Using MPS on the GPUs
 
-Documentation for the NVIDIA Multi-Process Service (MPS) can be found [here](https://docs.nvidia.com/deploy/mps/index.html)
+See NVIDIA's [Multi-Process Service (MPS) documentation](https://docs.nvidia.com/deploy/mps/index.html).
 
 In the script below, note that if you are going to run this as a multi-node job you will need to do this on every compute node, and you will need to ensure that the paths you specify for `CUDA_MPS_PIPE_DIRECTORY` and `CUDA_MPS_LOG_DIRECTORY` do not "collide" and end up with all the nodes writing to the same place.
 
