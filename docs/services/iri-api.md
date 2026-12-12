@@ -354,15 +354,15 @@ response = requests.post(
 
 Available filters are: 
 
-- **states**: List of job states (new, queued, held, active, completed, failed, canceled)
+- `states`: List of job states (`new`, `queued`, `held`, `active`, `completed`, `failed`, `canceled`)
     - Example: `{"states": ["active", "completed"]}`
-- **owner**: ALCF username
+- `owner`: ALCF username
     - Example: `{"owner": "<username>"}`
-- **jobIds**: List of job IDs
+- `jobIds`: List of job IDs
     - Example: `{"jobIds": ["12345", "12346", "12347"]}` 
-- **queue**: Name of the PBS queue
+- `queue`: Name of the PBS queue
     - Example: `{"queue": "debug"}`
-- **accountingId**: Name of the compute allocation
+- `accountingId`: Name of the compute allocation
     - Example: `{"accountingId": "<project>"}`
 
 //// info | Combining Filters
