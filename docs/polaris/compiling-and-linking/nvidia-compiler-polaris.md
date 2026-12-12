@@ -45,7 +45,7 @@ For users that want to continue using `nvcc`, it is important to be mindful of d
 
 If you are using `nvcc` to invoke `nvc++` and compiling C++17 code, and are seeing the following warning and unable to compile C++17 constructs:
 
-```
+``` { .output .no-copy }
 polaris-login-01(~)> nvcc --std=c++17 -ccbin nvc++ ~/smalltests/bool_constant.cpp
 nvcc warning : The -std=c++17 flag is not supported with the configured host compiler. Flag will be ignored.
 "/home/zippy/smalltests/bool_constant.cpp", line 10: error: namespace "std" has no member class "bool_constant"
