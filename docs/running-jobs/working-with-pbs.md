@@ -295,8 +295,13 @@ qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, A
 
 [Users Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSUserGuide2022.1.pdf) Sec. 9.2, page UG-168; [Reference Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSReferenceGuide2022.1.pdf) Sec. 2.40, page RG-130
 
-Basically takes the same options as `qsub`; Say you typoed and set the walltime to 300 minutes instead of 30 minutes. You could fix it (if the job had not started running) by doing `qalter -A <project> -l walltime=30:00 <jobid> [<jobid> <jobid>...]`
-The new value overwrites any previous value.
+`qalter` changes a job that hasn't started running yet. It takes the same options as `qsub`, and each new value replaces the old one. For example, if you set the walltime to 300 minutes instead of 30, fix it with:
+
+```bash
+qalter -l walltime=30:00 <jobid>
+```
+
+To change several jobs at once, list all of their job IDs after the options.
 
 ## `qdel`: Delete a queued or running job {#qdel}
 
