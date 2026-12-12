@@ -5,6 +5,7 @@ ALCF
 AMReX
 API
 Apptainer
+(?i)archiver
 Aurora
 autoreconf
 Autotools
