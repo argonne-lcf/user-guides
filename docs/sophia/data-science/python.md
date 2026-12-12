@@ -56,7 +56,7 @@ The shared base environment is not writable, so it is impossible to remove or un
 This approach is generally not recommended as it can be quite slow and can use significant storage space.
 ///
 
-If you need more flexibility, you can clone the conda environment into a custom path, which would then allow for root-like installations via `conda install <module>` or `pip install <module>`.
+If you need more flexibility, you can clone the conda environment into a custom path, which would then allow for root-like installations via `conda install <package>` or `pip install <package>`.
 
 Unlike the `venv` approach, using a cloned conda environment requires you to copy the entirety of the base environment, which can use significant storage space.
 
@@ -79,7 +79,7 @@ where `/path/to/envs/base-clone` should be replaced by a suitably chosen path.
 This is typically _not_ recommended.
 ///
 
-With the conda environment setup, one can install common Python modules using `python3 -m pip install --user '<module-name>'` which will install packages in `$PYTHONUSERBASE/lib/pythonX.Y/site-packages`.
+With the conda environment setup, one can install common Python modules using `python3 -m pip install --user '<package>'` which will install packages in `$PYTHONUSERBASE/lib/pythonX.Y/site-packages`.
 
 The `$PYTHONUSERBASE` environment variable is automatically set when you load the base conda module, and is equal to `/home/$USER/.local/polaris/conda/YYYY-MM-DD`.
 

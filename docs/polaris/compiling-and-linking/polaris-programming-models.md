@@ -39,16 +39,16 @@ The table below offers some suggestions for how to get started setting up your e
 
 | Programming Language | GPU Programming Model | Likely used Modules/Compilers | Notes |
 | --- | --- | --- | --- |
-| C/C++ | CUDA | PrgEnv-nvidia, PrgEnv-gnu, llvm | NVIDIA (nvcc, nvc, nvc++) and clang compilers do GPU code generation |
+| C/C++ | CUDA | `PrgEnv-nvidia`, `PrgEnv-gnu`, `llvm` | NVIDIA (nvcc, nvc, nvc++) and clang compilers do GPU code generation |
 | C/C++ | HIP | N/A | need to install with support for A100 |
 | C/C++ | Kokkos | See CUDA | HIP, OpenMP, and SYCL/DPC++ also candidates |
-| C/C++ | OpenACC | PrgEnv-nvidia |  |
-| C/C++ | OpenCL | PrgEnv-nvidia, PrgEnv-gnu, llvm | JIT GPU code generation |
-| C/C++ | OpenMP | PrgEnv-nvidia, llvm |  |
+| C/C++ | OpenACC | `PrgEnv-nvidia` |  |
+| C/C++ | OpenCL | `PrgEnv-nvidia`, `PrgEnv-gnu`, `llvm` | JIT GPU code generation |
+| C/C++ | OpenMP | `PrgEnv-nvidia`, `llvm` |  |
 | C/C++ | RAJA | See CUDA | HIP, OpenMP, and SYCL/DPC++ also candidates |
-| C/C++ | SYCL/DPC++ | llvm-sycl |  |
-| Fortran | CUDA | PrgEnv-nvidia | NVIDIA compiler (nvfortran) does GPU code generation; `gfortran` can be loaded via `gcc-mixed` |
+| C/C++ | SYCL/DPC++ | `llvm-sycl` |  |
+| Fortran | CUDA | `PrgEnv-nvidia` | NVIDIA compiler (nvfortran) does GPU code generation; `gfortran` can be loaded via `gcc-mixed` |
 | Fortran | HIP | N/A | need to install with support for A100 |
-| Fortran | OpenACC | PrgEnv-nvidia |  |
-| Fortran | OpenCL | PrgEnv-nvidia, PrgEnv-gnu | JIT GPU code generation |
-| Fortran | OpenMP | PrgEnv-nvidia |  |
+| Fortran | OpenACC | `PrgEnv-nvidia` |  |
+| Fortran | OpenCL | `PrgEnv-nvidia`, `PrgEnv-gnu` | JIT GPU code generation |
+| Fortran | OpenMP | `PrgEnv-nvidia` |  |

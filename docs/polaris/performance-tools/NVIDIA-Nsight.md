@@ -181,11 +181,11 @@ Generated:
 ```
 
 #### Reviewing the Nsight Systems data via GUI
-![Nsys_screenshot](Images/JK_Nsys_plot01.png)
+![Nsight Systems timeline of the BabelStream run on an A100, showing each CUDA kernel's share of GPU time and a table of kernel launches](Images/JK_Nsys_plot01.png)
 
 
 ### Nsight Compute
-#### Running a stream benchmark with Nsight Compute for triad_kernel
+#### Running a stream benchmark with Nsight Compute for `triad_kernel`
 ```bash
 ncu --set detailed -k triad_kernel -o report-ncu-triad-babelstream ./cuda-stream
 ```
@@ -218,7 +218,7 @@ Dot         950634.638  0.00056     0.00067     0.00062
 ```
 
 #### Reviewing the Nsight Compute data via GUI
-![Ncu_Details](Images/JK_Ncu_Plots_Details.png)
-![Ncu_SOL](Images/JK_Ncu_Plots_SOL.png)
-![Ncu_Roofline](Images/JK_Ncu_Plots_Roofline.png)
-![Ncu_sources](Images/JK_Ncu_Plots_sources.png)
+![Nsight Compute Details page for the triad kernel, showing throughput, compute, memory, and scheduler statistics](Images/JK_Ncu_Plots_Details.png)
+![Nsight Compute GPU Speed Of Light section for the triad kernel: about 90% memory throughput and 6% compute throughput](Images/JK_Ncu_Plots_SOL.png)
+![Nsight Compute floating-point roofline chart for the triad kernel, with the kernel on the memory-bound slope](Images/JK_Ncu_Plots_Roofline.png)
+![Nsight Compute Source page for the triad kernel, showing its SASS instructions with per-instruction sampling counts](Images/JK_Ncu_Plots_sources.png)

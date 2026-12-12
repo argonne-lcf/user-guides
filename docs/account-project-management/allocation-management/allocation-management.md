@@ -42,11 +42,11 @@ To determine which platforms have an active balance, check our allocation accoun
 
 ## Allocation Expiration
 
-Projects and allocations at the ALCF are different. A project can have multiple allocations of compute and/or storage. For example, a discretionary project that has been renewed multiple times will have multiple allocations, with only one or a few of them as active. If a project's allocations have expired (.i.e. allocation end date is in the past), jobs will not be able to run. Consult the the above two sections to determine if your project has active allocations.
+Projects and allocations at the ALCF are different. A project can have multiple allocations of compute and/or storage. For example, a discretionary project that has been renewed multiple times will have multiple allocations, with only one or a few of them as active. If a project's allocations have expired (.i.e. allocation end date is in the past), jobs will not be able to run. Consult the above two sections to determine if your project has active allocations.
 
 ## Getting More Time
 
-To request an extension of your existing discretionary allocation or to request additional hours, please complete an allocation renewal request [here](https://my.alcf.anl.gov/accounts/#/allocationRequests).
+To request an extension of your existing discretionary allocation or to request additional hours, please complete an [allocation renewal request](https://my.alcf.anl.gov/accounts/#/allocationRequests).
 
 To renew or extend storage allocations, email [support@alcf.anl.gov](mailto:support@alcf.anl.gov) with answers to the following information:
 
@@ -68,7 +68,7 @@ Suballocations let PIs control who in their team can run jobs, how much they are
 
 /// note
 
-Once submanagement is enabled for a project allocation, all job submissions must specify the suballocationID or the suballocationName. You can no longer submit jobs with just the project name.
+Once suballocation management is enabled for a project allocation, all job submissions must specify the suballocation ID or the suballocation name. You can no longer submit jobs with just the project name.
 ///
 
 ### Step 1: Create Suballocations (Project PI):
@@ -76,7 +76,7 @@ Once submanagement is enabled for a project allocation, all job submissions must
 PI creates suballocations
 
 ```bash linenums="1"
-sbank new sub <allocationid> --name <nameofsuballoc>
+sbank new sub <allocation> --name <newname>
 ```
 
 ### Step 2: Manage Suballocations (Project PI):
@@ -84,13 +84,13 @@ sbank new sub <allocationid> --name <nameofsuballoc>
 #### PI adds users to suballocations
 
 ```bash linenums="1"
-sbank e sub <project>::<nameofsuballoc> --add-user="<username1> <username2> ..."
+sbank e sub <project>::<suballocation> --add-user="<username> <username> ..."
 ```
 
 #### PI can change the name of a suballocation
 
 ```bash linenums="1"
-sbank e sub <suballocationID> --name=<new_name_of_suballocation>
+sbank e sub <suballocation> --name=<newname>
 ```
 
 By default, the primary suballocation (which is the default suballocation created when the allocation is created by ALCF) is unrestricted, i.e., enabled for all project members. That means all project members can submit jobs against the primary suballocation by default. All other suballocations are restricted by default, and users have to be added for each of them.
@@ -100,33 +100,33 @@ By default, the primary suballocation (which is the default suballocation create
 Suballocation names must be unique across **all** allocations and resources **within a project**.
 ///
 
-#### To change the default for the primary suballocation to restrict usage, PI must first edit the suballocation:
+#### To change the default for the primary suballocation to restrict usage, PI must first edit the suballocation, where `<suballocation>` is the primary suballocation's ID:
 
 ```bash linenums="1"
-sbank-edit-suballocation --restrict <primary suballocation id>
+sbank-edit-suballocation --restrict <suballocation>
 ```
 
 #### Then add users with this command:
 
 ```bash linenums="1"
-sbank e sub <primary suballocation id> --add-user="<username1> <username2> ..."
+sbank e sub <suballocation> --add-user="<username> <username> ..."
 ```
 
 #### PI changes start and end dates for a suballocation:
 
 ```bash linenums="1"
-sbank e sub <suballocationID> -S <start_date> -E <end_date>
+sbank e sub <suballocation> -S <start> -E <end>
 ```
 
 #### PI adds hours to a suballocation:
 
 ```bash linenums="1"
-sbank e sub <project>::<nameOfSourceSuballoc> --hours-to-move <hours> --to-suballocation <project>::<nameOfDestSuballoc>
+sbank e sub <project>::<from> --hours-to-move <hours> --to-suballocation <project>::<to>
 ```
 
 /// note
 
-`hours` must be less than or equal to the available balance for the suballocation `nameOfSourceSuballoc`.
+`<hours>` must be less than or equal to the available balance of the `<from>` suballocation.
 ///
 
 /// tip
@@ -137,19 +137,19 @@ See `sbank e suballocation -h` for all the options.
 
 ### Step 3: Submit Jobs (Project team):
 
-Submit jobs to a suballocation. Note that the user should be on the suballocation’s user list. **Once submanagement is enabled for a project allocation, all job submissions must specify the `suballocationID` or the `suballocationName`.**
+Submit jobs to a suballocation. Note that the user should be on the suballocation’s user list. **Once suballocation management is enabled for a project allocation, all job submissions must specify the suballocation ID or the suballocation name.**
 
 Example:
 
 ```bash linenums="1"
-# Specify suballocationID
-qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <suballocationID> -q demand test.sh
+# Specify the suballocation ID
+qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <suballocation> -q demand test.sh
 ```
 or
 
 ```bash linenums="1"
 # Specify suballocation name
-qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <project>::<suballocationName> -q demand test.sh
+qsub -l select=10,walltime=30:00,filesystems=eagle:home -A <project>::<suballocation> -q demand test.sh
 ```
 
 ### Useful commands:
@@ -166,13 +166,13 @@ See `sbank l a -h` for all the options and `sbank –f\?` for a list of fields t
 ///
 
 ### FAQs
-**subname needs to be unique in a project - across all resources**
+**A suballocation name must be unique within a project, across all resources.**
 
 #### Q1: I am trying to move hours from one suballocation to another using `sbank e sub`, but I am getting the error "allocation balance < hours to move." My source suballocation shows a positive available balance, why am I still getting this error? 
 **A:** This error means that the **parent** allocation does not have sufficient available balance to cover the hours you are attempting to move - even if the source suballocation appears to show a positive balance. The command checks the balance at the parent allocation level, not the individual suballocation level. In this case, the overall allocation balance may be negative or insufficient, which will trigger this error regardless of what any individual suballocation shows. A suballocation can show a positive available balance while the parent allocation's total balance is negative or exhausted. This can happen when other suballocations under the same parent allocation have consumed more hours than were assigned to them, allowing usage to go negative. Always check the total available balance of the parent allocation, not just the individual suballocation, before attempting a transfer.
 
 #### Q2: How do I check the total balance of a parent allocation?
-**A:** Use the following command, specifying the parent allocation ID: `sbank-list-allocations -a <allocation_id>`
+**A:** Use the following command, specifying the parent allocation ID: `sbank-list-allocations -a <allocation>`
 
 #### Q3: Can a suballocation have a negative balance?
 **A:** Yes. Suballocations can go negative for different reasons. 

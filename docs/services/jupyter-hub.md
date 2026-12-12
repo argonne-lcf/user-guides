@@ -161,7 +161,7 @@ By default, the kernels are installed in the user's home directory under
 All the configuration is specified in the `kernel.json` file under the kernel
 directory.
 
-For the example above, the path for the json file will be
+For the example above, the path for the JSON file will be
 `~/.local/share/jupyter/kernels/custom_kernel_name/kernel.json`.
 
 You can edit this file to add additional environment variables or change the

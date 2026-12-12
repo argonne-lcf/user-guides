@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This a performance tool for Intel(R) oneAPI applications. It traces and profiles host/device activities, interactions and hardware utilizations for Intel(R) GPU applications.
+This is a performance tool for Intel oneAPI applications. It traces and profiles host and device activity, their interactions, and hardware utilization for Intel GPU applications.
 
 ### Features
 * Level Zero (L0) or Level Zero + OpenCL tracking/profiling
@@ -15,15 +15,21 @@ This a performance tool for Intel(R) oneAPI applications. It traces and profiles
 ## Instruction
 
 ### Loading the module
+```bash
+module load pti-gpu
+unitrace --version
 ```
-$ module load pti-gpu
-$ unitrace --version
+
+``` { .output .no-copy }
 2.1.2 (31dd08753125943b26475cec6a489b7c52c064dd)
 ```
 
 ### Usage of `unitrace`
+```bash
+unitrace --help
 ```
-$ unitrace --help
+
+``` { .output .no-copy }
 Usage: unitrace [options] <application> <args>
 Options:
 --call-logging [-c]            Trace host API calls
@@ -73,16 +79,19 @@ Options:
 ```
 
 ### Running with an MPI application
-```
-$ mpirun <mpi arguments> unitrace [options] <application> <args>
+```bash
+mpirun <mpi arguments> unitrace [options] <executable> <args>
 ```
 
 ## Simple examples
 
 ### `unitrace` MPI and SYCL tracing for `amr-wind` application with 24 MPI ranks on two Aurora nodes
 
-```console
-$ mpirun -n 24 --ppn 12 gpu_tile_compact.sh unitrace --chrome-mpi-logging --chrome-sycl-logging  ../amr_wind abl_godunov.inp  
+```bash
+mpirun -n 24 --ppn 12 gpu_tile_compact.sh unitrace --chrome-mpi-logging --chrome-sycl-logging  ../amr_wind abl_godunov.inp  
+```
+
+``` { .output .no-copy }
 ==============================================================================
                 AMR-Wind (https://github.com/exawind/amr-wind)
 
@@ -121,7 +130,7 @@ AMReX (25.04-9-g30a9768150c4) finalized
 
 ```
 
-Download json files and open them with [Perfetto ](https://ui.perfetto.dev/#!/viewer)
+Download the JSON files and open them with [Perfetto](https://ui.perfetto.dev/#!/viewer)
 
 ![unitrace MPI/SYCL tracing](images/unitrace-perfetto-01.png "unitrace MPI/SYCL tracing") 
 
@@ -129,7 +138,7 @@ Download json files and open them with [Perfetto ](https://ui.perfetto.dev/#!/vi
 
 
 ## References
-[unitrace github repository](https://github.com/intel/pti-gpu/tree/master/tools/unitrace)  
+[unitrace GitHub repository](https://github.com/intel/pti-gpu/tree/master/tools/unitrace)  
 
 [2025 ALCF INCITE Hackathon virtual week](https://www.alcf.anl.gov/sites/default/files/2025-05/Part_1_light-weight-tools-iprof_unitrace_xpu-smi.pdf)
 

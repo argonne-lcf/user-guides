@@ -28,7 +28,7 @@ This module (compilers, libraries) is built periodically from the latest open-so
 | Compilers         | [DPC++](https://github.com/intel/llvm)                  |
 | oneMath Interface | [oneMath](https://github.com/uxlfoundation/onemath)     |
 | oneDPL            | [oneDPL](https://github.com/oneapi-src/onedpl)          |
-| SYCLomatic/DPCT   | [dpct](https://github.com/oneapi-src/syclomatic)        |
+| SYCLomatic/DPCT   | [`dpct`](https://github.com/oneapi-src/syclomatic)        |
 
 ## Dependencies
 - The SYCL programming model is supported through `oneapi` compilers that were built from source code.
@@ -39,8 +39,7 @@ This module (compilers, libraries) is built periodically from the latest open-so
 
 ## Example: How to use SYCL with MPI and OpenMP 
 
-<details>
-<summary>Toggle for SYCL example with OpenMP & MPI for CPU-side</summary>
+/// details | Toggle for SYCL example with OpenMP & MPI for CPU-side
 
 ```c++
 #include <stdlib.h>
@@ -136,7 +135,7 @@ int main(int argc, char *argv[]){
   return 0;
 }
 ```
-</details>
+///
 
 Compile and Run
 ```bash
@@ -249,7 +248,7 @@ oneMath is part of oneAPI. Various backends supported are shown below. More info
 | oneMath interface | [cuSOLVER](https://docs.nvidia.com/cuda/cusolver/index.html) |
 |                   | [cuRAND](https://docs.nvidia.com/cuda/curand/index.html)     |
 
-### Example (using math::gemm)
+### Example (using `math::gemm`)
 
 The following snippet shows how to compile and run a SYCL code with the oneMath library. For instance, a GPU-based GEMM is performed using the `math::gemm` API and the results are compared to a CPU-based GEMM performed using the traditional BLAS (e.g., AOCL-BLIS) library.
 ```c++

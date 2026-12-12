@@ -20,9 +20,9 @@ Version 1.2 2021-04-28
 | Cobalt CLI                           | PBS CLI                                                            | PBS Directive | Function and Page Reference |
 |--------------------------------------|--------------------------------------------------------------------| ----- | ---- |
 | `-A <account_string>`                 | `-A <account_string>`                                               |`#PBS Account_Name=<accounting string>` | "Specifying Accounting String” UG-29 |
-| `-n NODES`<br />`--nodecount NODES`      | `-l select=NODES:system=<hostname>`                                 |One or more <br />`#PBS -l <resource name>=<value>` <br />directives |"Requesting Resources” UG-51 |
-| `-t` <br />`--walltime`                  | `-l walltime=H:MM:SS`                                                |One or more <br />`#PBS -l <resource name>=<value>` <br />directives |"Requesting Resources” UG-51 |
-| `--attrs` <br />`filesystems=<resource>` | `-l filesystems=<resource>`                                         |One or more <br />`#PBS -l <resource name>=<value>` <br />directives |"Requesting Resources” UG-51 |
+| `-n NODES`<br />`--nodecount NODES`      | `-l select=NODES:system=<hostname>`                                 |One or more <br />`#PBS -l <resource>=<value>` <br />directives |"Requesting Resources” UG-51 |
+| `-t` <br />`--walltime`                  | `-l walltime=H:MM:SS`                                                |One or more <br />`#PBS -l <resource>=<value>` <br />directives |"Requesting Resources” UG-51 |
+| `--attrs` <br />`filesystems=<resource>` | `-l filesystems=<resource>`                                         |One or more <br />`#PBS -l <resource>=<value>` <br />directives |"Requesting Resources” UG-51 |
 | `-q`                                   | `-q <destination>`                                                  |`#PBS -q <queue name>` <br /> `#PBS -q @<server name>`<br /> `#PBS -q <queue name>@<server name>` |"Specifying Server and/or Queue” UG-29 |
 | `--env`                                | `-v <variable list>`                                                | |"Exporting Specific Environment Variables” UG-126 |
 | `--env`                                | `-V`                                                                 | `#PBS -V`|"Exporting All Environment Variables” UG-126 |
@@ -35,7 +35,7 @@ Version 1.2 2021-04-28
 | `-M`<br />--notify<br /> see note #1   | `-M <user list>`<br /> `-m <mail options>`<br /> (`-m be` is suggested)  | `#PBS -M <mail recipients>` <br />`#PBS -WMail_Users=<mail recipients>`<br /> `#PBS -m <mail points>` <br />`#PBS -WMail_Points=<mail points>`|"Setting Email Recipient List” UG-26 |
 | `-u`<br />`--umask`                      | `-W umask=<value>`                                                  |`#PBS umask=<value>` |"Changing Linux Job umask” UG-45 |
 | `-h`                                   | `-h`                                                                 | `#PBS -h` |"Holding and Releasing Jobs” UG-115 |
-| `--proccount`<br /> See Note #2        | `-l mpiprocs`<br />Not needed to get equivalent Cobalt functionality |One or more <br />`#PBS -l <resource name>=<value>` directives |"Requesting Resources” UG-51 |
+| `--proccount`<br /> See Note #2        | `-l mpiprocs`<br />Not needed to get equivalent Cobalt functionality |One or more <br />`#PBS -l <resource>=<value>` directives |"Requesting Resources” UG-51 |
 
 ## PBS options that provide functionality above and beyond Cobalt
 

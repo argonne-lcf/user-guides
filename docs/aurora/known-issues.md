@@ -79,8 +79,10 @@ ping failed on x4304c1s6b0n0: No reply from x4307c2s6b0n0.hostmgmt2307.cm.aurora
 
 then most likely your application will crash or hang. If you see these, the best action is to kill the job and re-run it (from the last checkpoint, if there has been one). Potential issues can be discovered when the non-responsive node gets brought back online. Users may query PBS for more info.
 
-```console
-$ pbsnodes x4307c2s6b0n0 |grep comment
+```bash
+pbsnodes x4307c2s6b0n0 |grep comment
+```
+``` { .output .no-copy }
      comment = StabilityDB 2025-02-24T04:38:14: hbm_controller_errors
 ```
 
@@ -108,7 +110,7 @@ This is a collection of known issues that have been encountered on Aurora. Docum
 
 `Cassini Event Queue overflow detected` errors may occur for certain MPI communications and may happen for a variety of reasons - software and hardware, job placement, job routing, and the state of the machine. Simply speaking, it means one of the network interfaces is getting messages too fast and cannot keep up with processing them.
 
-```output
+``` { .output .no-copy }
 libfabric:16642:1701636928::cxi:core:cxip_cq_eq_progress():531<warn> x4204c1s3b0n0: Cassini Event Queue overflow detected.
 ```
 

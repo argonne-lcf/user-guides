@@ -6,7 +6,7 @@ See [Globus](using-globus.md) for performing large data transfers.
 
 ## `scp`: Examples
 
-Examples sourced from [this page](https://tldr.inbrowser.app/pages/common/scp)
+Examples sourced from the [TLDR page for `scp`](https://tldr.inbrowser.app/pages/common/scp)
 
 - Copy a local file to a remote host:
 

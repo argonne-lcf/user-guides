@@ -12,7 +12,7 @@ module load apptainer
 apptainer version #1.3.3
 ```
 
-The Apptainer version on Sophia is 1.3.3. Detailed user documentation is available [here](https://apptainer.org/docs/user/1.3/).
+The Apptainer version on Sophia is 1.3.3. Detailed user documentation is in the [Apptainer 1.3 User Guide](https://apptainer.org/docs/user/1.3/).
 
 ## Building from Docker or Argonne GitHub Container Registry
 
@@ -31,6 +31,6 @@ module load apptainer
 apptainer build --fakeroot pytorch:22.06-py3.sing docker://nvcr.io/nvidia/pytorch:22.06-py3
 ```
 
-You can find the latest prebuilt NVIDIA PyTorch containers [here](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch). The TensorFlow containers are [here](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow) (though note that LCF doesn't typically prebuild the TF-1 containers). You can search the full container registry [here](https://catalog.ngc.nvidia.com/containers). For custom containers tailored for Sophia, visit [ALCF's GitHub container registry](https://github.com/argonne-lcf/container-registry/tree/main).
+You can find the latest prebuilt [NVIDIA PyTorch containers](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch) and [TensorFlow containers](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow) in the NVIDIA NGC Catalog (though note that LCF doesn't typically prebuild the TF-1 containers). You can search the [full NGC container catalog](https://catalog.ngc.nvidia.com/containers). For custom containers tailored for Sophia, visit [ALCF's GitHub container registry](https://github.com/argonne-lcf/container-registry/tree/main).
 
 > **Note:** Currently, container build and executions are only supported on the Sophia compute nodes.

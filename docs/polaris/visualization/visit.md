@@ -14,7 +14,7 @@ Follow these steps to install VisIt on your local machine:
 
 Note: VisIt allows the user to download host profiles for ANL, but all these settings are outdated. We are working with the VisIt developers to update the ANL host list.
 
-Additional information for using VisIt in client/server mode is available [here](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.4.0/using_visit/ClientServer/index.html).
+Additional information for using VisIt in client/server mode is available in the [client/server section of the VisIt user manual](https://visit-sphinx-github-user-manual.readthedocs.io/en/v3.4.0/using_visit/ClientServer/index.html).
 
 ## Running VisIt
 
@@ -32,7 +32,7 @@ Additional information for using VisIt in client/server mode is available [here]
 
   - **Note:** Don't change the contents of the "Machine file" field (it should be `$PBS_NODEFILE`).
   - **Note:** The default Launch Profile is set to serial. We recommend leaving this setting in its default value, but using the parallel method to launch jobs on Polaris.
-  - **Note:** Don't change the contents of "launchMethod". It must be `qsub/aprun` even though Polaris does not use `aprun`.
+  - **Note:** Don't change the contents of `launchMethod`. It must be `qsub/aprun` even though Polaris does not use `aprun`.
   - If you'd like to change other job parameters (like the number of processes, nodes, and walltime), you can do so. Please enter time in the format required by the PBS scheduler (i.e., 1:00:00 for one hour).
   - If you'd like these changes to be used as your default, be sure to save them using Save Settings under the Options menu.
 

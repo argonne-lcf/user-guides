@@ -199,8 +199,8 @@ Four clusters are currently available, with additional systems coming soon:
 
 | Cluster | Status | Framework | Base URL | Supported Endpoints |
 | ------- | ------ | --------- | -------- | ------------------- |
-| **[NVIDIA A100 (Sophia)](https://docs.alcf.anl.gov/sophia/getting-started/)** | Active | vLLM | `/resource_server/sophia/vllm/v1` | `/chat/completions`<br>`/responses`<br>`/messages`<br>`/completions`<br>`/embeddings`<br>`/batches` |
-| **[SambaNova SN40L (Metis)](https://docs.alcf.anl.gov/ai-testbed/sn40l_inference/)** | Active | DirectAPI | `/resource_server/metis/api/v1` | `/chat/completions`<br>`/responses` |
+| **[NVIDIA A100 (Sophia)](../../sophia/getting-started.md)** | Active | vLLM | `/resource_server/sophia/vllm/v1` | `/chat/completions`<br>`/responses`<br>`/messages`<br>`/completions`<br>`/embeddings`<br>`/batches` |
+| **[SambaNova SN40L (Metis)](../../ai-testbed/sn40l_inference/index.md)** | Active | DirectAPI | `/resource_server/metis/api/v1` | `/chat/completions`<br>`/responses` |
 | **[NVIDIA B200 (Minerva)](https://www.alcf.anl.gov/minerva)** | Active | DirectAPI | `/resource_server/minerva/api/v1` | `/chat/completions`<br>`/responses`<br>`/messages`<br>`/completions` |
 | **[NVIDIA GH200 (Tara)](https://www.alcf.anl.gov/tara)** | Active | DirectAPI | `/resource_server/tara/api/v1` | `/chat/completions`<br>`/responses`<br>`/messages` |
 
@@ -219,7 +219,7 @@ Four clusters are currently available, with additional systems coming soon:
 
 ## Notifications
 
-To receive notifications regarding new model support, maintenances, and policy updates, please join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
+To receive notifications about new models, scheduled maintenance, and policy updates, please join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
 
 ## Acknowledgements
 
@@ -227,7 +227,7 @@ This work was supported by the U.S. Department of Energy, Office of Science, Off
 
 ### Citations
 
-If you use the Inference Service for your publications, please add the Non-INCITE, Non-ALCC ALCF Acknowledgement from the [ALCF Policies](https://docs.alcf.anl.gov/policies/alcf-acknowledgement-policy).
+If you use the Inference Service for your publications, please add the Non-INCITE, Non-ALCC ALCF Acknowledgement from the [ALCF Policies](../../policies/alcf-acknowledgement-policy.md).
 
 Additionally, please cite our paper:
 

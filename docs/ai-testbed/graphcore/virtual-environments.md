@@ -4,8 +4,8 @@ For general guidance on creating and using Python environments, see [Python Envi
 
 ## Poplar SDK Setup
 
-The Poplar SDK is downloaded onto the graphcore systems at the `/software/graphcore/poplar_sdk/` location. The default poplar
-version (3.3.0) is enabled automatically upon logging into a graphcore node.
+The Poplar SDK is downloaded onto the Graphcore systems at the `/software/graphcore/poplar_sdk/` location. The default poplar
+version (3.3.0) is enabled automatically upon logging into a Graphcore node.
 
 Check if **Poplar** is setup correctly:
 
@@ -30,7 +30,9 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
 
 1.  Check the current version
    ```bash
-    $ popc --version
+    popc --version
+   ```
+   ``` { .output .no-copy }
     POPLAR version 3.1.0 (e12d5f9f01)
     clang version 15.0.0 (bab932b4fc4cdb58bb009370384b2c41579bd9d9)
    ```
@@ -38,7 +40,7 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
   ```bash
   unset POPLAR_SDK_ENABLED
   ```
-3. Enable poplar and popart
+3. Enable Poplar and PopART
    ```bash
    source /software/graphcore/poplar_sdk/3.3.0/poplar-ubuntu_20_04-3.3.0+7857-b67b751185/enable.sh 
    source /software/graphcore/poplar_sdk/3.3.0/popart-ubuntu_20_04-3.3.0+7857-b67b751185/enable.sh 
@@ -49,13 +51,13 @@ This example assumes that the current installed SDK is 3.1.0 and you want to mov
    POPLAR version 3.3.0 (de1f8de2a7)
    clang version 16.0.0 (2fce0648f3c328b23a6cbc664fc0dd0630122212)
    ``` 
-6. Set SDK env variable
+6. Set the SDK environment variable
    ```bash
    POPLAR_SDK_ROOT=/software/graphcore/poplar_sdk/3.3.0/
    export POPLAR_SDK_ROOT=$POPLAR_SDK_ROOT
    ```
 
-7. Create a new virtual environment with this SDK and install popTorch and or other frameworks as needed.
+7. Create a new virtual environment with this SDK and install PopTorch and/or other frameworks as needed.
    ```bash
    virtualenv ~/Graphcore/workspace/poptorch33_env
    source ~/Graphcore/workspace/poptorch33_env/bin/activate
@@ -79,7 +81,7 @@ export PYTHONPATH=/software/graphcore/poplar_sdk/3.3.0/poplar-ubuntu_20_04-3.3.0
 
 ## PopTorch Environment Setup
 
-PopTorch is an extension of the Pytorch framework that is optimized for the IPU specific functionality. To activate the PopTorch environment, first create a virtual environment and activate it.
+PopTorch is an extension of the PyTorch framework that is optimized for the IPU specific functionality. To activate the PopTorch environment, first create a virtual environment and activate it.
 
 ```bash
 mkdir -p ~/venvs/graphcore

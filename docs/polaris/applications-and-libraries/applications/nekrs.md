@@ -86,11 +86,11 @@ Installations built before the August 2026 Polaris upgrade (which removed `gcc-n
 
 ## Running Jobs on Polaris
 
-An example submission script for running a 2-node nekRS job is shown below as an example. Additional information on nekRS input files and application setup options is described [here](https://github.com/Nek5000/nekRS/blob/master/doc/parHelp.txt).
+An example submission script for running a 2-node nekRS job is shown below as an example. Additional information on nekRS input files and application setup options is described in [`parHelp.txt` in the nekRS repository](https://github.com/Nek5000/nekRS/blob/master/doc/parHelp.txt).
 The correct options to execute the script are as follows:
 
 ```bash
-NEKRS_HOME=<path> PROJ_ID=<project> QUEUE=<queue> ./run.sh <casename> <number_of_nodes> <walltime_hh:mm:ss>
+NEKRS_HOME=<path> PROJ_ID=<project> QUEUE=<queue> ./run.sh <casename> <N> <walltime_hh:mm:ss>
 ```
 
 Users can copy the script below into a file `run.sh`, make it executable with `chmod +x run.sh`, and execute it using the command above.
@@ -228,7 +228,7 @@ qsub -q $QUEUE $SFILE
 
 ## Just-in-time (JIT) compilation
 <!-- --8<-- [start:jit] -->
-nekRS uses the OCCA library to translate, compile, and run GPU-targeted functions and kernels. Some useful notes on the cached object files can be found [here](https://nekrsdoc.readthedocs.io/en/latest/just_in_time_compilation.html).
+nekRS uses the OCCA library to translate, compile, and run GPU-targeted functions and kernels. Some useful notes on the cached object files can be found in the [nekRS documentation on just-in-time compilation](https://nekrsdoc.readthedocs.io/en/latest/just_in_time_compilation.html).
 
 The compiled kernels and case (`.udf`, `.usr`) objects are cached in the `.cache` directory of the case directory by default. After rebuilding or reinstalling nekRS, delete `.cache` so that stale objects built with the previous installation are not reused.
 <!-- --8<-- [end:jit] -->

@@ -33,13 +33,13 @@ The last installation step that calls `dragon-config` is necessary to enable `dr
 
 Dragon driver scripts written with the Python API should be executed with the `dragon` application:
 
-```shell
+```bash
 dragon my_dragon_script.py
 ```
 
 Alternatively, it can be launched with the python binary but the `-m` flag should be set to `dragon`:
 
-```shell
+```bash
 python -m dragon my_dragon_script.py
 ```
 
@@ -200,4 +200,4 @@ from dragon.infrastructure.facts import PMIBackend
 
 pg = ProcessGroup(pmi=PMIBackend.PMIX) 
 ```
-Processes can be added to the `ProcessGroup` according to your application needs.  See the the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo or the Dragon [documentation](https://dragonhpc.github.io/dragon/doc/_build/html/uses/orchestrate_mpi.html) on orchestrating MPI applications.
+Processes can be added to the `ProcessGroup` according to your application needs.  See the ALCF [GettingStarted](https://github.com/argonne-lcf/GettingStarted/tree/master/Workflows/dragonhpc) repo or the Dragon [documentation](https://dragonhpc.github.io/dragon/doc/_build/html/uses/orchestrate_mpi.html) on orchestrating MPI applications.

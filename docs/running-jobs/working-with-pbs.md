@@ -25,17 +25,17 @@ This page is the detailed reference for step one: requesting and managing resour
 
 
 ## Shell Commands:
-* [qsub](#qsub): Submit a job to run
-* [qstat](#qstat): Query the status of jobs/queues
-* [qalter](#qalter): Alter a queued job
-* [qdel](#qdel): Delete a queued or running job
-* [qmove](#qmove): Move a job to a different queue
-* [qhold,qrls](#qhold,qrls): Place/release a hold on a job in a queue
-* [qselect](#qselect): Utility to select JobIDs that meet criteria
-* [qmsg](#qmsg): Write a message into a job's output file
-* [qsig](#qsig): Send a signal to a job
-* [pbsnodes](#pbsnodes): Get information about the current state of nodes
-* [pbs-tui](https://github.com/saforem2/pbs-tui)[^uv]: A terminal user interface built with Textual for monitoring the scheduler
+* [`qsub`](#qsub): Submit a job to run
+* [`qstat`](#qstat): Query the status of jobs/queues
+* [`qalter`](#qalter): Alter a queued job
+* [`qdel`](#qdel): Delete a queued or running job
+* [`qmove`](#qmove): Move a job to a different queue
+* [`qhold,qrls`](#qhold,qrls): Place/release a hold on a job in a queue
+* [`qselect`](#qselect): Utility to select JobIDs that meet criteria
+* [`qmsg`](#qmsg): Write a message into a job's output file
+* [`qsig`](#qsig): Send a signal to a job
+* [`pbsnodes`](#pbsnodes): Get information about the current state of nodes
+* [`pbs-tui`](https://github.com/saforem2/pbs-tui)[^uv]: A terminal user interface built with Textual for monitoring the scheduler
     ```bash
     uvx pbs-tui
     ```
@@ -94,10 +94,10 @@ Section 2.57.2.6 RG-219 Requesting Resources and Placing jobs in the [Reference 
 Resources come in two flavors:
 
 - Job Wide: Walltime is the most common example of a job wide resource. You use the `-l` option to specify job wide resources, i.e. `-l walltime=06:00:00`. All the resources in the job have the same walltime.
-    - `-l <resource name>=<value>[,<resource name>=<value> ...]`
+    - `-l <resource>=<value>[,<resource>=<value> ...]`
 - Chunks: (see the [definition of a chunk](pbs-quick-start.md#Definitions-and-Notes)) This is how you describe what your needs are to run your job. You do this with the `-l select=` syntax. In the ALCF, we do whole node scheduling and every node has a resource called `system` which is set to the system name it belongs to (Polaris, Aurora, etc). This means you can typically get away with the very simple `-l select=128:system=foo` which will give you 128 complete nodes on system foo.
     - `-l select=[<N>:]<chunk>[+[<N>:]<chunk> ...]` where N specifies how many of that chunk and a chunk is of the form:
-    - `<resource name>=<value>[:<resource name>=<value> ...]`
+    - `<resource>=<value>[:<resource>=<value> ...]`
     - Here is a hypothetical example that would select resources with A100s and other resources with A40 GPUs. PBS takes care of co-scheduling the nodes on the two systems for you transparently. Note that in this case since we did not specify `system=` if there were multiple systems that could satisfy a chunk you wouldn't know ahead of time which system you would get.
 
 `-l select=128:ncpus=64:ngpus=4:gputype=A100+32:ncpus=64:ngpus=2:gputype=A40`
@@ -106,7 +106,7 @@ You also have to tell PBS how you want the chunks distributed across the physica
 
 - `-l place=[<arrangement>][: <sharing> ][: <grouping>]` where
     - arrangement is one of `free | pack | scatter | vscatter`
-        - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with ncpus=64, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
+        - unless you have a specific reason to do otherwise, you probably want to set this to `scatter`, otherwise you may not get what you expect. For instance on a host with `ncpus=64`, if you requested `-l select=8:ncpus=8` you could end up with all of our chunks on one node.
         - `free` means PBS can distribute them as it sees fit
         - `pack` means all chunks from one host. Note that this is not the minimum number of hosts, it is one host. If the chunks can't fit on one host, the qsub will fail.
         - `scatter` means take only one chunk from any given host.
@@ -115,7 +115,7 @@ You also have to tell PBS how you want the chunks distributed across the physica
         - `excl` means this job gets the entire vnode
         - `shared` means the vnode could be shared with another job from another user.
         - `exclhost` means this job gets the entire host, even if it has multiple vnodes.
-    - group=`<resource name>`
+    - group=`<resource>`
         - As an example, for machines that use a dragonfly network topology, we provide a PBS resource named `tier1` indicating which dragonfly group a node is in. If you wanted to ensure that all the chunks came from a single dragonfly group, you could specify `place=group=tier1` as part of your qsub. `tier0` is rack granularity, so `group=tier0` would ensure your nodes all came from one rack. Note that if you requested more nodes than were available in a rack your job would never run and you would see something like `Not Running: Insufficient amount of resource: tier0`.
 
 /// note | Sharing mode
@@ -229,7 +229,7 @@ To update the `filesystems` list for your job, use `qalter`.
 ### qsub examples
 
 - `qsub -A <project> -l select=4:system=polaris -l filesystems=home:eagle -l walltime=30:00 -q debug-scaling -- a.out`
-    - run a.out on 4 chunks on polaris with a walltime of 30 minutes in debug-scaling queue; charge `<project>`;
+    - run `a.out` on 4 chunks on Polaris with a walltime of 30 minutes in the `debug-scaling` queue; charge `<project>`;
     - Since we allocate full nodes on Polaris, 4 chunks will be 4 nodes. If we shared nodes, that would be 4 threads.
     - use the -- (dash dash) syntax when directly running an executable.
 - `qsub -A <project> -l place=scatter  -l filesystems=home:eagle -l select=32:ncpus=32 -q prod -l walltime=30:00 mpi_mm_64.sh`
@@ -289,14 +289,19 @@ qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, A
 
 ### Queues
 
-`qstat -Q` Will show you the names of all the queues and tell you their status. If they are enabled (Ena column), you can queue jobs into them. If they are started (Str column) then the scheduler will try and run jobs from it. There is a `-f` (full) option but that is mostly for admins, though you can find the min and max node count `(resources_[min|max].nodect)` and min and max walltime `(resources_[min|max]walltime)` from the output. Those values are also available in this documentation.
+`qstat -Q` Will show you the names of all the queues and tell you their status. If they are enabled (`Ena` column), you can queue jobs into them. If they are started (`Str` column) then the scheduler will try and run jobs from it. There is a `-f` (full) option but that is mostly for admins, though you can find the min and max node count `(resources_[min|max].nodect)` and min and max walltime `(resources_[min|max]walltime)` from the output. Those values are also available in this documentation.
 
 ## `qalter`: Alter a queued job {#qalter}
 
 [Users Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSUserGuide2022.1.pdf) Sec. 9.2, page UG-168; [Reference Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSReferenceGuide2022.1.pdf) Sec. 2.40, page RG-130
 
-Basically takes the same options as `qsub`; Say you typoed and set the walltime to 300 minutes instead of 30 minutes. You could fix it (if the job had not started running) by doing `qalter -A <project> -l walltime=30:00 <jobid> [<jobid> <jobid>...]`
-The new value overwrites any previous value.
+`qalter` changes a job that hasn't started running yet. It takes the same options as `qsub`, and each new value replaces the old one. For example, if you set the walltime to 300 minutes instead of 30, fix it with:
+
+```bash
+qalter -A <project> -l walltime=30:00 <jobid>
+```
+
+`qalter` needs `-A <project>` even when you're not changing the project; without it, PBS rejects the change with an `account_check` hook error. To change several jobs at once, list all of their job IDs after the options.
 
 ## `qdel`: Delete a queued or running job {#qdel}
 
@@ -343,7 +348,7 @@ Occasionally, the job will still show up in `qstat` after you try and `qdel` it.
 
 [Reference Guide](https://help.altair.com/2022.1.0/PBS%20Professional/PBSReferenceGuide2022.1.pdf) Sec 2.7 page RG-36
 
-This is more for admins, but it can tell you what nodes are free (state), how many "CPUs" which is actually the number of threads (ncpus), how many GPUs (ngpus), and if the node is shared or not (sharing).
+This is more for admins, but it can tell you what nodes are free (`state`), how many "CPUs" which is actually the number of threads (`ncpus`), how many GPUs (`ngpus`), and if the node is shared or not (`sharing`).
 
 `pbsnodes <hostname>`: Everything there is to know about a node
 

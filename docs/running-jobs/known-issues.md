@@ -50,15 +50,19 @@ submit to.
 
 ## Error: ```No active allocation found for project```...
 
-If you receive a ```No active allocation found for project <project> and resource <system_name>``` error when attempting to submit your job,
-then your project allocation has expired. You can submit an allocation renewal [here](https://my.alcf.anl.gov/accounts/#/allocationRequests).
+If you receive a ```No active allocation found for project <project> and resource <system>``` error when attempting to submit your job,
+then your project allocation has expired. You can submit an [allocation renewal request](https://my.alcf.anl.gov/accounts/#/allocationRequests).
 
 ## Common PBS Comments and their Meanings
 
 /// tip | Viewing PBS job comments
 
 You can view the PBS comment associated with your job ID with the following command: 
+
+```bash
 qstat -was1 <jobid>
+```
+
 ///
 
 ### Comment: ```job held, too many failed attempts to run```
@@ -81,10 +85,10 @@ This is usually caused by the following:
 The ```Not Running: Not enough free nodes available``` comment is the most common comment to see when a job is still in the queued state. 
 This means that the resources you requested for your job are not yet available (i.e, if you requested 400 nodes, then there are not 400 nodes free yet due to other running jobs).
 
-/// warning | PBS ncpu and ngpu Flag Values
+/// warning | PBS `ncpus` and `ngpus` Values
 
-On Polaris and Aurora, the PBS 'ncpus' and 'ngpus' values are PER-NODE, not total for the job. 
-If you request an ncpu value that's greater than the total number of CPUs per compute node (i.e., ncpus=256) 
+On Polaris and Aurora, the PBS `ncpus` and `ngpus` values are PER-NODE, not total for the job. 
+If you request an `ncpus` value that's greater than the total number of CPUs per compute node (i.e., `ncpus=256`) 
 your job will never run, as the resource(s) you are requesting doesn't exist.
 ///
 
@@ -101,16 +105,16 @@ If you submit a [job array](example-job-scripts.md#job-array-example) to the Pol
 
 To diagnose, look at the array and its subjobs:
 
-```shell
-qstat -t <job_array_id>[]
-qstat -was1 <job_array_id>[]
+```bash
+qstat -t <arrayid>[]
+qstat -was1 <arrayid>[]
 ```
 
-To fix, throttle the number of concurrently eligible subjobs with `%<num_concurrent>` so it never exceeds the queue limit (e.g. `%10` for Polaris `prod`). You can do this at submit time or on an already-submitted array:
+To fix, throttle the number of concurrently eligible subjobs with `%<N>` so it never exceeds the queue limit (e.g. `%10` for Polaris `prod`). You can do this at submit time or on an already-submitted array:
 
-```shell
+```bash
 #PBS -J 0-99%10                    # at submission
-qalter -J 0-99%10 <job_array_id>[] # on an existing array
+qalter -A <project> -J 0-99%10 <arrayid>[] # on an existing array
 ```
 
 If you need more subjobs eligible at once than `prod` permits, use the `preemptable` queue (higher limit) or a [workflow management tool](../polaris/workflows/balsam.md) such as Balsam instead. See [Limits on job arrays](example-job-scripts.md#limits-on-job-arrays) for details.

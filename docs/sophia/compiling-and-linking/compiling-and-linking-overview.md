@@ -25,7 +25,7 @@ For CUDA codes, please note that there is a new driver (v470) and default CUDA t
 
 - `nvcc`
 
-The default Nvidia installed software will be in your PATH on compute nodes (not on login nodes).
+The default NVIDIA installed software will be in your PATH on compute nodes (not on login nodes).
 
 ```bash
 which nvcc
@@ -57,7 +57,7 @@ module list
 To load new modules, use:
 
 ```bash
-module load <module_name>
+module load <module>
 ```
 
 **Usage:** csh and zsh users do not have to do anything special to their environments. Bash users, however, will need to add the following to any job scripts:

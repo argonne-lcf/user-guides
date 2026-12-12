@@ -270,7 +270,7 @@ print(f"Crux sum is {crux_future.result()}")
 
 ### Wrap Compiled Executable
 
-This is a simple example to show how to wrap a compiled executable with a python function for execution with a Globus Compute endpoint.  In this case, the shell command `hostname; sleep <sleeptime>` stands in for the path to an executable.
+This is a simple example to show how to wrap a compiled executable with a python function for execution with a Globus Compute endpoint.  In this case, the shell command `hostname; sleep <time>` stands in for the path to an executable.
 
 Paste your project name and the endpoint id in the script before execution.
 
@@ -366,7 +366,7 @@ with Executor(endpoint_id=endpoint_id,
 
 ### Using GPUs
 
-Polaris has 4 Nvidia A100 GPUs per node.  To distribute functions across GPUs in a Polaris job, use the configuration option `available_accelerators`.  To assign 1 GPU per worker, set `available_accelerators` to 4:
+Polaris has 4 NVIDIA A100 GPUs per node.  To distribute functions across GPUs in a Polaris job, use the configuration option `available_accelerators`.  To assign 1 GPU per worker, set `available_accelerators` to 4:
 
 ```python
 endpoint_id = "9a947ba5-f537-4681-acf3-cc66485aadec" # Polaris endpoint
@@ -390,7 +390,7 @@ This `user_endpoint_config` process 4 functions concurrently per node, pinning e
 
 The most common pitfall users will encounter is that the endpoint gets into a loop of queuing and running jobs that immediately fail.
 
-To stop this behavior, delete the pid file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, login to the target machine and execute this command:
+To stop this behavior, delete the PID file(s) referenced by the endpoint.  This applies both to use of MEPs and single user endpoints.  To do this, log in to the target machine and execute this command:
 ```bash
 rm ~/.globus_compute/*/daemon.pid
 ```
@@ -399,9 +399,9 @@ This will stop all PBS job submissions under your user account, by the multiuser
 
 To diagnose why this happened, there are several things to check:
 
-1. Look at the PBS job logs created by the endpoint.  Look in `~/.globus_compute/<endpoint_name>/submit_scripts`.  The `<endpoint_name>` will begin with `uep` if using the MEPs.  It may have another name if using a single user endpoint created by the user.  This directory will contain the PBS submit scripts and the PBS job stdout and stderr files.
+1. Look at the PBS job logs created by the endpoint.  Look in `~/.globus_compute/<endpoint>/submit_scripts`.  The `<endpoint>` will begin with `uep` if using the MEPs.  It may have another name if using a single user endpoint created by the user.  This directory will contain the PBS submit scripts and the PBS job stdout and stderr files.
 
-2. A common issue you may find in the PBS job stdout files (found in `~/.globus_compute/<endpoint_name>/submit_scripts`) is that the MEP environment running `globus-compute-endpoint` conflicts with the user-activated Python environment.  If that is the case, install `globus-compute-endpoint` and `parsl` according to [these instructions](#setting-your-own-environment-with-worker_init).
+2. A common issue you may find in the PBS job stdout files (found in `~/.globus_compute/<endpoint>/submit_scripts`) is that the MEP environment running `globus-compute-endpoint` conflicts with the user-activated Python environment.  If that is the case, install `globus-compute-endpoint` and `parsl` according to [these instructions](#setting-your-own-environment-with-worker_init).
 
 ### Serialization errors
 
@@ -442,7 +442,7 @@ If the version of `parsl` differs from the MEP environment version, you will get
 parsl.executors.errors.BadStateException: Executor GlobusComputeEngine-HighThroughputExecutor failed due to: Manager version info py.v=3.12 parsl.v=2026.04.20 does not match interchange version info py.v=3.13 parsl.v=2026.02.23
 ```
 
-To fix this, in your environment on the target machine (Polaris, Crux, etc.), install the correct parsl version:
+To fix this, in your environment on the target machine (Polaris, Crux, etc.), install the correct Parsl version:
 ```bash
 pip install --upgrade parsl==2026.02.23
 ```

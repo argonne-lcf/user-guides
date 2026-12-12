@@ -8,7 +8,7 @@ tags:
 
 ## Environment Setup
 
-The base `frameworks` environment on Aurora now comes with Microsoft's [DeepSpeed](https://github.com/microsoft/DeepSpeed) pre-installed, so **you do not need to install it yourself.**
+The base `frameworks` environment on Aurora now comes with Microsoft's [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) pre-installed, so **you do not need to install it yourself.**
 
 ```bash
 module load frameworks
@@ -22,7 +22,7 @@ deepspeed.__version__
 '0.19.3'
 ```
 
-However, if a user needs an updated version, it should be installed outside the `frameworks` module, e.g. in a virtual environment. Further instructions for working with the base environment can be found [here](../python.md).
+However, if a user needs an updated version, it should be installed outside the `frameworks` module, e.g. in a virtual environment. Further instructions for working with the base environment can be found in [Python on Aurora](../python.md).
 
 We describe below the steps needed to get started with DeepSpeed on Aurora.
 
@@ -59,12 +59,12 @@ Refer to [job scheduling and execution](../../running-jobs-aurora.md) for additi
 
 ## Running DeepSpeed on Aurora
 
-We focus on the `cifar` example provided in the [DeepSpeedExamples](https://github.com/microsoft/DeepSpeedExamples) repository, though this approach should be generally applicable for running any model with DeepSpeed support.
+We focus on the `cifar` example provided in the [DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples) repository, though this approach should be generally applicable for running any model with DeepSpeed support.
 
-Clone [microsoft/DeepSpeedExamples](https://github.com/microsoft/DeepSpeedExamples) and navigate into the directory:
+Clone [deepspeedai/DeepSpeedExamples](https://github.com/deepspeedai/DeepSpeedExamples) and navigate into the directory:
 
 ```bash
-git clone https://github.com/microsoft/DeepSpeedExamples.git
+git clone https://github.com/deepspeedai/DeepSpeedExamples.git
 cd DeepSpeedExamples/training/cifar
 ```
 
@@ -98,13 +98,13 @@ mpiexec \
 
 //// tab | Launching with DeepSpeed
 
-1. Create a DeepSpeed compliant `hostfile`, specifying the `hostname` and number of GPUs (`slots`) for each of our available workers (more info [here](https://www.deepspeed.ai/getting-started/#resource-configuration-multi-node)):
+1. Create a DeepSpeed compliant `hostfile`, specifying the `hostname` and number of GPUs (`slots`) for each of our available workers (more info in the [DeepSpeed multi-node resource configuration docs](https://www.deepspeed.ai/getting-started/#resource-configuration-multi-node)):
 ```bash
 cat $PBS_NODEFILE > hostfile
 sed -e 's/$/ slots=12/' -i hostfile
 ```
 
-2. Create a `.deepspeed_env` (more info [here](https://www.deepspeed.ai/getting-started/#multi-node-environment-variables)) containing the environment variables our workers will need access to:
+2. Create a `.deepspeed_env` (more info in the [DeepSpeed multi-node environment variables docs](https://www.deepspeed.ai/getting-started/#multi-node-environment-variables)) containing the environment variables our workers will need access to:
 ```bash
 echo "PATH=${PATH}" >> .deepspeed_env
 echo "LD_LIBRARY_PATH=${LD_LIBRARY_PATH}" >> .deepspeed_env
@@ -128,30 +128,31 @@ deepspeed --hostfile=hostfile cifar10_deepspeed.py \
 /// details | `AssertionError: Micro batch size per gpu: 0 has to be greater than 0`
     type: bug
 
-Depending on the details of your specific job, it may be necessary to modify the provided `ds_config.json`.
+Depending on the size of your job, you may need to change the DeepSpeed config returned by `get_ds_config()` in `cifar10_deepspeed.py`.
 
-If you encounter an error:
+If you encounter this error:
+
+``` { .output .no-copy }
+AssertionError: Micro batch size per gpu: 0 has to be greater than 0
 ```
-x3202c0s31b0n0: AssertionError: Micro batch size per gpu: 0 has to be greater than 0
-```
-you can modify the `#!json "train_batch_size": 16` variable in the provided `ds_config.json` to the (total) number of available GPUs, and explicitly set `#!json "gradient_accumulation_steps": 1`, as shown below.
+
+set `#!python "train_batch_size"` to the total number of GPUs in the job, and set `#!python "gradient_accumulation_steps": 1`. The total is the number of nodes times the 12 GPU tiles on each node:
+
 ```bash
-$ export NHOSTS=$(wc -l < "${PBS_NODEFILE}")
-$ export NGPU_PER_HOST=$(nvidia-smi -L | wc -l)
-$ export NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
-$ echo $NHOSTS $NGPU_PER_HOST $NGPUS
-24 4 96
-$ # replace "train_batch_size" with $NGPUS in ds_config.json
-$ # and write to `ds_config-polaris.json`
-$ sed \
-    "s/$(cat ds_config.json| grep batch | cut -d ':' -f 2)/ ${NGPUS},/" \
-    ds_config.json \
-    > ds_config-polaris.json
-$ cat ds_config-polaris.json
-{
-    "train_batch_size": 96,
-    "gradient_accumulation_steps": 1,
-    ...
-}
+NHOSTS=$(wc -l < "${PBS_NODEFILE}")
+NGPU_PER_HOST=12
+NGPUS="$((${NHOSTS}*${NGPU_PER_HOST}))"
+echo $NHOSTS $NGPU_PER_HOST $NGPUS
+```
+
+``` { .output .no-copy }
+2 12 24
+```
+
+For this 2-node job, the config would include:
+
+```python
+"train_batch_size": 24,
+"gradient_accumulation_steps": 1,
 ```
 ///

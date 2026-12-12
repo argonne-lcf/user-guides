@@ -12,7 +12,7 @@ ALCF's Graphcore POD64 system uses Slurm for job submission and queueing. Below 
 >**NOTE: Jobs that require IPUs will fail unless launched with `srun` or `sbatch`.**
 >**NOTE: There is a single Slurm scheduler for the Graphcore POD64.**
 
-## SRun
+## `srun`
 
 The Slurm command `srun` can be used to run individual Python scripts (or other programs) in parallel with other scripts on a cluster managed by Slurm. An example of `srun` usage is shown below. Use the `--ipus=` option to specify the number of IPUs required for the run.
 
@@ -23,7 +23,7 @@ srun --ipus=1 python mnist_poptorch.py
 
 ```
 
-## SBatch
+## `sbatch`
 
 Alternatively, these jobs can be submitted to the Slurm workload manager through a batch script by using the `sbatch` command. To do this, create a bash script (submit-mnist-poptorch-job.sh here as an example) with the commands that you want to execute.
 
@@ -41,31 +41,37 @@ sbatch --ipus=1 --output=mnist-poptorch-output.log submit-mnist-poptorch-job.sh
 
 <!--- See [DataParallel](DataParallel.md) for additional information. --->
 
-## SQueue
+## `squeue`
 
 The `squeue` command provides information about jobs located in the Slurm scheduling queue.
 
-```console
-$ squeue
+```bash
+squeue
+```
+
+``` { .output .no-copy }
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
               2572       p64 Graphcor username  R       1:12      1 gc-poplar-02
 ```
 
-## SInfo
+## `sinfo`
 
-SInfo is used to view partition and node information for a system running Slurm.
+`sinfo` is used to view partition and node information for a system running Slurm.
 
-```console
-$ sinfo
+```bash
+sinfo
+```
+
+``` { .output .no-copy }
 PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
 p64*         up   infinite      3   idle gc-poplar-[02-04]
 ```
 
-For more information, see [SInfo](https://slurm.schedmd.com/sinfo.html).
+For more information, see the [`sinfo` documentation](https://slurm.schedmd.com/sinfo.html).
 
-## SCancel
+## `scancel`
 
-SCancel is used to signal or cancel jobs, job arrays, or job steps.
+`scancel` is used to signal or cancel jobs, job arrays, or job steps.
 
 ```bash
 scancel job_id

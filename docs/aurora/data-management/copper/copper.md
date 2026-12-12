@@ -206,8 +206,10 @@ When `discover` mode is used, keep both of these files for provenance:
 
 The main retained startup timing lines are:
 
-- `provider registration completed after <us>`
-- `first successful parent rpc_... completed after <us> since provider startup`
+``` { .output .no-copy }
+provider registration completed after <us>
+first successful parent rpc_... completed after <us> since provider startup
+```
 
 ## Best practices
 

@@ -81,9 +81,9 @@ In addition, the number of GPU devices visible on each node depends on the `ZE_F
 
 On Aurora, users can access Intel's Python stack comprising of compilers and libraries for programming heterogeneous devices, namely the Data Parallel Extensions for Python (DPEP). DPEP is composed of three main packages for programming on CPUs and GPUs:
 
-- [dpnp](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for Numpy is a library that implements a subset of Numpy that can be executed on any data parallel device. The subset is a drop-in replacement of core Numpy functions and numerical data types, similar to CuPy for CUDA devices.
-- [dpctl](https://github.com/IntelPython/dpctl) - Data Parallel Control library provides utilities for device selection, allocation of data on devices, tensor data structure along with Python Array API Standard implementation (deprecated - see details below), and support for creation of user-defined data-parallel extensions.
-- [numba_dpex](https://github.com/IntelPython/numba-dpex) - Data Parallel Extensions for Numba is an extension to Numba compiler for programming data-parallel devices similar to developing programs with Numba for CPU or CUDA devices.
+- [`dpnp`](https://github.com/IntelPython/dpnp) - Data Parallel Extensions for NumPy is a library that implements a subset of NumPy that can be executed on any data parallel device. The subset is a drop-in replacement of core NumPy functions and numerical data types, similar to CuPy for CUDA devices.
+- [`dpctl`](https://github.com/IntelPython/dpctl) - Data Parallel Control library provides utilities for device selection, allocation of data on devices, tensor data structure along with Python Array API Standard implementation (deprecated - see details below), and support for creation of user-defined data-parallel extensions.
+- [`numba_dpex`](https://github.com/IntelPython/numba-dpex) - Data Parallel Extensions for Numba is an extension to Numba compiler for programming data-parallel devices similar to developing programs with Numba for CPU or CUDA devices.
 
 The DPEP packages follow the compute-follows-data programming model, meaning that the offload target for a Python library call, or a hand-written kernel using numba-dpex, does not need to be specified directly when making the call. Instead, the offload target is inferred from the input arguments to the library call. With this programming model, the user only needs to specify the offload target when creating the tensor/ndarray objects. For example,
 
@@ -95,8 +95,8 @@ sqx_gpu = dpnp.square(x_gpu) # (1)!
 print(sqx_gpu.device) # (2)!
 ```
 
-1. `dpnp.square()` offloads to the "gpu" device
-2. `sqx_gpu` is created on the "gpu" device
+1. `dpnp.square()` offloads to the `"gpu"` device
+2. `sqx_gpu` is created on the `"gpu"` device
 
 /// details | Output
     type: example
@@ -176,7 +176,7 @@ Result y is located on the device: Device(level_zero:gpu:0)
 ```
 ///
 
-All dpnp array creation routines and random number generators have additional optional keyword arguments (device, queue, and usm_type) which users can leverage to explicitly specify on which device or queue they want the data to be created along with the USM memory type to be used.
+All dpnp array creation routines and random number generators have additional optional keyword arguments (`device`, `queue`, and `usm_type`) which users can leverage to explicitly specify on which device or queue they want the data to be created along with the USM memory type to be used.
 
 /// info | Changes after version 0.15.0
 For dpnp version ≤0.15.0, all dpnp kernels are hard-coded to sync with the CPU after completion (i.e., `event.wait()` is inserted before returning). From dpnp version > 0.15.0, all kernels are run asynchronously, with linear ordering of groups of tasks (similar to CuPy). This results in faster runtime and better GPU utilization. To time kernels with dpnp > 0.15.0, insert `.sycl_queue.wait()` before measuring the end time, for example
@@ -247,7 +247,7 @@ Similarly to dpnp, dpctl version > 0.17.0 runs all kernels asynchronously, there
 
 ### numba-dpex
 
-Numba-dpex is Intel's Data Parallel Extension for Numba which allows users to apply Numba's JIT compiler and generate performant, parallel code on Intel's GPU. Its LLVM-based code generator implements a new kernel programming API (kapi) in pure Python that is modeled after the SYCL API. The example below implements and launches simple vector addition as a range kernel. Range kernels implement a basic parallel-for calculation that is ideally suited for embarrassingly parallel operations, such as element-wise computations over n-dimensional arrays.
+Numba-dpex is Intel's Data Parallel Extension for Numba which allows users to apply Numba's JIT compiler and generate performant, parallel code on Intel's GPU. Its LLVM-based code generator implements a new kernel programming API (`numba_dpex.kernel_api`, imported below as `kapi`) in pure Python that is modeled after the SYCL API. The example below implements and launches simple vector addition as a range kernel. Range kernels implement a basic parallel-for calculation that is ideally suited for embarrassingly parallel operations, such as element-wise computations over n-dimensional arrays.
 
 ```python linenums="1"
 import dpnp
@@ -276,11 +276,11 @@ print("Sum completed successfully")
 The `vecadd` function, when decorated as a dpex kernel, is compiled with numba-dpex into a data-parallel function to be executed individually by a set of work items (`#!python item.get_id(0)`). Numba-dpex follows the SPMD programming model, wherein each work item runs the function for a subset of the elements of the input arrays.
 The set of work items is defined by the `dpex.Range()` object and the `dpex.call_kernel()` call instructs every work item in the range to execute the `vecadd` kernel for a specific subset of the data. Numba-dpex also follows the compute-follows-data programming model, meaning that the kernel is run on the same device as the dpnp and dpctl arrays passed as inputs.
 
-Note that the numba-dpex kapi allows for more complex data parallel kernels (e.g., nd-range kernels) and the ability to create device callable functions. For these and more features, we refer the users to the [numba-dpex documentation](https://intelpython.github.io/numba-dpex/latest/user_guide/kernel_programming/index.html#).
+Note that the numba-dpex kernel programming API allows for more complex data parallel kernels (e.g., nd-range kernels) and the ability to create device callable functions. For these and more features, we refer the users to the [numba-dpex documentation](https://intelpython.github.io/numba-dpex/latest/user_guide/kernel_programming/index.html#).
 
 ### DLPack
 
-Thanks to dpctl supporting the Python Array API standard, both dpnp and dpctl provide interoperability with other Python libraries that follow the same standards, such as Numpy and PyTorch, through DLPack. This allows for zero-copy data access across the Python ecosystem.
+Thanks to dpctl supporting the Python Array API standard, both dpnp and dpctl provide interoperability with other Python libraries that follow the same standards, such as NumPy and PyTorch, through DLPack. This allows for zero-copy data access across the Python ecosystem.
 
 An example of using DLPack to pass arrays between dpnp and PyTorch is shown below
 
@@ -317,7 +317,7 @@ PyTorch view of dpnp array: tensor([-3,  1,  2,  3], device='xpu:0')
 
 /// info | DLPack notes on Aurora
 - `ZE_FLAT_DEVICE_HIERARCHY` must be set to `FLAT`
-- Zero-copy interoperability is supported between dpnp, dpctl, and PyTorch on CPU and GPU, and between Numpy as well on CPU only
+- Zero-copy interoperability is supported between dpnp, dpctl, and PyTorch on CPU and GPU, and between NumPy as well on CPU only
 - Numba-dpex does not directly support DLPack, however numba-dpex kernels take as inputs dpnp and dpctl arrays, thus interoperability between PyTorch and numba-dpex is available through those packages
 ///
 

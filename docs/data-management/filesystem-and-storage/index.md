@@ -14,7 +14,7 @@ The agile-home file system is regularly backed up to tape. The data file system 
 |--------------------------------------|-----------------|--------|-----------------------------------|------------|-----------|------------------------------------------------------------------------|
 | agile-home                           | Polaris, Crux, Sophia         | Lustre | `/home` or `/lus/agile/home`      | Yes        | Yes       | General use                                                     |
 | eagle                                | Polaris, Crux, Sophia         | Lustre | `/eagle` or `/lus/eagle/projects` | Yes        | No        | Community sharing via Globus; <br /> Intensive job output, large files |
-| Node SSD <br /> (Compute node only)  | Polaris         | xfs    | `/local/scratch`                  | Yes        | No        | Local node scratch during run                                          |
+| Node SSD <br /> (Compute node only)  | Polaris         | `xfs`  | `/local/scratch`                  | Yes        | No        | Local node scratch during run                                          |
 | gecko-home                           | Aurora          | Lustre | `/home` or `/lus/gecko/home`      | Yes        | No        | General use                                                            |
 | flare                                | Aurora          | Lustre | `/flare` or `/lus/flare/projects` | Yes        | No        | Intensive job output, large files |
 
@@ -28,34 +28,34 @@ The agile-home file system is regularly backed up to tape. The data file system 
 
 #### Sharing Home Directory Files or Subdirectories with Others
 
-If you need to share files or subdirectories (folders) under your home directory with collaborators (other ALCF users), you need to change file permissions from their defaults. You must change permissions of your top-level `/home/username` directory, even if you only want to share certain files/directories within it. Using normal Linux file permissions control is good enough to give access to *all* other users and is simple. For more fine-grained control over specific users, you need to use Linux access control list (ACL) commands.
+If you need to share files or subdirectories (folders) under your home directory with collaborators (other ALCF users), you need to change file permissions from their defaults. You must change permissions of your top-level home directory (`$HOME`), even if you only want to share certain files/directories within it. Using normal Linux file permissions control is good enough to give access to *all* other users and is simple. For more fine-grained control over specific users, you need to use Linux access control list (ACL) commands.
 
 ##### Simple Method: Permission to All Users
 
-First, a one-time-only change to your top-level `/home/username` directory.
+First, a one-time-only change to your top-level home directory.
 
 ```bash linenums="1"
-chmod o+x /home/username
+chmod o+x $HOME
 ```
 
-Then you may permission individual files and/or subdirectories with read access. For example, to recursively change permissions on `/home/username/subdirectoryname` so that all files in that subdirectory and any subdirectory trees within it are world-readable, you would use
+Then you may permission individual files and/or subdirectories with read access. For example, to recursively change permissions on a subdirectory so that all files in it and any subdirectory trees within it are world-readable, you would use the following, where `<path>` is the path to the subdirectory, relative to your home directory:
 
 ```bash linenums="1"
-chmod -R o+Xr /home/username/subdirectoryname
+chmod -R o+Xr $HOME/<path>
 ```
 
 ##### Refined Method: Use ACL to Give Permission to Specific Users
 
-First, a one-time-only change to your top-level `/home/username` directory. To share files/directories with user `gilgamesh`, for example:
+First, a one-time-only change to your top-level home directory. To share files/directories with another user, replace `<username>` with their ALCF username:
 
 ```bash linenums="1"
-setfacl -m u:gilgamesh:X /home/username
+setfacl -m u:<username>:X $HOME
 ```
 
-Then you may permission individual files and/or subdirectories with read access. For example, to recursively change permissions on `/home/username/subdirectoryname` so that all files in that subdirectory and any subdirectory trees within it are readable to user gilgamesh, you would use
+Then you may permission individual files and/or subdirectories with read access. For example, to recursively change permissions on a subdirectory (`<path>`, relative to your home directory) so that all files in it and any subdirectory trees within it are readable to that user, you would use
 
 ```bash linenums="1"
-setfacl -R -m u:gilgamesh:rX /home/username/subdirectoryname
+setfacl -R -m u:<username>:rX $HOME/<path>
 ```
 
 ### Project Directories
@@ -91,5 +91,5 @@ Model PM1725a drives [specifications](https://semiconductor.samsung.com/resource
 | Sequential Write     | 3300 MB/s       |
 
 ## Tape Storage
-ALCF operates three 10,000-slot Spectralogic tape libraries using LTO8 tape technology. The LTO tape drives have built-in hardware compression which typically achieves compression ratios between 1.25:1 and 2:1 depending on the data, yielding an effective capacity of approximately 186PB.
+ALCF operates three 10,000-slot Spectra Logic tape libraries using LTO8 tape technology. The LTO tape drives have built-in hardware compression which typically achieves compression ratios between 1.25:1 and 2:1 depending on the data, yielding an effective capacity of approximately 186PB.
 <!-- todo: add link to HPSS -->

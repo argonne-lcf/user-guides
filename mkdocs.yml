@@ -594,7 +594,7 @@ nav:
       - Containers: sophia/containers/containers.md
       - Data Science:
         - Python: sophia/data-science/python.md
-        - Fine-tuning with Autotrain: sophia/data-science/fine-tune-LLM-with-Autotrain.md
+        - Fine-tuning with AutoTrain: sophia/data-science/fine-tune-LLM-with-Autotrain.md
         - Dask: sophia/data-science/dask.md
       - Visualization:
         - sophia/visualization/index.md
@@ -695,9 +695,6 @@ not_in_nav: |
 exclude_docs: |
   unused/
   old/
-  todo.md
-  TODO.md
-  notes.md
 
 # Pages still built during "mkdocs serve" for local testing, but not during "mkdocs build"
 # appears to suppress not_in_nav WARNINGs for these pages, too

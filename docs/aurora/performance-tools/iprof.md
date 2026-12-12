@@ -8,15 +8,19 @@ THAPI is a portable tracing infrastructure for heterogeneous computing applicati
 ## Instruction
 
 ### Loading the THAPI module
+```bash
+module load thapi
+iprof --version
 ```
-$ module load thapi
-$ iprof --version
+``` { .output .no-copy }
 v0.0.12-23-g9f2ed86
 ```
 
 ### Usage of `iprof`
+```bash
+iprof -h
 ```
-$ iprof -h
+``` { .output .no-copy }
 Usage: iprof [options] [--] [command]
         --trace-output PATH          Define where the CTF trace will be saved.
                                      Default: `$THAPI_HOME/thapi-traces/thapi--[trace-type][date]`
@@ -66,16 +70,18 @@ For complaints, praises, or bug reports please use: <(o )___
 ```
 
 ### Running with an MPI application
-```
-$ mpirun <mpi arguments> iprof <iprof arguments> -- <application excutable binary> <application arguments>
+```bash
+mpirun <mpi arguments> iprof <iprof arguments> -- <application excutable binary> <application arguments>
 ```
 
 ## Simple examples
 
 ### `iprof` for `amr-wind` application with 24 MPI ranks on two Aurora nodes
 
+```bash
+mpirun -n 24 --ppn 12 gpu_tile_compact.sh iprof -- ../amr_wind abl_godunov.inp 
 ```
-$ mpirun -n 24 --ppn 12 gpu_tile_compact.sh iprof -- ../amr_wind abl_godunov.inp 
+``` { .output .no-copy }
 ==============================================================================
                 AMR-Wind (https://github.com/exawind/amr-wind)
 
@@ -346,8 +352,10 @@ zeCommandListAppendMemoryCopy(M2D) |  29.95kB |   0.00% |    576 |  52.00B |  24
 
 
 
+```bash
+mpirun -n 24 --ppn 12 gpu_tile_compact.sh iprof -l -- ../amr_wind abl_godunov.inp 
 ```
-$ mpirun -n 24 --ppn 12 gpu_tile_compact.sh iprof -l -- ../amr_wind abl_godunov.inp 
+``` { .output .no-copy }
 ==============================================================================
                 AMR-Wind (https://github.com/exawind/amr-wind)
 
@@ -371,7 +379,7 @@ Download `out.pftrace` and open it with [Perfetto ](https://ui.perfetto.dev/#!/v
 
 
 ## References
-[THAPI github repository](https://github.com/argonne-lcf/THAPI)  
+[THAPI GitHub repository](https://github.com/argonne-lcf/THAPI)  
 
 [2025 ALCF INCITE Hackathon virtual week](https://www.alcf.anl.gov/sites/default/files/2025-05/Part_1_light-weight-tools-iprof_unitrace_xpu-smi.pdf)
 

@@ -21,7 +21,7 @@ Use VTune Profiler to locate or determine:
 
 ### GPU offload
 ```bash
-vtune -collect gpu-offload <target>
+vtune -collect gpu-offload <executable> <args>
 ```
 
 This analysis enables you to:
@@ -32,7 +32,7 @@ This analysis enables you to:
 
 ### GPU Compute/Media Hotspots
 ```bash
-vtune -collect gpu-hotspots <target>
+vtune -collect gpu-hotspots <executable> <args>
 ```
 
 Use the GPU Compute/Media Hotspots analysis to:
@@ -105,9 +105,9 @@ When you open VTune GUI, your web browser will complain about VTune self-signed 
 * Set the passphrase:
 When you run the server for the first time, the URL that it outputs contains a one-time token. When you open such a URL in the browser, VTune server prompts you to set a passphrase. Other users can't access your VTune server without knowing this passphrase. The hash of the passphrase will be persisted on the server. Also, a secure HTTP cookie will be stored in your browser so that you do not need to enter the passphrase each time you open VTune GUI.
 
-![vtune-backend warning](images/FireFox-VTune02.png "Security warning: click 'Advanced...' and then 'Accept the Risk and Continue'")
+![Firefox "Potential Security Risk Ahead" page for the VTune server's self-signed certificate, with the Accept the Risk and Continue button](images/FireFox-VTune02.png "Security warning: click 'Advanced...' and then 'Accept the Risk and Continue'")
 
-![vtune-backend on Firefox](images/FireFox-VTune05.png "GUI interface")
+![VTune Profiler web interface in Firefox, showing a GPU Compute/Media Hotspots timeline for an AMR-Wind run](images/FireFox-VTune05.png "GUI interface")
 
 ## Simple examples
 
@@ -117,11 +117,11 @@ When you run the server for the first time, the URL that it outputs contains a o
 mpiexec -n 12 gpu_tile_compact.sh vtune -collect gpu-offload -r VTune_gpu-offload ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
 ```
 
-![gpu offload 1](images/GPU-offload-01.png "gpu offload 1")
+![VTune GPU Offload Summary tab: elapsed time, recommendations, and GPU time for each GPU stack](images/GPU-offload-01.png)
 
-![gpu offload 2](images/GPU-offload-02.png "gpu offload 2")
+![VTune GPU Offload Graphics tab: CPU time by function and a timeline of host threads and GPU engines](images/GPU-offload-02.png)
 
-![gpu offload 3](images/GPU-offload-03.png "gpu offload 3")
+![VTune GPU Offload Platform tab: timeline of GPU queues, vector engines, memory bandwidth, and GPU busy time](images/GPU-offload-03.png)
 
 ### VTune gpu-hotspots analysis
 
@@ -129,11 +129,11 @@ mpiexec -n 12 gpu_tile_compact.sh vtune -collect gpu-offload -r VTune_gpu-offloa
 mpiexec -n 12 gpu_tile_compact.sh vtune -collect gpu-hotspots -r VTune_gpu-hotspots ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
 ```
 
-![gpu hotspots 1](images/GPU-hotspots-01.png "gpu hotspots 1")
+![VTune GPU Compute/Media Hotspots Summary tab: vector engine stalls, occupancy, and the hottest computing tasks for each GPU stack](images/GPU-hotspots-01.png)
 
-![gpu hotspots 2](images/GPU-hotspots-02.png "gpu hotspots 2")
+![VTune GPU Compute/Media Hotspots memory hierarchy diagram, showing vector engine activity and L3 cache bandwidth](images/GPU-hotspots-02.png)
 
-![gpu hotspots 3](images/GPU-hotspots-03.png "gpu hotspots 3")
+![VTune GPU Compute/Media Hotspots Platform tab: timeline of vector engines, memory access, and XVE pipelines for each GPU](images/GPU-hotspots-03.png)
 
 ### VTune instruction count analysis
 

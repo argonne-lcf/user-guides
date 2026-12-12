@@ -180,7 +180,7 @@ OS image `compute_aurora_prod_20260520T215745_835edd6`:
 - lustre-client cray-2.15.B24
 - xpmem-2.7.17
 - kdreg2 from SHS 14.0 (`kdreg2-1.0.0-0__2e1e777.SHS14.0.0`)
-- msr-safe and sepdk KMDs rebuilt, but version unchanged
+- `msr-safe` and `sepdk` KMDs rebuilt, but version unchanged
 
 ECB firmware:
 
@@ -217,7 +217,7 @@ Details of the full changelog are below (**`next-eval` test queue only**):
 #### OS image
 
 - Intel KMD/UMD 1146.40 / LTS 2523.40
-- Intel sepdk KMDs from oneAPI 2025.3.0
+- Intel `sepdk` KMDs from oneAPI 2025.3.0
 - Lustre Client cray-2.15.B23
 - GEOPM 3.2.2
 - DAOS Client 2.6.4-11
@@ -352,7 +352,7 @@ Details of the full changelog are below (**`next-eval` test queue only**):
 #### OS image: compute_aurora_test_20250905T165210_95b26e6
 
 - Intel KMD/UMD 1146.12 / Rolling Release 2523.12
-- Intel sepdk KMDs from oneAPI 2025.2.0
+- Intel `sepdk` KMDs from oneAPI 2025.2.0
 - Cray PALS 1.8.0 - (Built from source on SLES 15 SP4 against PMIX 4.2.9)
 - Cray PE 25.03, drop old Cray PE 23.03
 - GEOPM 3.2.0
@@ -394,7 +394,7 @@ Details of the full changelog are below (**`next-eval` test queue only**):
         - Manually set `MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD=1000000` so large message above 1MB will use the new auto rndv mode which includes the pipeline algorithm.
         - Default tuning files
     - petsc: use 64-bit indices
-    - numpy: build with GCC to workaround compiler segfault
+    - `numpy`: build with GCC to workaround compiler segfault
     - hdf5 +map
     - apptainer: 1.4.1
     - kokkos, kokkos-kernels: 4.7.00
@@ -472,7 +472,7 @@ Due to the significant changes resulting from this PM, users will need to recomp
 - Intel Agama KMD 1099.12
 - Intel Agama UMD 1099.12
     - Rolling release 2507.12 for SLES 15 SP4
-- Intel VTune sepdk KMD from 2025.0.5
+- Intel VTune `sepdk` KMD from 2025.0.5
 - Slingshot Host Software 11.1
 - libfabric 1.22.0 compiled from HPE SHS-12.0
 - mcelog v204

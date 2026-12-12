@@ -15,10 +15,10 @@ Many of the programming environments available on Polaris have OpenMP support.
 
 | Module | OpenMP CPU Support? | OpenMP GPU Support? |
 | --- | --- | --- |
-| PrgEnv-nvidia | Yes | Yes | 
-| llvm | Yes | Yes |
-| PrgEnv-gnu | Yes | No |
-| PrgEnv-cray | Yes | Yes* |
+| `PrgEnv-nvidia` | Yes | Yes | 
+| `llvm` | Yes | Yes |
+| `PrgEnv-gnu` | Yes | No |
+| `PrgEnv-cray` | Yes | Yes* |
 
 *Currently, `PrgEnv-cray` is not recommended for OpenMP offload.
 
@@ -38,7 +38,7 @@ module load mpiwrappers/cray-mpich-llvm
 module load cudatoolkit-standalone
 ```
 
-See the LLVM compiling page [here](../compiling-and-linking/llvm-compilers-polaris.md) for more information.
+See [LLVM Compilers on Polaris](../compiling-and-linking/llvm-compilers-polaris.md) for more information.
 
 ### Using PrgEnv-gnu
 
@@ -70,10 +70,10 @@ The following table shows what compiler and flags to use with which PrgEnv:
 
 | Module | Compiler | Flags |
 | --- | --- | --- |
-| PrgEnv-nvidia | cc/CC/ftn (nvc/nvc++/nvfortran) | -mp=gpu -gpu=cc80 | 
-| llvm | mpicc/mpicxx (clang/clang++) | -fopenmp --offload-arch=sm_80 | 
-| PrgEnv-gnu | cc/CC/ftn (gcc/g++/gfortran) | -fopenmp |
-| PrgEnv-cray | cc/CC/ftn | -fopenmp |
+| `PrgEnv-nvidia` | `cc`/`CC`/`ftn` (`nvc`/`nvc++`/`nvfortran`) | `-mp=gpu -gpu=cc80` | 
+| `llvm` | `mpicc`/`mpicxx` (`clang`/`clang++`) | `-fopenmp --offload-arch=sm_80` | 
+| `PrgEnv-gnu` | `cc`/`CC`/`ftn` (`gcc`/`g++`/`gfortran`) | `-fopenmp` |
+| `PrgEnv-cray` | `cc`/`CC`/`ftn` | `-fopenmp` |
 
 For example, to compile a simple code hello.cpp:
 

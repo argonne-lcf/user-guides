@@ -8,7 +8,7 @@ tags:
 [Dask](https://www.dask.org/) is a Python library for parallel and distributed computing. A Dask cluster is composed of one scheduler that coordinates the job of many workers, which can have access to CPU or GPU resources. 
 
 [RAPIDS](https://rapids.ai/) is a suite of software libraries by NVIDIA for "building end-to-end data science and analytics pipelines on GPUs". 
-For example, RAPIDS' [`cuDF`](https://github.com/rapidsai/cudf), [`cuPY`](https://github.com/cupy/cupy), [`cuML`](https://github.com/rapidsai/cuml) libraries implement common Pandas, Numpy and Scikit-learn APIs, respectively, allowing to run them at scale on a GPU cluster, using Dask.
+For example, RAPIDS' [`cuDF`](https://github.com/rapidsai/cudf), [`cuPY`](https://github.com/cupy/cupy), [`cuML`](https://github.com/rapidsai/cuml) libraries implement common Pandas, NumPy and Scikit-learn APIs, respectively, allowing to run them at scale on a GPU cluster, using Dask.
 
 Here we show how to install RAPIDS and Dask in a conda environment on Sophia and how to start a cluster with GPU workers.
 
@@ -20,7 +20,7 @@ Here we show how to install RAPIDS and Dask in a conda environment on Sophia and
    ssh <username>@sophia.alcf.anl.gov
    ```
 
-1. Start an interactive session. Follow the instructions specified [here](https://docs.alcf.anl.gov/sophia/queueing-and-running-jobs/running-jobs/) to start an interactive job on Sophia. 
+1. Start an interactive session on one of the [Sophia queues](../queueing-and-running-jobs/running-jobs.md#queues). 
 In the example command below we request 2 GPUs:
    ```bash
    qsub -I -l select=2 -l walltime=HH:MM:SS -q by-gpu -A <project> -l filesystems=home:eagle
@@ -92,14 +92,14 @@ rm ./${TMP_EXE}
 
 1. Start the Dask cluster
    ```bash
-   ./dask_start.sh <num_gpus> &
+   ./dask_start.sh <N> &
    ```
-   where `<num_gpus>` is the number of GPUs per node requested (the default is 8).
+   where `<N>` is the number of GPUs per node requested (the default is 8).
 
 
-## Connect to the Dask cluster from python
+## Connect to the Dask cluster from Python
 
-The following python script, `dask_example.py`, shows how to connect to a running Dask cluster, print the GPU uuid of each worker, and shut down the cluster:
+The following Python script, `dask_example.py`, shows how to connect to a running Dask cluster, print the GPU UUID of each worker, and shut down the cluster:
 
 ```python linenums="1" title="dask_example.py"
 from dask.distributed import Client

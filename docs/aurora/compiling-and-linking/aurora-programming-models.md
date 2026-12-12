@@ -21,8 +21,8 @@ The table below summarizes GPU programming models and compiler flags for offload
 | Programming Model | oneAPI (JIT) | oneAPI (AoT) |
 | --- | --- | --- |
 | OpenCL | -- | N/A |
-| OpenMP | -fiopenmp -fopenmp-targets=spir64 | -fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend=spir64_gen "-device pvc" |
-| SYCL | -fsycl -fsycl-targets=spir64 | -fsycl -fsycl-targets=intel_gpu_pvc |
+| OpenMP | `-fiopenmp -fopenmp-targets=spir64` | `-fiopenmp -fopenmp-targets=spir64_gen -Xopenmp-target-backend=spir64_gen "-device pvc"` |
+| SYCL | `-fsycl -fsycl-targets=spir64` | `-fsycl -fsycl-targets=intel_gpu_pvc` |
 
 /// tip
 One can add `--intel` if the base compiler isn't `icpx` or `icx`

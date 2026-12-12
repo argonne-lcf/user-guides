@@ -272,7 +272,7 @@ export PYTORCH_CACHE_DIR=~/graphcore/tmp/pt_cache/
 To run 4 replicas (a total for 4 IPUs) of the ResNet50 model:
 Make a script with the following contents, called poprun_unet.sh
 
-This script tells poprun to use the partition id of the partition created for the Slurm job used to run the script.
+This script tells `poprun` to use the partition id of the partition created for the Slurm job used to run the script.
 ```console
 #!/bin/bash
 poprun -vv --vipu-partition=slurm_${SLURM_JOBID} --num-instances=1 --num-replicas=4 --executable-cache-path=$PYTORCH_CACHE_DIR python3 /home/$USER/graphcore/examples/vision/cnns/pytorch/train/train.py --config resnet50-pod4 --imagenet-data-path /mnt/localdata/datasets/imagenet-raw-dataset --epoch 2 --validation-mode none --dataloader-worker 14 --dataloader-rebatch-size 256
@@ -283,11 +283,11 @@ chmod +x poprun_unet.sh
 /opt/slurm/bin/srun --ipus=4 poprun_unet.sh
 ```
 
-This model is run with the [imagenet dataset](https://image-net.org/).
+This model is run with the [ImageNet dataset](https://image-net.org/).
 
 ### Output
 The expected output starts with this:
-```console
+``` { .output .no-copy }
 srun: job 10675 queued and waiting for resources
 srun: job 10675 has been allocated resources
 23:48:29.160 3555537 POPRUN [I] V-IPU server address picked up from 'vipu': 10.1.3.101:8090
@@ -316,7 +316,7 @@ srun: job 10675 has been allocated resources
 23:48:33.631 3555537 POPRUN [D] Using target options: {"ipuLinkDomainSize":"4","ipuLinkConfiguration":"default","ipuLinkTopology":"mesh","gatewayMode":"true","instanceSize":"4"}
 ```
 Expected output ends with this:
-```console
+``` { .output .no-copy }
 Graph compilation: 100%|██████████| 100/100 [00:04<00:00][1,0]<stderr>:2023-08-22T23:49:40.103248Z PO:ENGINE   3556102.3556102 W: WARNING: The compile time engine option debug.branchRecordTile is set to "5887" when creating the Engine. (At compile time it was set to 1471)
 [1,0]<stderr>:
 Loss:6.7539 [1,0]<stdout>:[INFO] Epoch 1████▌| 75/78 [02:42<00:06,  2.05s/it][1,0]<stderr>:
@@ -338,9 +338,9 @@ Loss:6.2720 | Accuracy:2.48%: 100%|██████████| 78/78 [02:37<
 
 ## GPT-2 PyTorch - POD16 run
 
-The scripts to train a GPT-2 pytorch model on the POD16 are located at [https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch](https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch)
+The scripts to train a GPT-2 PyTorch model on the POD16 are located at [https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch](https://github.com/graphcore/examples/tree/master/nlp/gpt2/pytorch)
 
-In order to run the GPT-2 Pytorch model, create a new popTorch virtual environment **poptorch33_gpt2** as described in the [virtual environment section](./virtual-environments.md#poptorch-environment-setup) and activate it.
+In order to run the GPT-2 PyTorch model, create a new PopTorch virtual environment **poptorch33_gpt2** as described in the [virtual environment section](./virtual-environments.md#poptorch-environment-setup) and activate it.
 
 ```console
 source ~/venvs/graphcore/poptorch33_gpt2/bin/activate
@@ -356,7 +356,7 @@ The command for the GPT2 model is as follows is as follows.
 ```console
 /opt/slurm/bin/srun --ipus=16 python /home/$USER/graphcore/examples/nlp/gpt2/pytorch/train_gpt2.py --model gpt2 --ipus-per-replica 4 --replication-factor 4 --gradient-accumulation 2048 --device-iterations 8 --batch-size 1 --layers-per-ipu 0 4 4 4 --matmul-proportion 0.15 0.15 0.15 0.15 --max-len 1024 --optimizer AdamW --learning-rate 0.00015 --lr-schedule cosine --lr-warmup 0.01 --remap-logit True --enable-sequence-serialized True --embedding-serialization-factor 4 --recompute-checkpoint-every-layer True --enable-half-partials True --replicated-tensor-sharding True --dataset 'generated' --epochs 1
 ```
-It runs a `gpt2` model that fits on 4 IPUS indicated by `--ipus-per-replica`. The `--replication-factor` indicates how many times the model is replicated in a data parallel manner (4 in the above example). Hence the total number of IPUs used in this example is 16.
+It runs a `gpt2` model that fits on 4 IPUs indicated by `--ipus-per-replica`. The `--replication-factor` indicates how many times the model is replicated in a data parallel manner (4 in the above example). Hence the total number of IPUs used in this example is 16.
 
 The effective global batch size in this example is
 

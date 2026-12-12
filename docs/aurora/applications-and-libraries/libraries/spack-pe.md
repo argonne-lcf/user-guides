@@ -4,16 +4,22 @@ The Spack PE is a software stack that provides various build tools, utilities, a
 
 ## Using software from the Spack PE
 
-The Spack PE is loaded into the environment by default as part of the Aurora PE. To view the available modules, run `module avail`. A full listing of software, including hidden dependencies, can be viewed with `module --show-hidden avail`. The Spack PE modules will be in paths under `/opt/aurora/<AURORA_PE_VERSION>/spack`. These can be loaded like any other module, for example, with `module load cmake`.
+The Spack PE is loaded into the environment by default as part of the Aurora PE. To view the available modules, run `module avail`. A full listing of software, including hidden dependencies, can be viewed with `module --show-hidden avail`. The Spack PE modules will be in paths under `/opt/aurora/<version>/spack`, where `<version>` is the Aurora PE version. These can be loaded like any other module, for example, with `module load cmake`.
 
 ## Inspecting packages
 
 When a module within the Spack PE is loaded, several environment variables are updated to integrate the package into the user's environment. Additionally, the `PACKAGE_ROOT` variable is set to contain the path to the installation prefix of the package. For example, after loading `cmake`:
 
 ```bash
-$ echo $CMAKE_ROOT
+echo $CMAKE_ROOT
+```
+``` { .output .no-copy }
 /opt/aurora/23.275.2/spack/gcc/0.6.1/install/linux-sles15-x86_64/gcc-12.2.0/cmake-3.27.7-mbl7dvgbiblpavhu53h5cheyrmpaikdz
-$ ls -a $CMAKE_ROOT
+```
+```bash
+ls -a $CMAKE_ROOT
+```
+``` { .output .no-copy }
 .  ..  bin  doc  share  .spack
 ```
 
@@ -29,7 +35,7 @@ Software installed outside of the Spack PE tree, such as in `/soft`, will typica
 
 [Spack](https://spack.io/about/) is a powerful package manager designed for HPC. The Spack PE is installed and managed with Spack; users can also install Spack in their own home or project directory to manage their software builds. Spack has a steep learning curve, but it may benefit workflows involving frequent builds with complex dependencies.
 
-For users who wish to use Spack to install their own software, we provide configuration files corresponding to the Spack PE deployments. These configuration files can be found in `/opt/aurora/<AURORA_PE_VERSION>/spack` in `config` directories organized by Spack PE version. Not all of these settings will be useful for all builds, and it is not recommended to adopt these wholesale as global settings. The recommended method is to include these settings ad hoc in a Spack environment to control what information Spack uses for its builds. However, we do recommend using the provided configurations for the compilers, oneAPI SDK components, and MPICH, as these can be difficult to configure properly.
+For users who wish to use Spack to install their own software, we provide configuration files corresponding to the Spack PE deployments. These configuration files can be found in `/opt/aurora/<version>/spack` in `config` directories organized by Spack PE version. Not all of these settings will be useful for all builds, and it is not recommended to adopt these wholesale as global settings. The recommended method is to include these settings ad hoc in a Spack environment to control what information Spack uses for its builds. However, we do recommend using the provided configurations for the compilers, oneAPI SDK components, and MPICH, as these can be difficult to configure properly.
 
 Support requests and feedback for ALCF-specific issues should be directed to [support@alcf.anl.gov](mailto:support@alcf.anl.gov). For general Spack questions, users are encouraged to consult the following resources:
 
