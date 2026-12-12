@@ -141,7 +141,7 @@ true
 | --- | --- |
 | Kernels are compiled with the [Khronos SPIR-V translator](https://github.com/KhronosGroup/SPIRV-LLVM-Translator) instead of LLVM's SPIR-V back-end | Transparent — the LTS runtime does not accept the back-end's output. `@device_code_spirv` reports which tool was used in its `Generator:` line |
 | `BFloat16` is unavailable | Forced off regardless of what the hardware reports, because the LTS SPIR-V stack cannot translate the LLVM `bfloat` type. Other floating-point types are unaffected |
-| Reductions over strided inputs are materialized into a dense array first | `sum(transpose(x))`, `a == transpose(b)` and `ishermitian(x)` cost an extra allocation and copy. Without this the LTS compiler miscompiles them and silently returns wrong numbers |
+| Reductions over strided inputs are materialized into a dense array first | `sum(transpose(x))`, `a == transpose(b)` and `ishermitian(x)` cost an extra allocation and copy. Without this, the LTS compiler generates incorrect code for them, which silently returns wrong numbers |
 | Reductions that keep the contiguous leading dimension use a coalesced kernel | `sum(A; dims=2)` and friends stay correct, but get less parallelism when there are few output slices |
 | Buffers are freed only after draining the work that may reference them | A garbage collection can block until outstanding GPU work completes |
 
