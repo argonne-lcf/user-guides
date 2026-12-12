@@ -236,7 +236,7 @@ In the Transfer Files window, click on 'More options' at the bottom of the 2 pan
 Encrypting the transfer
 ///
 
-Alternatively, you can encrypt the files before transfer using any method on your local system, then transfer them using Globus, then unencrypt on the other end.
+Alternatively, you can encrypt the files before transfer using any method on your local system, then transfer them using Globus, then decrypt them on the other end.
 
 /// danger
 
