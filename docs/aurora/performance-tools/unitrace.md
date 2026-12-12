@@ -80,7 +80,7 @@ Options:
 
 ### Running with an MPI application
 ```bash
-mpirun <mpi arguments> unitrace [options] <application> <args>
+mpirun <mpi arguments> unitrace [options] <executable> <args>
 ```
 
 ## Simple examples

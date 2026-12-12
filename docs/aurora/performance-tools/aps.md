@@ -194,7 +194,7 @@ FILE-NAMES:
 
 #### Collection on compute nodes
 ```bash
-mpirun <mpi arguments> aps -r <aps_result_dir> <application> <args>
+mpirun <mpi arguments> aps -r <aps_result_dir> <executable> <args>
 ```
 
 #### HTML report generation

@@ -37,14 +37,14 @@ export PRJ=<path>  # your project directory
 Step 2-a: Collecting the GPU Roofline data on a single GPU (Survey analysis and Trip Count with FLOP analysis)
 
 ```bash
-advisor --collect=roofline --profile-gpu --project-dir=$PRJ -- <your_executable> <your_arguments>
+advisor --collect=roofline --profile-gpu --project-dir=$PRJ -- <executable> <args>
 ```
 
 Step 2-b: Collecting the GPU Roofline data on one of MPI ranks (Survey analysis and Trip Count with FLOP analysis)
 
 ```bash
-mpirun -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=$PRJ -- <your_executable> <your_arguments> : -n 1 gpu_tile_compact.sh <your_executable> <your_arguments>
-mpirun -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=$PRJ -- <your_executable> <your_arguments> : -n 1 gpu_tile_compact.sh <your_executable> <your_arguments>
+mpirun -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=$PRJ -- <executable> <args> : -n 1 gpu_tile_compact.sh <executable> <args>
+mpirun -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=$PRJ -- <executable> <args> : -n 1 gpu_tile_compact.sh <executable> <args>
 ```
 
 Step 3-a: Generate a GPU Roofline report, and then review the HTML report
