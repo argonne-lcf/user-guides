@@ -289,7 +289,7 @@ qstat -fF JSON | jq '.Jobs | map_values(select(.job_state == "R") | {Job_Name, A
 
 ### Queues
 
-`qstat -Q` Will show you the names of all the queues and tell you their status. If they are enabled (Ena column), you can queue jobs into them. If they are started (Str column) then the scheduler will try and run jobs from it. There is a `-f` (full) option but that is mostly for admins, though you can find the min and max node count `(resources_[min|max].nodect)` and min and max walltime `(resources_[min|max]walltime)` from the output. Those values are also available in this documentation.
+`qstat -Q` Will show you the names of all the queues and tell you their status. If they are enabled (`Ena` column), you can queue jobs into them. If they are started (`Str` column) then the scheduler will try and run jobs from it. There is a `-f` (full) option but that is mostly for admins, though you can find the min and max node count `(resources_[min|max].nodect)` and min and max walltime `(resources_[min|max]walltime)` from the output. Those values are also available in this documentation.
 
 ## `qalter`: Alter a queued job {#qalter}
 
