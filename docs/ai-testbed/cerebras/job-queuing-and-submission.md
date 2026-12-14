@@ -3,11 +3,11 @@ tags:
   - Job Submission
 ---
 
-# Job Submission with csctl
+# Job Submission with `csctl`
 
 The CS-3 cluster has its own **Kubernetes-based** system for job submission and queuing.
 
-Jobs are started automatically through the **Python** framework in modelzoo.common.pytorch.run_utils
+Jobs are started automatically through the Python framework in `modelzoo.common.pytorch.run_utils`
 Continuous job status for a job is output to stdout/stderr; redirect the output, or consider using a persistent session started with **screen**, or **tmux**, or both.
 
 Jobs that have not yet completed can be listed as shown.
@@ -62,8 +62,11 @@ See `csctl -h` for more options.
 
 Add `-h` to a command for help for that command, e.g. `csctl get -h` or `csctl cancel -h`. 
 
-```console
-$ csctl -h
+```bash
+csctl -h
+```
+
+``` { .output .no-copy }
 Cerebras cluster command line tool.
 
 Usage:

@@ -38,7 +38,7 @@ During the configure step, CMake may need help finding the OpenCL library. You c
 export OPENCL_BASE_DIR=$(dirname $(which icx))/..
 cmake -DOpenCL_LIBRARY=${OPENCL_BASE_DIR}/lib/libOpenCL.so \
       -DOpenCL_INCLUDE_DIR=${OPENCL_BASE_DIR}/include \
-      <other_cmake_options>
+      <args>
 ```
 
 C++ bindings exist and can be used in C++ applications by including the `CL/opencl.hpp` file:

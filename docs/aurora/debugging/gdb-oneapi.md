@@ -42,7 +42,7 @@ export ZET_ENABLE_PROGRAM_DEBUGGING=1
 
 ## Notes on GPU Debugging
 
-The man page and `gdb-oneapi --help` do not include any information about GPU debugging—only the generic `gdb` information. The current build of `gdb-oneapi` does support the TUI (Text User Interface) mode via the `--tui` command-line switch. The `help` command from the `(gdb)` command prompt command-line interface does not offer any insights into GPU debugging, since the commands to use are really just the normal gdb commands. The key is that it provides access to GPU threads, not just CPU threads. If you query the threads, you will see CPU threads (such as OpenMP threads) and example GPU threads if there are any scheduled. The GPU threads look like the last line in this example output, in which 2.481 is a single GPU thread id running on that GPU. All the other threads in this example are CPU threads, which are mostly waiting for GPU kernels to complete:
+The man page and `gdb-oneapi --help` do not include any information about GPU debugging—only the generic `gdb` information. The current build of `gdb-oneapi` does support the TUI (Text User Interface) mode via the `--tui` command-line switch. The `help` command from the `(gdb)` command prompt command-line interface does not offer any insights into GPU debugging, since the commands to use are really just the normal GDB commands. The key is that it provides access to GPU threads, not just CPU threads. If you query the threads, you will see CPU threads (such as OpenMP threads) and example GPU threads if there are any scheduled. The GPU threads look like the last line in this example output, in which 2.481 is a single GPU thread id running on that GPU. All the other threads in this example are CPU threads, which are mostly waiting for GPU kernels to complete:
     
 ``` { .bash .no-copy }	
 (gdb) info threads -s
@@ -141,7 +141,7 @@ This example prints a backtrace where GPU segmentation violations or other types
 
 ### Adding symbol files to get debugging info for Level Zero Runtime calls
 
-By default, the backtraces with gdb-oneapi on Aurora do not show calls into the Level Zero runtime. If you would like to enable this (especially in the case you are writing code in Level Zero) you can enable it with `set debug-file-directory /lus/flare/projects/catalyst/world_shared/runtime_debugging/1146.40/15sp4-debug/debugging_files/usr/lib/debug` in gdb. This is likely a rare case, but it is available. An example is:
+By default, the backtraces with gdb-oneapi on Aurora do not show calls into the Level Zero runtime. If you would like to enable this (especially in the case you are writing code in Level Zero) you can enable it with `set debug-file-directory /lus/flare/projects/catalyst/world_shared/runtime_debugging/1146.40/15sp4-debug/debugging_files/usr/lib/debug` in GDB. This is likely a rare case, but it is available. An example is:
 
 ```console
 > gdb-oneapi ./a.out

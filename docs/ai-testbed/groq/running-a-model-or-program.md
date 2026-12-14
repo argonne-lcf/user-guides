@@ -1,5 +1,5 @@
 ---
-description: "Clone GroqFlow and run its proof_points samples on GroqRack nodes with PBS, in batch or interactive mode."
+description: "Clone GroqFlow and run its proof-point samples on GroqRack nodes with PBS, in batch or interactive mode."
 authors:
   - William Arnold
 last_verified: 2026-10-20
@@ -126,17 +126,20 @@ pip install -r requirements.txt
 python minilmv2.py
 ```
 Job status can  be tracked with qstat:
-```console
-$ qstat
+```bash
+qstat
+```
+``` { .output .no-copy }
 Job id            Name             User              Time Use S Queue
 ----------------  ---------------- ----------------  -------- - -----
 3084.groq-r01-co* run_minilmv2     user              0 R workq           
-$ 
 ```
 
 Output will by default go to two files with names like the following, where the suffix is the job id. One standard output for the job. The other is the standard error for the job.
-```console
-$ ls -la run_minilmv2.sh.*
+```bash
+ls -la run_minilmv2.sh.*
+```
+``` { .output .no-copy }
 -rw------- 1 user users   448 Oct 16 18:40 run_minilmv2.sh.e3082
 -rw------- 1 user users 50473 Oct 16 18:42 run_minilmv2.sh.o3082
 ```

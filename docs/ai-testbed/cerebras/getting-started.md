@@ -23,7 +23,7 @@ To connect to a CS-3 login node, first ssh to the login node:
 ssh ALCFUserID@cerebras.alcf.anl.gov
 ```
 
-Then ssh to a cerebras user node:
+Then ssh to a Cerebras user node:
 ```bash
 ssh cer-usn-01
 ```

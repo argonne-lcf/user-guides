@@ -416,10 +416,10 @@ Users are invited to check correct placement of the MPI ranks on the different t
 
 ```bash
 module load xpu-smi
-watch -n 0.1 xpu-smi stats -d <GPU_ID> # (1)!
+watch -n 0.1 xpu-smi stats -d <device> # (1)!
 ```
 
-1. In this case, GPU_ID refers to one of the 6 GPUs on each node, not an individual tile
+1. `<device>` is one of the 6 GPUs on each node, not an individual tile
 
 and checking the GPU and memory utilization of both tiles.
 

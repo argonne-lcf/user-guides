@@ -11,15 +11,15 @@ You will need to re-subscribe if you either:
 
 ## Manual un/subscription
 
-To manually subscribe or unsubscribe from an arbitrary `list-name`, go to:
+To manually subscribe or unsubscribe from a system's notification list, go to:
 ```text
-https://mailman.cels.anl.gov/mailman3/lists/<list-name>-notify.lists.alcf.anl.gov/
+https://mailman.cels.anl.gov/mailman3/lists/<system>-notify.lists.alcf.anl.gov/
 ```
 and follow the instructions. 
 
 /// warning
 
-You must replace `<list-name>` with an appropriate compute system you have access to (such as `polaris`, `crux`, `aurora`, `sophia`, etc.).
+You must replace `<system>` with a compute system you have access to (such as `polaris`, `crux`, `aurora`, `sophia`, etc.).
 ///
 
 

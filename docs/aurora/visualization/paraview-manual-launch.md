@@ -26,8 +26,8 @@ You will use these settings when establishing the connection.
 
 You can launch an interactive session on Aurora compute nodes with the following command (adjust parameters as needed to match your allocation, desired number of nodes, queue, walltime, and file systems):
 
-```shell
-qsub -l walltime=01:00:00 -l select=2 -A yourallocation -q debug -I -l filesystems=home:flare
+```bash
+qsub -l walltime=01:00:00 -l select=2 -A <project> -q debug -I -l filesystems=home:flare
 ```
 
 When the job starts, you will receive a prompt on your head node like this:

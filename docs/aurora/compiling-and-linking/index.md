@@ -21,8 +21,8 @@ It is helpful to realize that the home file system is `gecko` and the `project` 
 
 The oneAPI programming environment is currently the single environment for building and running software to maximally use the available hardware resources. The oneAPI environment is loaded by default for users and is principally defined by the following set of modules and related variants.
 
-- oneapi: Intel oneAPI HPC toolkit.
-- mpich: MPI libraries.
+- `oneapi`: Intel oneAPI HPC toolkit.
+- `mpich`: MPI libraries.
 
 Additional modules loading `GNU` CPU compilers and parallel application launch support (e.g., libfabric and cray-pals) are also provided in the default environment. The oneAPI environment provides C, C++, and Fortran compilers and associated MPICH MPI wrappers for building applications targeting CPUs and GPUs based on the OpenMP, SYCL, and OpenCL programming models.
 
@@ -39,7 +39,10 @@ For applications consisting of a mix of programming languages that use MPI, it i
 A suite of build tools and libraries are available in the default Aurora PE environment. Users can look at the list of available modules with `module avail` to find build tools such as `cmake`.
 
 ```bash
-$ module load cmake
-$ cmake --version
+module load cmake
+cmake --version
+```
+
+``` { .output .no-copy }
 cmake version 3.31.11
 ```

@@ -354,15 +354,15 @@ response = requests.post(
 
 Available filters are: 
 
-- **states**: List of job states (new, queued, held, active, completed, failed, canceled)
+- `states`: List of job states (`new`, `queued`, `held`, `active`, `completed`, `failed`, `canceled`)
     - Example: `{"states": ["active", "completed"]}`
-- **owner**: ALCF username
+- `owner`: ALCF username
     - Example: `{"owner": "<username>"}`
-- **jobIds**: List of job IDs
+- `jobIds`: List of job IDs
     - Example: `{"jobIds": ["12345", "12346", "12347"]}` 
-- **queue**: Name of the PBS queue
+- `queue`: Name of the PBS queue
     - Example: `{"queue": "debug"}`
-- **accountingId**: Name of the compute allocation
+- `accountingId`: Name of the compute allocation
     - Example: `{"accountingId": "<project>"}`
 
 //// info | Combining Filters
@@ -1513,7 +1513,7 @@ Returns a specific project allocation by its ID.
 access_token=$(alcf-tokens get-token iri)
 
 project_id="<project_id>"
-project_allocation_id="<allocation_id>"
+project_allocation_id="<allocation>"
 
 curl -X GET "https://api.alcf.anl.gov/api/v2/account/projects/${project_id}/project_allocations/${project_allocation_id}" \
      -H "Authorization: Bearer ${access_token}"
@@ -1534,7 +1534,7 @@ headers = {
 }
 
 project_id = "<project_id>"
-project_allocation_id = "<allocation_id>"
+project_allocation_id = "<allocation>"
 
 response = requests.get(
     f"https://api.alcf.anl.gov/api/v2/account/projects/{project_id}/project_allocations/{project_allocation_id}",

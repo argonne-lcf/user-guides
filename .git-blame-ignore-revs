@@ -41,3 +41,9 @@ cf828cdcf20feadee229afab0877458118ee9650  # Polaris oneAPI: replace onwards
 99817771a97f91fcd30a2dfa7d64b262c8a6ce3e  # Polaris pages: split commands from sample output where prompts were removed
 c6545123f189c6b9e0f7299de8a9d648c6e4052d  # Polaris CUDA-GDB: request home:eagle, not the retired swift file system
 e2793ec7e6b6b9ceaeb3d9fb166b5ccb06df22cb  # Polaris pages: remove remaining $ prompts, split commands from sample output
+
+# "file system" spelling and Vale fixes (#1444, merged without squashing)
+bce65064206d84837771c3b7940ca8d36deea0b6  # Use "file system" consistently
+9b290d2741d81b1da190cd836d752a889d851e38  # Fix Vale errors on lines changed by the file system edits
+2a428731eb22427481155b5484937a1c8f76297d  # PBS admin guide: format resources_max as code
+f67a6dc59b5e8e54badd694e8e8104c1e507d249  # IRI API: write the filesystem interface name as code

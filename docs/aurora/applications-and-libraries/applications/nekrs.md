@@ -79,11 +79,11 @@ The Schwarz smoother is timed before its weights are allocated, so a kernel read
 
 ## Running Jobs on Aurora
 
-An example submission script for running nekRS on Aurora is shown below. It launches 12 MPI ranks per node, one per GPU tile, and binds each rank to 8 physical cores, skipping cores 0 and 52, which are [reserved for system services](../../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus). Additional information on nekRS input files and application setup options is described [here](https://github.com/Nek5000/nekRS/blob/master/doc/parHelp.txt).
+An example submission script for running nekRS on Aurora is shown below. It launches 12 MPI ranks per node, one per GPU tile, and binds each rank to 8 physical cores, skipping cores 0 and 52, which are [reserved for system services](../../running-jobs-aurora.md#mpi-rank-and-thread-binding-to-cores-and-gpus). Additional information on nekRS input files and application setup options is described in [`parHelp.txt` in the nekRS repository](https://github.com/Nek5000/nekRS/blob/master/doc/parHelp.txt).
 The correct options to execute the script are as follows:
 
 ```bash
-NEKRS_HOME=</path/to/nekrs/install> PROJ_ID=<project_id> QUEUE=<queue> ./run.sh <casename> <number_of_nodes> <walltime_hh:mm:ss>
+NEKRS_HOME=<path> PROJ_ID=<project> QUEUE=<queue> ./run.sh <casename> <N> <walltime_hh:mm:ss>
 ```
 
 Users can copy the script below into a file `run.sh`, make it executable with `chmod +x run.sh`, and execute it using the command above.

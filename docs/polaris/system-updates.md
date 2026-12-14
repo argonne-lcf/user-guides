@@ -50,7 +50,7 @@ Polaris and Eagle to be upgraded between Aug 17 - Aug 19, 2026.
 - Upgrade to SLES 15 SP7
 - Upgrade to HPE PE 26.03
 - Upgrade to NVIDIA driver/cuda
-  - NVIDIA driver Driver Version: 580.65.06 CUDA Version: 13.0
+  - NVIDIA driver 580.65.06, CUDA 13.0
   - NVIDIAN hpc_sdk 25.9 CUDA Version: 13.0
 - Upgrade to Slingshot Host stack to 14.0.1
 
@@ -109,10 +109,15 @@ Some highlights of changes relative to previous versions of this module:
 - vLLM, verl, mamba-ssm, megatron-core, SGLang, uv, FlashInfer, and other packages added
 - Improved PyTorch compatibility with mpi4py and Cray MPICH
 
+<!-- This note names Anaconda to warn against it, which the conda/Miniforge swap rule doesn't allow for. -->
+<!-- vale off -->
+
 /// note
 
 The Anaconda defaults channel has been removed from the package manager’s list of channels. No packages in the base environment come from the defaults channel. We recommend that users avoid both re-adding defaults and installing any packages from the Anaconda distribution due to a change in their licensing model.
 ///
+
+<!-- vale on -->
 
 ## 2025-08-29: HPCM upgrade to SUSE 15 SP6
 
