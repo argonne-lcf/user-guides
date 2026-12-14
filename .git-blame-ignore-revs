@@ -47,3 +47,140 @@ bce65064206d84837771c3b7940ca8d36deea0b6  # Use "file system" consistently
 9b290d2741d81b1da190cd836d752a889d851e38  # Fix Vale errors on lines changed by the file system edits
 2a428731eb22427481155b5484937a1c8f76297d  # PBS admin guide: format resources_max as code
 f67a6dc59b5e8e54badd694e8e8104c1e507d249  # IRI API: write the filesystem interface name as code
+
+# Vale placeholder and style fixes (#1446, merged without squashing)
+679524eca7e3d93628506df74e188de34d9c0b23  # Known issues: show the qstat command in a code block
+e835b10696730e4851284988a641356a51d0db38  # Sophia AutoTrain page: write AutoTrain as Hugging Face does
+6508b4524bef701b3c8589f5c076ac96a6233192  # Vale: approve the <resource> and <value> placeholders
+c254421cc40cdd342bd67f675fe1ffd71754bce1  # PBS pages: write the resource placeholder as <resource>
+9fde47c1caa3f4ddafa63b39d8bb7e6004262bbb  # Working with PBS: format a.out and the queue name as code, capitalize Polaris
+abc23c15fa2d026c3da3b6393b8b2e7824e61f17  # Vale: approve the <N> and <chunk> placeholders
+02453a14e734bf6206e07849526782e4e0fb6aa9  # Aurora Datamover: write the node count placeholder as <N>
+4e73a715a7cb5cd5cbb9b312e8eaad059f8c9709  # Working with PBS: format the qstat -Q column names as code
+23baf03cb5c0113f12b2623cc9584f8a23ce02d7  # Working with PBS: format command names and PBS resources as code
+5559d83f66a7fef2537c718cf02afbf016ba1087  # Use bash, not shell, for shell-command code fences
+b78fc7f769ee9b0ab7bb9c53f45d5e7aa829c4ff  # Aurora ParaView: use the <project> placeholder in the qsub command
+99447868ce0407d8412e8cbff742755aa0eaa7af  # Write NumPy as the project does
+3d7f09f50cc3907b63a49466699055b4e66e1747  # Aurora system updates: format the numpy package name as code
+6aa9bb5e520a21175a25450215d9e0ebe09e5e0f  # Blame ignore: list the #1444 commits
+13acb250add9dbd6d1eb4e3bf0738f0ea85edd50  # Polaris compiling: format the compiler table's names as code
+5ef448467a360e0fcd8423354b75762b31f40da4  # Vale vocabulary: accept Cass, Lemont, and situ
+7471d061c70b6b07dadfa99daaaf33948f199d4a  # Polaris NVHPC: name the SDK's libraries, format its tools as code
+5d4643aeea8867831150ce0d3e292a8a596787a6  # Polaris NVHPC: mark the nvcc warning transcript as sample output
+2e2f41ec3b0ff9a925bfcaf35e42a8022cdd53fa  # Vale: skip sample-output blocks in the placeholder check
+a136ef9a939c96b34a5b877dbb083886ecb5bde5  # Graphcore examples: mark the expected output blocks as sample output
+e11e3d7b59e332341be8c08b350f31620df196e8  # Support ticket: ask for the project short name, lowercase username
+c68ccd839f75accc0dca9e0e392c21e9ca8f069c  # IRI API: format the job filter names and state values as code
+2fba9f0fe60dacf7240d4f62ece2f286fcb0fecc  # Link to pages on this site with relative paths, not docs.alcf.anl.gov URLs
+70dd77d749e440ec14f425eac8329b78d03be63b  # VS Code: write keyboard shortcuts with ++key++ syntax
+8acae0c8d19a9db674a054845569b6f2f19e3fdc  # Vale vocabulary: accept Jacobians, Megatron, Fernbach, and other terms
+b0dad5a4b75f578f2163c515ad25601e37ce3fdb  # ezpz: link to the IRI API page with a relative path
+ce3157ff18df3794753d7eb3efaf05c7e112e017  # Vale vocabulary: accept fs (femtoseconds), like ns
+02d68279aae4939b745f84f7a00a4ea911711216  # NCCL: write NVSwitch as NVIDIA does
+8ed29234ae53b7deaa89c2210959bc380fa6586d  # Crux compiling: use PBS options and the <project> placeholder in the interactive qsub
+61b84fd78dda42c4773bfe484de6cfce9a103685  # GitLab CI: ask for the project short name
+7da534be56998ba7a4c0b230f39c9f5901265fe7  # Vale vocabulary: accept per se
+20029ea958f5bcbbcaaf2ea91303991220dca022  # Vale vocabulary: accept ACDC and ACDC's
+4d7ef21e07696c651666503b715dc45b85824c80  # Crux running jobs: format queue names as code
+ea8b005f132acb59081cc4f9053192f5ecebedce  # Storage pages: write Spectra Logic as the company does
+3958ceb5c3ac977396e0f3449c985e0ad6474d7e  # Vale vocabulary: accept callables
+841921e6948bc05cf17cb22019cabd7b1dff306f  # Aurora Julia: write ALCF Help Desk like the other pages
+d0971022f7ee76f575a2228021d372b595a330cb  # Aurora vLLM: say the Ray setup script starts one Ray node per node with 8 GPUs
+befc04639fcf6980c5fea6db8bf2a9929643c160  # Working with PBS: rewrite the qalter paragraph with a code block
+997abb5be77c2cae65c05c7685f7839c814c51f2  # Fix product name case: NVIDIA, PID, Parsl; accept Multiuser
+d82d322eb97745a23a91dc3435e53982d210b839  # Globus Compute: log in, not login, as a verb
+1cc44517f1c44e0ce031a085e4cb8e71e2f0d3de  # Accept SSH's; format scp and the ssh -D option as code
+120ddd00a2f84942fce8c4eead4cd6a21a055cb4  # Machine reservations: clarify the busy times; accept Supercomputing
+47dca84e670ea73d866650b7899ba119284b2237  # Vale vocabulary: accept nodeboard, fakeroot, and executable's
+b1923c55d7ea19ad51a5b1c71eb9639d7739b8c6  # Accept cuSPARSELt and metamodule; spell metamodule as one word
+3576488bbb3efeda15bc66a08d83f4cf3328e1f8  # Vale: allow lowercase overburn in sentences
+6bb972051e7d5f26e6cae12a3e2650ce4122c55a  # unitrace: fix the intro sentence; accept subslice and Ponte
+18e8b79179a73587776cd8943d5ba5b235edcc57  # Fix Codee page rendering and links, move DeepSpeed links to deepspeedai, drop (R) from prose, ASAN case
+1b0ddde222e474d151fe486861bebe7ee3e139aa  # Reword the dbcast note, format compiler flags as code, fine-tuning, GitHub; accept oneDAL's and softmax
+50eaf006dea0430653ab70f926858b1939c9cf4e  # Fix scheduled maintenance and JSON wording; accept Gronk
+406ff9307dba03750188e31c7928f0005dcbafdc  # PBS pages: qalter needs -A <project>; say so and add it to every example
+89bd2bff40382556e76ce306658696672b1075e4  # Example job scripts: descriptive link text, GTL, Unix, flag as code
+0f833155f85bba473d5d63f10349b122d9767a27  # Vale vocabulary: accept Hongwei and Jin
+9ade696e05b7d25144b1fd300bfe416651a75976  # ParaView tutorial: data set names as code, Blood Flow; accept names and unhide
+b70607bfc5b78107a7db266846b320ddc3ddaa0d  # Aurora Julia: explain miscompiles in plain words
+41ba468beafcf61ccd07fffe1e101e0e2021849d  # Remove $ prompts from commands and split sample output into output blocks
+cac8cefa8c1a113137b9711ef047d93bbadb6140  # Fix repeated words; convert the raw details block on the Polaris SYCL page
+00f0f6bbd0eff6f28c745ce6a026d289c9a167cd  # Replace vague link text (here, this link) with descriptive text
+1d548dc0884e616d382014f32da17c9715073db8  # Name the tf.function docs link; point the Sophia Dask step at the queues section
+bd0fc2ce46777556722d840d52aa0caab0ac471d  # Polaris TensorFlow: format jit_compile as code
+c26a19a03815bd1facf39d29a69a04901c46b1b8  # AI Testbed data management: link to our Globus page, not the retired Theta one
+5cb1cd2e847f2442a2e96f68b8ababe376f72161  # Vale: approve the <arrayid> placeholder
+da97f7dbf337985f213235591bc75fa0b004bda8  # PBS pages: write the job array placeholder as <arrayid>
+034b713f53244f8f495663a0cf24155714f6020e  # Vale: approve the <executable> and <args> placeholders
+165818f7544fbbe766049166bc5cc94a4a702705  # Aurora tool pages: write the program and its arguments as <executable> <args>
+8385868db55ffb62dda00f521932e495170f0dd1  # Use <hostname> and <path> for node and directory placeholders; format launchMethod as code
+aec0b6fa13dd76d54a1e0f80580826dedacd882d  # Vale: approve the <system> placeholder
+54a1f1e1c422de5758cc278451b118fc67cb04d1  # Write ALCF system names as the <system> placeholder
+6a6305266fac5b1f2dd24e337cee3044b087ffa3  # Vale vocabulary: accept datascience
+2677090ba22fe15414abac9c2b33a1bcbea51a09  # Polaris system updates: let the Anaconda warning name Anaconda
+3650c5a52d8a91a302e4dde5548804162942fb54  # Polaris JAX: automatic differentiation
+836b9d4b70ea739c14d9b1bc864b4ec18fd31859  # Aurora workflows: mpi mode and forces_gpu as code, PBSPro
+019dd1f26c798fdc06033553dcfab8848c45cc07  # Crux overview: bind, not affinitize
+f36307ac0d1695244e1d0cac59f048a99868eb8b  # Acronyms: High-Performance Computing, hyphenated
+3634dfd7aa7f7f765418d9f8055e6315385416ec  # Vale vocabulary: accept Archiver
+35d95c5649c264981f0bcbf24fe4a436f2a12360  # Acronyms: TOPS is Trillion Operations Per Second
+b4a50ed7f7c317c1289a0d4a04eb26da56cb0fca  # Format sepdk as code
+0d9fc344a93c3cce33a1fc09cf311655c78139a7  # Cerebras pages: modelzoo, paths, and module names as code; descriptive link text; UniRef50
+84d665d92df67d408e120ac3973553bc5f28eb37  # AI Testbed: PyTorch, GitHub, and csctl as code
+869fa43c802616032efb20a53ac1bd9b7570f75b  # unitrace: JSON, GitHub
+1d789b157e2e8c7943cc63d50036b2a5dee3283d  # Vale: skip spelling on the inference models page
+f576a9ee51cdfbb05bf9f633ccfb91905b6df8a5  # Sophia Dask: UUID and Python
+1e2913a013cf326a28c55858a540791a0c817c15  # Vale: drop keyword swaps that only fix case; Vale.Terms already flags those
+055573e673c5a6f56c63efe04f6a824e176faf6e  # GitLab CI: reword browsable, bold the menu path
+d771e62eff31ddd2f80bd603f7c29c282fbb0cd5  # Polaris SYCL: format math::gemm as code
+1680b62fe0c9a57e6827aa81c8eec7bcfbb3b59e  # Vale: skip spelling on the system update pages too
+0dbf2ea5157cfff90e04cc0c9616a7fe017bf71f  # Polaris overview: title-case the hardware table headers
+327052b80e6faee0cc950a03948d89855fb9e167  # File systems: share home files with $HOME and <username>/<path> placeholders
+0dd6291a941a1b7a4c635893a89241a2cace5345  # Write pretraining and pretrained closed up; accept them
+a621df03daf80b47b5b6c1cf1a217564a9f4fd12  # Polaris Nsight: describe the screenshots in alt text; triad_kernel as code
+a7f4e180842ce67c1d03eae482e3d9d7f7093a07  # Vale vocabulary: accept NVLinks
+539b74e7441fd3f4045eda7ac3763ca383715ac4  # Polaris OpenMP: module, compiler, and flag names in the tables as code
+7b83f41130752d8144a083d439b57248eb4dda1e  # Polaris known issues: Linux
+fbb8737e5ee54f98c2faabc57bcaf5e264475b69  # Vale vocabulary: accept NVCC as well as nvcc
+f68544f377f1f865913aa44ae1ae978e6136fff3  # Polaris math libraries: name the NVIDIA libraries, file names as code
+54235201f836cd81bc333d6aecc2def22104c2d3  # Eagle data sharing: decrypt, not unencrypt
+f7f1cd659007388f1b0d1a9d8876acec7b0513fa  # Eagle data sharing: endpoint name as code, Unix group, Globus, output block
+44df0b20a13f4ab6561927c123bfd60dd770fd79  # File systems: xfs as code
+aad53f9350a97e96adb1f3d1b5951f190b56a510  # Vale vocabulary: accept keytab in any case
+040cd1dddbb9d28af6dfadb1b680aedbb745e5b0  # Vale vocabulary: accept metacharacters
+3b653c0a4d2b7d827ccae895c63d09471275bd68  # Vale vocabulary: accept misprediction
+d445329963d13917d0d4b54a34a7e6fb48b928dc  # Aurora Python: name the numba-dpex kernel programming API; package names as code
+4520ac8732e59ef91827b14d2b9e21bfa5fe3606  # Delete the AI Testbed to-do and notes files (2023, never published)
+2e958ba1c3d1e84bb831ac239bc7087fe2a9c096  # mkdocs: drop exclude_docs patterns that no longer match any file
+d7eb5c4e1f43dc54c2d9ec44e32d8471b0759f7c  # SSH page: Xwayland as the project writes it; accept Xming and Xwayland
+50c55f3607f77e4a243dec2691b52d1a9ae80ecf  # Fix the remaining command, package, and wording spelling suggestions
+0e1d4856853c2fc07fb511c5a80b06a61890d8ad  # Vale: approve the <suballocation> placeholder
+35e72bce50816d7e01f84eaafd1212500e6fc8b3  # Allocation management: suballocation management in words; <suballocation> placeholder
+0ac72c22cee27318263966370a569d84f99fad2d  # Vale: approve the <newname> placeholder
+1ff357afb8ed9ff7ddd7d13d2c6dc8655e429ecd  # Allocation management: <newname> for the renamed suballocation
+f39b7da410fb64d3abc421cb9dafb019a5cff3d1  # Vale: approve the sbank placeholders <allocation>, <from>, <to>, <hours>, <start>, <end>
+a7d03f36f334bee32110f14c889f8bc5ea7306b4  # Allocation management: approved placeholders in the sbank commands
+4f629a955092cd9c85818d6509649c5f272c3641  # Fix the last spelling suggestions: HTML, URL, CPUs, command line, code names
+0ca2ede61415621fd2c092266e6e28a685e6cae0  # GitHub, capitalized, in three link texts
+ba1b6dda1ec7eeacbf984edf78216db7e040cf11  # Aurora VTune: describe the screenshots in alt text
+1a060db46c1a42c69fa6d5359e6805b80a5bbc1e  # Vale: skip product-name case on the system update pages
+7f6003e6da4cde64e6faceb7d103d121ae0824a7  # GPU: device name as code, capitalized in prose
+8c4341d8d18140e40fecd2f30482c5be232df471  # Aurora running jobs: Slingshot
+086e38fcc8c29d4c62d47322bd9f0ee7dd114d32  # Fix product-name case across the docs; package, module, and command names as code
+53d0c90a32742c8b7a7c50bf7a8d585e438b12f9  # AI Testbed overview: high-performance computing
+706aff334f7ae5e77e4e498da8306f06794ff206  # Vale: skip the placeholder check on two PBS pages due for a rewrite
+43e9187e4e3e6532e2e0c0bfbc40f6b86e86a37d  # Use approved placeholders where they fit; mark log and session text as sample output
+25ba573e31df2acf1f6ab7f1acadc040caae39c2  # Vale: skip the placeholder check on the IRI API page
+b4449de7ee0593021e32ecd8288145247a18f913  # gdb4hpc: <username>@<hostname> instead of a real user's prompt
+9b8ec13381fd360acaab51f0b8739cdcdf8b43ec  # Polaris oneAPI compiler: <username>@<hostname> instead of a real user's prompt
+71d4aa4ea72896d440b2e6e4ebd19c47e8e2a2a5  # Vale: approve the <pid> placeholder
+36ab7a3625a3aed6624630895b310fddd1bdb080  # VS Code: <pid> in lowercase like the other placeholders
+5b4f92b184899142ba445a216a595210b45c7c20  # Vale: approve <package>, <module>, <model>, and <token>; REVIEW.md points to AGENTS.md for the list
+44959b3b6486d22c527dcbdd4b607843b192358f  # Vale: skip the placeholder check on the inference agent, batch, and Milvus pages
+77078175a2a7110d41deddc3e4f720ba975837cf  # Use <package>, <module>, and <token> for the duplicate spellings
+e79ec3afad1de8edba57fb255b8b9ad5ca8883a3  # Vale: approve <time>; skip the placeholder check on the GitLab CI page
+92926d0d8ef8b02fb95a1b222a476720c5be45c7  # Globus Compute: sleep <time>
+0b24c000d2ce24def3f1c1abd40bf23503faa159  # Vale: approve <date>, <version>, <endpoint>, <device>, and <agent>; skip the placeholder check on the alcf-ai and models pages
+4ce38697dd7ee887192249a4422d8f3880cb37c4  # Use approved placeholders or sample names for the remaining one-off placeholders
+684354e467d1cebf99ab356226226ab5486c4d87  # Vale: skip the placeholder check on the nekRS pages
+7158c46b84db98ea2a647d6b46604ac4e71f9e12  # Aurora DeepSpeed: remove the Polaris leftovers from the batch size fix
