@@ -5,9 +5,9 @@ Only users with active ALCF accounts can sign in to the MyALCF user portal. If y
 
 For passcode, this is your ALCF physical hardware token (PIN + passcode string displayed) or MobilePASS+ token (passcode from the app). For passcode token issues, please review the troubleshooting information on this page: [Troubleshooting Tokens](./troubleshooting-tokens.md). 
 
-If your account is inactive, please submit a reactivation request [here](https://my.alcf.anl.gov/accounts/#/accountReactivate).
+If your account is inactive, please submit a [reactivation request](https://my.alcf.anl.gov/accounts/#/accountReactivate).
 
-If you never had an ALCF account, please apply for one [here](https://my.alcf.anl.gov/accounts/#/accountRequest). Note that all ALCF accounts must be associated with a project with an active allocation.
+If you never had an ALCF account, please apply for one with the [account request form](https://my.alcf.anl.gov/accounts/#/accountRequest). Note that all ALCF accounts must be associated with a project with an active allocation.
 
 ## How do I request a new project/allocation?
 Please see [Allocations on ALCF Systems](../allocation-management/index.md)
@@ -39,7 +39,7 @@ All ALCF accounts must be associated with an allocated project.
 Submit an ALCF account request by filling out this [account request form](https://my.alcf.anl.gov/accounts/#/accountRequest). 
 
 ## What do I do when my ALCF account expires?
-Please submit an account reactivation request if your account has expired [here](https://my.alcf.anl.gov/accounts/#/accountReactivate).
+Please submit an [account reactivation request](https://my.alcf.anl.gov/accounts/#/accountReactivate) if your account has expired.
 
 ## What do I do when I receive a warning that my 593 is about to expire?
 If you need to extend your access, follow the instructions in the email to update your USCIS information. After updating your information, forward the email to the PI/proxy listed in the email so they can send their approval to the ALCF Support team. Once we receive the approval, we will process the 593 (Foreign Visit & Assignment Request form) request.  In order to allow sufficient time for processing, it is recommended that your response be submitted as soon as possible. Processing time can range from a few days to a few weeks or months.

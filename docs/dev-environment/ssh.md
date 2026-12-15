@@ -192,7 +192,7 @@ XQuartz does not need to be running before you connect: `DISPLAY` is set in ever
 ///
 
 /// tab | Linux
-Most Linux desktops already run an X server or XWayland. No extra install is needed. Verify `DISPLAY` locally:
+Most Linux desktops already run an X server or Xwayland. No extra install is needed. Verify `DISPLAY` locally:
 
 ```bash
 echo $DISPLAY

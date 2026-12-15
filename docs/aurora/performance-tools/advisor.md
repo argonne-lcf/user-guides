@@ -30,27 +30,27 @@ Understand if your code benefits from GPU porting or how much performance accele
 Step 1: Setting the environments
 
 ```bash
-$ module load oneapi
-$ export PRJ=<path>  # your project directory
+module load oneapi
+export PRJ=<path>  # your project directory
 ```
 
 Step 2-a: Collecting the GPU Roofline data on a single GPU (Survey analysis and Trip Count with FLOP analysis)
 
 ```bash
-$ advisor --collect=roofline --profile-gpu --project-dir=$PRJ -- <your_executable> <your_arguments>
+advisor --collect=roofline --profile-gpu --project-dir=$PRJ -- <executable> <args>
 ```
 
 Step 2-b: Collecting the GPU Roofline data on one of MPI ranks (Survey analysis and Trip Count with FLOP analysis)
 
 ```bash
-$ mpirun -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=$PRJ -- <your_executable> <your_arguments> : -n 1 gpu_tile_compact.sh <your_executable> <your_arguments>
-$ mpirun -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=$PRJ -- <your_executable> <your_arguments> : -n 1 gpu_tile_compact.sh <your_executable> <your_arguments>
+mpirun -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=$PRJ -- <executable> <args> : -n 1 gpu_tile_compact.sh <executable> <args>
+mpirun -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=$PRJ -- <executable> <args> : -n 1 gpu_tile_compact.sh <executable> <args>
 ```
 
 Step 3-a: Generate a GPU Roofline report, and then review the HTML report
 
 ```bash
-$ advisor --report=all --project-dir=$PRJ --report-output=${PRJ}/roofline_all.html
+advisor --report=all --project-dir=$PRJ --report-output=${PRJ}/roofline_all.html
 ```
 
 Step 3-b: Download the project folder to your local system and open it with [the stand-alone Advisor Client](https://www.intel.com/content/www/us/en/developer/articles/tool/oneapi-standalone-components.html#advisor)
@@ -60,9 +60,9 @@ Step 3-b: Download the project folder to your local system and open it with [the
 ### Advisor roofline analysis for one MPI rank out of 12 MPI ranks
 
 ```bash
-$ mpiexec -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=Advisor_results -- ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000 : -n 11 gpu_tile_compact.sh ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
-$ mpiexec -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=Advisor_results -- ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000 : -n 11 gpu_tile_compact.sh ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
-$ advisor --report=all --project-dir=Advisor_results --report-output=Advisor_results/roofline_all.html
+mpiexec -n 1 gpu_tile_compact.sh advisor --collect=survey --profile-gpu --project-dir=Advisor_results -- ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000 : -n 11 gpu_tile_compact.sh ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
+mpiexec -n 1 gpu_tile_compact.sh advisor --collect=tripcounts --profile-gpu --flop --no-trip-counts --project-dir=Advisor_results -- ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000 : -n 11 gpu_tile_compact.sh ./Comp_GeoSeries_omp_mpicxx_DP 2048 1000
+advisor --report=all --project-dir=Advisor_results --report-output=Advisor_results/roofline_all.html
 ```
 
 ![Advisor CPU/GPU roofline summary](images/Advisor-01.png "Advisor CPU/GPU roofline summary")

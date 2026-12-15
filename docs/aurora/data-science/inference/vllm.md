@@ -121,7 +121,7 @@ vllm serve meta-llama/Llama-3.1-405B-Instruct --port 8000 --tensor-parallel-size
 ```
 
 /// info | Additional Notes on Ray
-* By default, `setup_ray_cluster.sh` launches a ray cluster with 8 raylets per node by specifying `ONEAPI_DEVICE_SELECTOR="opencl:gpu;level_zero:0,1,2,3,4,5,6,7"` and `--num-gpus=8`. This matches the `vllm serve` command with `TP=8`. This is the recommended setup, however if users want to change the TP size, remember to also change the number of GPUs in the Ray setup script. 
+* By default, `setup_ray_cluster.sh` starts one Ray node on each Aurora node, with 8 GPUs (tiles), by specifying `ONEAPI_DEVICE_SELECTOR="opencl:gpu;level_zero:0,1,2,3,4,5,6,7"` and `--num-gpus=8`. This matches the `vllm serve` command with `TP=8`. This is the recommended setup, however if users want to change the TP size, remember to also change the number of GPUs in the Ray setup script. 
 ///
 
 ## Guidelines for vLLM Model Serving

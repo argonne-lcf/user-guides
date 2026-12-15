@@ -28,7 +28,7 @@ Please note that you only need a terminal (to SSH into Aurora) and a browser on 
    python3 -m venv myenv --system-site-packages
    ```
    Note that this command will create a directory called `myenv` in the current working directory, and `myenv` will also be the name of the virtual environment. You can change the name as you see fit.
-   You can find more information about creating a virtual environment on Aurora [here](./python.md).
+   You can find more information about creating a virtual environment on Aurora in [Python on Aurora](./python.md).
 
 3. **Install Required Packages**:
    The third step is to install `jupyterlab` and/or `notebook` as well as `ipykernel`.
@@ -63,21 +63,21 @@ This is not recommended for compute-intensive or memory-intensive workloads. Run
 2. **Copy the Address**:
    The address will be displayed as the output of the previous command.
    ```
-   http://127.0.0.1:9999/?token=<provided-token>
+   http://127.0.0.1:9999/?token=<token>
    ```
 
 3. **Set Up SSH Tunneling**:
    Open a new terminal tab or window on your local machine and run the following command:
    ```bash
-   ssh -L 9999:127.0.0.1:9999 <username>@<login_node_hostname>
+   ssh -L 9999:127.0.0.1:9999 <username>@<hostname>
    ```
-   where `<login_node_hostname>` is the specific login node address noted in step 1.
+   where `<hostname>` is the specific login node address noted in step 1.
     - Replace `9999` with another port if it is unavailable.
 
 4. **Access JupyterLab**:
    Open your browser and navigate to the address copied above:
    ```
-   http://localhost:9999/?token=<provided-token>
+   http://localhost:9999/?token=<token>
    ```
 
 ---
@@ -139,12 +139,12 @@ You need a job running on Aurora to launch JupyterLab on a compute node. Below i
    ```
    Please note that the `-J` option is used to specify the jump host, which is the Aurora login node.
    Replace `9999` with another port if it is unavailable.
-   Additionally, make sure to follow the [recommended steps](https://docs.alcf.anl.gov/polaris/known-issues/#sshing-between-polaris-compute-nodes) to enable ssh'ing from the login to the compute nodes and ensure that the public key from your local machine is added to `~/.ssh/authorized_keys` on Aurora.
+   Additionally, make sure to follow the [recommended steps](../../polaris/known-issues.md#sshing-between-polaris-compute-nodes) to enable SSH from the login nodes to the compute nodes and ensure that the public key from your local machine is added to `~/.ssh/authorized_keys` on Aurora.
 
 2. **Access JupyterLab**:
    Open your browser and navigate to:
    ```
-   http://localhost:9999/?token=<your-token>
+   http://localhost:9999/?token=<token>
    ```
 
 ---

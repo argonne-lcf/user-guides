@@ -39,7 +39,7 @@ export https_proxy=http://proxy.alcf.anl.gov:3128
 apptainer version # should return 1.4.1
 ```
 
-Detailed Apptainer documentation is available [here](https://apptainer.org/docs/user/latest/).
+See the [Apptainer User Guide](https://apptainer.org/docs/user/latest/) for detailed documentation.
 
 ## Building Containers from Docker or Argonne GitHub Container Registry
 
@@ -54,13 +54,13 @@ To convert a Docker container to Apptainer on Polaris, use:
 apptainer build --fakeroot pytorch:22.06-py3.sing docker://nvcr.io/nvidia/pytorch:22.06-py3
 ```
 
-Find prebuilt NVIDIA PyTorch containers [here](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch). TensorFlow containers are [here](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow). Search the full container registry [here](https://catalog.ngc.nvidia.com/containers). Custom containers tailored for Polaris are available in [ALCF's GitHub container registry](https://github.com/argonne-lcf/container-registry/tree/main).
+Find prebuilt [NVIDIA PyTorch containers](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch) and [TensorFlow containers](https://catalog.ngc.nvidia.com/orgs/nvidia/containers/tensorflow) in the NVIDIA NGC Catalog, or search the [full NGC container catalog](https://catalog.ngc.nvidia.com/containers). Custom containers tailored for Polaris are available in [ALCF's GitHub container registry](https://github.com/argonne-lcf/container-registry/tree/main).
 
 > **Note:** Container build and execution are only supported on Polaris compute nodes.
 
 ## Running Containers on Polaris
 
-Use the submission script detailed [here](https://github.com/argonne-lcf/container-registry/blob/main/containers/mpi/Polaris/job_submission.sh). Example job script:
+Use the [Polaris container job submission script](https://github.com/argonne-lcf/container-registry/blob/main/containers/mpi/Polaris/job_submission.sh). Example job script:
 
 ```bash
 #!/bin/sh
@@ -115,9 +115,9 @@ qsub -v CONTAINER=mpich-4_latest.sif job_submission.sh
 
 ## Available Containers
 
-- Examples for running MPICH containers can be found [here](https://github.com/argonne-lcf/container-registry/tree/main/containers/mpi/Polaris).
-- Examples for running databases can be found [here](https://github.com/argonne-lcf/container-registry/tree/main/containers/databases).
-- Examples for using SHPC (containers as modules) can be found [here](https://github.com/argonne-lcf/container-registry/tree/main/containers/shpc).
+- [Examples for running MPICH containers](https://github.com/argonne-lcf/container-registry/tree/main/containers/mpi/Polaris)
+- [Examples for running databases](https://github.com/argonne-lcf/container-registry/tree/main/containers/databases)
+- [Examples for using SHPC (containers as modules)](https://github.com/argonne-lcf/container-registry/tree/main/containers/shpc)
 
 
 ## Troubleshooting Common Issues

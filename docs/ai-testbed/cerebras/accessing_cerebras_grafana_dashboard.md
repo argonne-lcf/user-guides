@@ -33,7 +33,7 @@ The Cerebras Grafana dashboard is only accessible from systems within ALCF's int
 * Under `Connection Settings` :
     * select `Manual proxy configuration` and `Proxy DNS when using SOCKS v5`
     * ![Firefox Connection Settings](files/grafanaproxy_03_firefox_conn_settings.png){width=60%}
-    * For `SOCKS Host` put in `127.0.0.1` and for the `Port` put 5555 (Or whatever port you used for ssh's -D option
+    * For `SOCKS Host` put in `127.0.0.1` and for the `Port` put 5555 (or whatever port you used for the `ssh` `-D` option
     * ![Firefox Connection SOCKS Settings](files/grafanaproxy_04_firefox_con_settings_socks.png){width=75%}
     * Click "OK" to save"
 * Exit out of Firefox settings/preferences tab
@@ -44,7 +44,7 @@ The Cerebras Grafana dashboard is only accessible from systems within ALCF's int
     * Example: `sudo vim /etc/hosts` 
     * Add the following as a new line : `10.125.8.2 grafana.anl0.cerebrassc.local grafana.anl0.cerebras.internal`
     * save with `:wq`
-* Open your browser from the cli and the flags `--no-first-run --user-data-dir=$(mktemp -d) --proxy-server="socks5://127.0.0.1:5555"` and url `https://grafana.anl0.cerebras.internal/login`
+* Open your browser from the command line with the flags `--no-first-run --user-data-dir=$(mktemp -d) --proxy-server="socks5://127.0.0.1:5555"` and the URL `https://grafana.anl0.cerebras.internal/login`
     * `--no-first-run`: Prevents browser from asking you to do a new setup of your profile.
     * `--user-data-dir=$(mktemp -d)`: sets a new profile so as to not interfere with an already opened browser.
     * `--proxy-server="socks5://127.0.0.1:5555"`: Tells the browser to use our SOCKS proxy from above.

@@ -20,9 +20,9 @@ Click the Add button on the Configure Remote Connections screen:
 
 ![Click Add](images/ddt_configure_add.png "Click Add")
 
-Create a configuration named "aurora," and set it up like this example, replacing "username" with your actual ALCF login name:
+Create a configuration named `aurora` and set it up like this example, replacing "username" with your actual ALCF login name:
 
-![Configuration example for aurora](images/ddt_configure_aurora.png "Configuration example for aurora")
+![Configuration example for Aurora](images/ddt_configure_aurora.png "Configuration example for Aurora")
 
 The path in the **Remote Installation Directory** field changes when new versions of DDT are installed on Aurora. To find the correct path, use the `which` command. After you've loaded the `forge` module, this will show you the path to use (remove the `/bin/ddt` portion when entering it into the DDT client **Remote Installation Directory** field):
 

@@ -4,7 +4,7 @@ Several simple examples of building CPU and GPU-enabled codes on Polaris are ava
 
 ## CPU MPI+OpenMP Example
 
-One of the first useful tasks with any new machine, scheduler, and job launcher is to ensure one is binding MPI ranks and OpenMP threads to the host CPU as intended. A simple HelloWorld MPI+OpenMP example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_omp) to get started with.
+One of the first useful tasks with any new machine, scheduler, and job launcher is to ensure one is binding MPI ranks and OpenMP threads to the host CPU as intended. A simple [HelloWorld MPI+OpenMP example](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_omp) is available to get started with.
 
 The application can be straightforwardly compiled using the Cray compiler wrappers.
 ```bash
@@ -39,7 +39,7 @@ mpiexec -n ${NTOTRANKS} --ppn ${NRANKS_PER_NODE} --depth=${NDEPTH} --cpu-bind de
 
 ## CUDA
 
-Several variants of C/C++ and Fortran CUDA examples are available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/CUDA) that include MPI and multi-GPU examples.
+Several variants of [C/C++ and Fortran CUDA examples](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/CUDA) are available that include MPI and multi-GPU examples.
 
 One can use the Cray compiler wrappers to compile GPU-enabled applications as well. This [example](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/CUDA/vecadd) of simple vector addition uses the NVIDIA compilers.
 
@@ -77,7 +77,7 @@ Result is CORRECT!! :)
 
 ## GPU OpenACC
 
-A simple MPI-parallel OpenACC example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenACC/vecadd_mpi). Compilation proceeds similar to the above CUDA example except for the use of the `-acc=gpu` compiler flag to indicate compilation of OpenACC code for GPUs.
+A simple [MPI-parallel OpenACC example](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenACC/vecadd_mpi) is available. Compilation proceeds similar to the above CUDA example except for the use of the `-acc=gpu` compiler flag to indicate compilation of OpenACC code for GPUs.
 ```bash
 CC -g -O3 -std=c++0x -acc=gpu -gpu=cc80,cuda11.0 main.cpp -o vecadd
 ```
@@ -98,13 +98,13 @@ Rank 3 running on GPU 3!
 
 Result is CORRECT!! :)
 ```
-If the application instead relies on the job launcher to bind MPI ranks to available GPUs, then a small helper script can be used to explicitly set `CUDA_VISIBLE_DEVICES` appropriately for each MPI rank. One example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu) where each MPI rank is similarly bound to a single GPU with round-robin assignment. The binding of MPI ranks to GPUs is discussed in more detail [here](../running-jobs/using-gpus.md#binding-mpi-ranks-to-gpus).
+If the application instead relies on the job launcher to bind MPI ranks to available GPUs, then a small helper script can be used to explicitly set `CUDA_VISIBLE_DEVICES` appropriately for each MPI rank. One [GPU affinity example](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity_gpu) is available where each MPI rank is similarly bound to a single GPU with round-robin assignment. The binding of MPI ranks to GPUs is discussed in more detail in [Binding MPI ranks to GPUs](../running-jobs/using-gpus.md#binding-mpi-ranks-to-gpus).
 
 [//]: # (ToDo: Add link to running jobs page)
 
 ## GPU OpenCL
 
-A simple OpenCL example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenCL/vecadd). The OpenCL headers and library are available in the NVHPC SDK and CUDA toolkits. The environment variable `NVIDIA_PATH` is defined for the `PrgEnv-nvidia` programming environment. 
+A simple [OpenCL example](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenCL/vecadd) is available. The OpenCL headers and library are available in the NVHPC SDK and CUDA toolkits. The environment variable `NVIDIA_PATH` is defined for the `PrgEnv-nvidia` programming environment. 
 ```bash
 CC -o vecadd -g -O3 -std=c++0x  -I${NVIDIA_PATH}/cuda/include main.o -L${NVIDIA_PATH}/cuda/lib64 -lOpenCL
 ```
@@ -130,7 +130,7 @@ Result is CORRECT!! :)
 
 ## GPU OpenMP
 
-A simple MPI-parallel OpenMP example is available [here](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenMP/vecadd_mpi). Compilation proceeds similar to the above examples except for the use of the `-mp=gpu` compiler flag to indicate compilation of OpenMP code for GPUs.
+A simple [MPI-parallel OpenMP example](https://github.com/argonne-lcf/GettingStarted/tree/master/ProgrammingModels/Polaris/OpenMP/vecadd_mpi) is available. Compilation proceeds similar to the above examples except for the use of the `-mp=gpu` compiler flag to indicate compilation of OpenMP code for GPUs.
 
 ```bash
 CC -g -O3 -std=c++0x -mp=gpu -gpu=cc80,cuda11.0 -c main.cpp -o vecadd

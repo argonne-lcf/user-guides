@@ -203,7 +203,7 @@ Here are the steps to start a Dask cluster and connect to it interactively from 
   ```
 /// failure
 
-If you have issues with the above sequence of `ssh` commands, check [this page](https://github.com/argonne-lcf/ALCF_Hands_on_HPC_Workshop/issues/56) for troubleshooting.
+If you have issues with the above sequence of `ssh` commands, check [issue 56 in the ALCF Hands-on HPC Workshop repository](https://github.com/argonne-lcf/ALCF_Hands_on_HPC_Workshop/issues/56) for troubleshooting.
 ///
 	
 - **On the compute node** where you land with the above ssh command, start JupyterLab:
@@ -212,7 +212,7 @@ If you have issues with the above sequence of `ssh` commands, check [this page](
   conda activate dask
   jupyter lab --no-browser --port=23456
   ```
-- Copy the line starting with `http://localhost:23456/lab?token=<TOKEN>` at the end of the Jupyter command's output.
+- Copy the line starting with `http://localhost:23456/lab?token=<token>` at the end of the Jupyter command's output.
 - **On your local machine**, open a browser window and go to that URL.
 - **On the JupyterLab page**, select the `dask` kernel and use this script to connect to the Dask cluster:
   ```python linenums="1"

@@ -94,7 +94,7 @@ To gain access to the GitLab-CI environment, send an email to [support@alcf.anl.
 Include with the request:
 
 - [ ] That you are requesting access to the GitLab-CI environment at <https://gitlab-ci.alcf.anl.gov>
-- [ ] The ALCF Project shortname
+- [ ] The ALCF project short name
 - [ ] The PI’s name
 
 GitLab-CI jobs run as the triggering user on relevant systems. The triggering user's home directory will be used by Jacamar-CI to copy the git repository and cache files into `~/.jacamar-ci`. This job will run out of their home directory and consume file system quota. If you need more space, you should try to reference files in any ALCF Project allocations you have on shared file systems. Unfortunately, the initial git clone must run out of `~/.jacamar-ci` in your home directory.
@@ -482,7 +482,7 @@ The registry is served on port `8443` of the GitLab host. Image names therefore 
 gitlab-ci.alcf.anl.gov:8443/<group>/<subgroup>/<project>[/<image>]:<tag>
 ```
 
-Each project has its own registry namespace, browsable in the web UI under "Deploy" > "Container Registry". The exact image path for a project is shown on that page.
+Each project has its own registry namespace, which you can browse in the web UI under **Deploy** > **Container Registry**. The exact image path for a project is shown on that page.
 
 ### Enabling the Container Registry for a Project
 The registry follows the project's "Container Registry" feature toggle. If it is not visible, navigate to "Settings" > "General", expand "Visibility, project features, permissions", and ensure "Container Registry" is enabled.

@@ -5,6 +5,6 @@
 - [Targeting the IPU from TensorFlow 2](https://docs.graphcore.ai/projects/tensorflow-user-guide/en/latest/index.html)
 - [IPU programming guide](https://docs.graphcore.ai/projects/ipu-programmers-guide/en/latest/index.html)
 - [Examples](https://docs.graphcore.ai/projects/tutorials/en/latest/intro.html)
-- [Examples Github Repo](https://github.com/graphcore/examples)
+- [Examples GitHub Repo](https://github.com/graphcore/examples)
 - [POD systems](https://docs.graphcore.ai/projects/ipu-pod-getting-started/en/latest/overview.html?highlight=PopTorch#pod-overview)
 - [POD64 specs](https://www.graphcore.ai/products/bow-pod64#product-spec)

@@ -1,6 +1,6 @@
 # Parsl on Aurora
 
-[Parsl](https://parsl.readthedocs.io/en/stable/) is a parallel programming library for Python.  It can be used to deploy large numbers of tasks in parallel and with complex dependencies on ALCF machines, and is particularly well suited to run high-throughput workflows.  While Parsl is a Python library, it can execute tasks that run any compiled application.  Parsl can also execute tasks that run mpi applications.
+[Parsl](https://parsl.readthedocs.io/en/stable/) is a parallel programming library for Python.  It can be used to deploy large numbers of tasks in parallel and with complex dependencies on ALCF machines, and is particularly well suited to run high-throughput workflows.  While Parsl is a Python library, it can execute tasks that run any compiled application.  Parsl can also execute tasks that run MPI applications.
 
 Parsl uses Python's concurrent futures module to create functions that return a Python futures object.  A Parsl workflow operates by creating futures for tasks that the Parsl executor will then fulfill by running them on available compute resources.
 
@@ -170,7 +170,7 @@ python my_parsl_workflow.py
 
 When executing this script, the script will block until all tasks are completed. You may wish to check the scheduler to verify that Parsl queues a job to execute the tasks.
 
-## Parsl Config for Ensemble of Multinode MPI tasks tasks run over many PBS Jobs
+## Parsl Config for Ensemble of Multinode MPI tasks run over many PBS Jobs
 
 In the previous example, `mpiexec` was used as a launcher, rather than an executor.  In order to run applications that have MPI communication, `mpiexec` has to be used a different way by Parsl.  To run MPI applications, use the `SimpleLauncher` and the `MPIExecutor`.  Note that the configuration has to set `max_workers_per_block` to align with the resource needs of the application.  The `MPIExecutor` can only run tasks that use more than one node.
 
@@ -326,7 +326,7 @@ aurora_single_tile_config = Config(
 )
 ```
 
-Then submit the the workflow with a PBS batch script:
+Then submit the workflow with a PBS batch script:
 ```bash linenums="1"
 #!/bin/bash -l
 #PBS -l select=1
@@ -347,6 +347,6 @@ Note that if the workflow does not complete before the end of the PBS job, outst
 
 /// warning
 
-Starting in October 2025, users testing parsl in single node jobs may encounter an error that makes reference to `OSError: AF_UNIX path too long`.  To fix this, include in the `worker_init` when using the `PBSProProvider` or in the job script for cases using the `LocalProvider` this environment variable setting: `export TMPDIR=/tmp`
+Starting in October 2025, users testing Parsl in single node jobs may encounter an error that makes reference to `OSError: AF_UNIX path too long`.  To fix this, include in the `worker_init` when using the `PBSProProvider` or in the job script for cases using the `LocalProvider` this environment variable setting: `export TMPDIR=/tmp`
 ///
 	

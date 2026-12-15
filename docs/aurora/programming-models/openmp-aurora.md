@@ -52,8 +52,7 @@ The following table shows the compiler and flags:
 
 To run, you can execute the produced executable or use `mpiexec` in a job script, and then submit the script to an Aurora queue, like:
 
-```bash
-$ cat submit.sh
+```bash linenums="1" title="submit.sh"
 #!/bin/bash -l
 #PBS -l select=1
 #PBS -l walltime=0:30:00
@@ -63,8 +62,11 @@ $ cat submit.sh
 
 cd ${PBS_O_WORKDIR}
 mpiexec -n 1 ./executable
-$ # submit to the queue:
-$ qsub -l select=1 -l walltime=0:30:00 -q debug -A Project ./submit.sh
+```
+
+```bash
+# submit to the queue:
+qsub -l select=1 -l walltime=0:30:00 -q debug -A Project ./submit.sh
 ```
 
 In the above, having the PBS options in the script and on the command line is redundant, but we put it there to show both ways of launching. This submits the script to one node in the `debug` queue on Aurora, requesting 30 minutes. It will charge project `Project` for the time. You should replace it with your project name.
@@ -73,8 +75,7 @@ More details for setting up the job script are in the [Job Scheduling and Execut
 
 ## Example
 
-```cpp
-$ cat hello.cpp
+```cpp title="hello.cpp"
 #include <stdio.h>
 #include <omp.h>
 
@@ -92,8 +93,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-```fortran
-$ cat hello.F90
+```fortran title="hello.F90"
 program main
   use omp_lib
   implicit none
@@ -120,17 +120,26 @@ end program main
 ### To compile
 
 ```bash
-$ mpicxx -fiopenmp -fopenmp-targets=spir64_gen -Xs "-device pvc" hello.cpp -o c_test
-$ mpifort -fiopenmp -fopenmp-targets=spir64_gen -Xs "-device pvc" hello.F90 -o f_test
+mpicxx -fiopenmp -fopenmp-targets=spir64_gen -Xs "-device pvc" hello.cpp -o c_test
+mpifort -fiopenmp -fopenmp-targets=spir64_gen -Xs "-device pvc" hello.F90 -o f_test
 ```
 
 ### To run 
 
 ```bash
-$ mpiexec -n 1 ./c_test
+mpiexec -n 1 ./c_test
+```
+
+``` { .output .no-copy }
 Number of devices: 6
 Hello world from accelerator.
-$ mpiexec -n 1 ./f_test
+```
+
+```bash
+mpiexec -n 1 ./f_test
+```
+
+``` { .output .no-copy }
 Number of devices:            6
 Hello world from accelerator
 ```

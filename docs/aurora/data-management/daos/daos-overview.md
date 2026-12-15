@@ -121,7 +121,7 @@ qsub -l select=1 -l walltime=01:00:00 -A <project> -k doe -l filesystems=flare:d
 You need to mount the container on all compute nodes. This is done via the `launch-dfuse.sh` script, which runs a `clush` command for `start-dfuse.sh`:
 
 ```bash linenums="1"
-launch-dfuse.sh ${DAOS_POOL}:${DAOS_CONT} # launched using clush on all compute nodes, mounted at: /tmp/<pool>/<container>
+launch-dfuse.sh ${DAOS_POOL}:${DAOS_CONT} # launched using clush on all compute nodes, mounted at: /tmp/${DAOS_POOL}/${DAOS_CONT}
 mount | grep dfuse # To confirm it is mounted
 
 ls /tmp/${DAOS_POOL}/${DAOS_CONT}/
@@ -131,7 +131,7 @@ You don't need to unmount the container on compute nodes; the PBS epilogue unmou
 
 To copy data into a container, see [DAOS data mover](../moving_data_to_aurora/datamover.md).
 
-Check different dfuse launching scripts at /soft/daos/bin.
+Check different `dfuse` launching scripts at `/soft/daos/bin`.
 
 Note: Applications which require mmap (specifically, torch titan) should use 
 ```bash linenums="1"
@@ -441,7 +441,7 @@ daos container create --type=POSIX  --chunk-size=2097152 --file-oclass=EC_16P3GX
 ```
 2. Create a subdirectory in the container and set the attribute on it. For example, if your container was created with `EC_16P3G32` and you wanted a subdirectory `<dir name>` to have `EC_16P3GX`, mount the container (this is described in the [Mounting Containers with DFUSE](#mounting-containers-with-dfuse) section) with directory `<dir name>` at `/tmp/${DAOS_POOL}/${DAOS_CONT}` and then:
 ```bash
-daos fs set-attr --path=/tmp/${DAOS_POOL}/${DAOS_CONT}/<dir_name> --oclass=EC_16P3GX
+daos fs set-attr --path=/tmp/${DAOS_POOL}/${DAOS_CONT}/<path> --oclass=EC_16P3GX
 ```
 By default any top-level directory created in a container will inherit the directory and file object class from the container, and any subdirectory inherits from its parent, so in this fashion you can change the default and have a mix of file object classes in the same container.
 
@@ -752,7 +752,7 @@ If you see failure messages, or if `Number of leaked OIDs in namespace` is great
 11. Run explicit DAOS pool/container health checks:
     ```bash linenums="1"
     daos pool autotest  ${DAOS_POOL}
-    daos container check -p <PATH_TO_MOUNTED_CONTAINER>
+    daos container check -p <path>
     ```
 
 **Escalation**

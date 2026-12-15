@@ -74,7 +74,7 @@ Once a submitted job is running, calculations can be launched on the compute nod
 * `--hostfile` indicate file with hostnames (the default is `--hostfile $PBS_NODEFILE`)
 
 A sample submission script with directives is below for a 4-node job with 8 MPI ranks on each node and 8 OpenMP threads per rank. Each hardware thread runs a single OpenMP thread since there are 64 hardware threads on the CPU (2 per core).
-You can download and compile `hello_affinity` from this [link](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity).
+You can download and compile `hello_affinity` from the [Polaris affinity examples](https://github.com/argonne-lcf/GettingStarted/tree/master/Examples/Polaris/affinity) in the ALCF GettingStarted repository.
 
 ```bash
 #!/bin/bash -l

@@ -31,7 +31,7 @@ See the ALCF docs for more details on using [Python on Aurora](../data-science/p
 
 ## Example
 
-To run the [forces_gpu](https://libensemble.readthedocs.io/en/main/tutorials/forces_gpu_tutorial.html) tutorial on Aurora.
+To run the [`forces_gpu`](https://libensemble.readthedocs.io/en/main/tutorials/forces_gpu_tutorial.html) tutorial on Aurora.
 
 To obtain the example, you can clone the `libEnsemble` repository--- although only the `forces` sub-directory is needed:
 

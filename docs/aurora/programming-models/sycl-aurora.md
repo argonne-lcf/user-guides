@@ -16,8 +16,10 @@ The specification can be found here: [SYCL 2020 Specification](https://registry.
 The Intel oneAPI Programming Environment is the main environment on Aurora. oneAPI has SYCL support. The oneAPI module is loaded by default in your environment:
 
 ```bash
-$ module list
+module list
+```
 
+``` { .output .no-copy }
 Currently Loaded Modules:
   1) gcc-runtime/12.2.0-267awrk   5) gcc/12.2.0                             9) libfabric/1.20.1
   2) gmp/6.2.1-yctcuid            6) intel_compute_runtime/release/996.26  10) cray-pals/1.4.0
@@ -70,15 +72,14 @@ Projects can mix both styles: files requiring cross-file device calls (`SYCL_EXT
 To see whether an object file or an executable will JIT at first run, inspect its offload targets with `clang-offload-bundler`:
 
 ```bash
-clang-offload-bundler --type=o --input=<file> --list
+clang-offload-bundler --type=o --input=<path> --list
 ```
 
 A target named `spir64_gen` holds device code for PVC and will not JIT, while a target named `spir64` holds generic SPIR-V and will.
 
 ## Example
 
-```cpp
-$ cat hello_sycl.cpp
+```cpp title="hello_sycl.cpp"
 #include <sycl/sycl.hpp>
 int main(int argc, char **argv) {
   int global_range = 10;
@@ -102,8 +103,11 @@ int main(int argc, char **argv) {
     std::cout << "A_host[ " << i << " ] = " << A_host[i] << std::endl;
   return 0;
 }
-$ icpx -fsycl hello_sycl.cpp
-$ ./a.out
+```
+
+```bash
+icpx -fsycl hello_sycl.cpp
+./a.out
 ```
 
 More examples can be found here: [SYCL Training Examples](https://github.com/argonne-lcf/sycltrain/tree/master/9_sycl_of_hell)

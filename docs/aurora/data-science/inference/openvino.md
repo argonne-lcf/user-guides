@@ -22,7 +22,7 @@ The conversion can be done from the command line with `ovc` or using the Python 
 Note that PyTorch models cannot be converted directly with `ovc` and need to be converted to ONNX format first, thus the Python API is recommended.
 You can find more information on the conversion process on [OpenVINO's documentation page](https://docs.openvino.ai/2024/openvino-workflow/model-preparation/convert-model-to-ir.html).
 
-The following code snippet demonstrates how to use the Python API to convert the ResNet50 model from TorchVision and save the OpenVINO IR.
+The following code snippet demonstrates how to use the Python API to convert the ResNet50 model from `torchvision` and save the OpenVINO IR.
 ```python
 import openvino as ov
 import torch

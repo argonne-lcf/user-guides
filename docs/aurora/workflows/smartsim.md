@@ -4,7 +4,7 @@ SmartSim is an open-source tool developed by Hewlett Packard Enterprise (HPE) de
 
 * Infrastructure Library (IL)
   * Provides an API to start, stop, and monitor HPC applications from Python
-  * Interfaces with the PBSpro scheduler to launch jobs
+  * Interfaces with the PBSPro scheduler to launch jobs
   * Deploys a distributed in-memory database called the Orchestrator
 * SmartRedis Client Library
   * Provides clients that connect to the Orchestrator from Fortran, C, C++, and Python code

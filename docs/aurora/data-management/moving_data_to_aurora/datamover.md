@@ -75,7 +75,7 @@ Copper is a read-only cooperative cache in which a single process reads data fro
 
 Use `dbcast` to broadcast large tarballs (or a small number of large files) from one Lustre source to each compute node’s local `/tmp`.
 
-Do not use this pattern for untarred Python environment containers; for that case, use Copper.
+Don't use `dbcast` for Python environments unpacked into directories of many small files; use [Copper](../copper/copper.md) for those.
 
 To mitigate large-scale startup delays when staging big files into `/tmp`, `dbcast` reads a source file once from a global file system (such as Lustre) and broadcasts it to local storage on every node in the job.
 
@@ -158,7 +158,7 @@ For convenience, scripts exist to run MPIFileUtils `dcp`/`drm` against DAOS with
 #### Copy one DAOS container to another (same or different pool)
 
 ```bash
-qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
+qsub -lselect=<N> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
      -v src_pool=<source pool>,src_cont=<source cont>,dst_pool=<destination pool>,dst_cont=<destination cont> \
     /soft/daos/tools/scripts/dcp-cont2cont.pbs
 ```
@@ -166,7 +166,7 @@ qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwal
 #### Copy a directory (Lustre/home) into DAOS container
 
 ```bash
-qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
+qsub -lselect=<N> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
     -v src_dir=<source directory>,dst_pool=<destination pool>,dst_cont=<destination cont> \
         /soft/daos/tools/scripts/dcp-dir2cont.pbs
 ```
@@ -174,7 +174,7 @@ qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwal
 #### Copy a DAOS container into Lustre/home directory
 
 ```bash
-qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
+qsub -lselect=<N> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
     -v src_pool=<source pool>,src_cont=<source cont>,dst_dir=<destination directory> \
     /soft/daos/tools/scripts/dcp-cont2dir.pbs
 ```
@@ -182,7 +182,7 @@ qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwal
 #### Remove all data in DAOS container
 
 ```bash
-qsub -lselect=<n> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
+qsub -lselect=<N> -q <queue> -A <project> -lfilesystems=flare:daos_user_fs -lwalltime=59:00 \
     -v src_pool=<source pool>,src_cont=<source cont> \
     /soft/daos/tools/scripts/drm-cont.pbs
 ```

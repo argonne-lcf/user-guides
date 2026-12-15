@@ -133,7 +133,7 @@ ezpz launch python3 -m ezpz.examples.test --model small
 ## Remote jobs
 
 `ezpz` can submit and manage jobs from outside ALCF via the
-[ALCF IRI API](https://docs.alcf.anl.gov/services/iri-api/) — no login-node SSH
+[ALCF IRI API](../../../services/iri-api.md) — no login-node SSH
 session required. The same `submit` / `status` / `cancel` surface also works
 over SSH for machines the IRI does not cover.
 

@@ -10,7 +10,7 @@ The User Access Nodes (UANs) consist of dual-socket AMD EPYC 7543 (Milan) 32-cor
 
 ## Node Architecture
 
-The output of `numactl --hardware` is very helpful in understanding the connectivity of the CPU cores in each compute node. Each of the CPUs consists of four NUMA domains containing 16 cores and connected directly to 1/4 of the DDR channels. The following information will be useful in understanding how best to affinitize processes to CPUs on each node. For example, users running multiple applications per node will likely want to localize within a set of NUMA domains in a CPU.
+The output of `numactl --hardware` is very helpful in understanding the connectivity of the CPU cores in each compute node. Each of the CPUs consists of four NUMA domains containing 16 cores and connected directly to 1/4 of the DDR channels. The following information will be useful in understanding how best to bind processes to CPUs on each node. For example, users running multiple applications per node will likely want to localize within a set of NUMA domains in a CPU.
 
 For CPU 0:
 

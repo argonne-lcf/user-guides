@@ -42,7 +42,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | GTL     | GPU Transfer Library (HPE Cray) |
 | HBM     | High Bandwidth Memory |
 | HDR     | High Data Rate (InfiniBand) |
-| HPC     | High Performance Computing |
+| HPC     | High-Performance Computing |
 | HPCM    | HPE Performance Cluster Manager |
 | HPE     | Hewlett Packard Enterprise |
 | HSI     | High-Speed Interface |
@@ -94,7 +94,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | RPC     | Remote Procedure Call |
 | SCM     | Source Control Management |
 | SDK     | Software Development Kit |
-| sepdk   | Sampling Driver Kit (Intel VTune sampling drivers) |
+| `sepdk` | Sampling Driver Kit (Intel VTune sampling drivers) |
 | SFTP    | SSH File Transfer Protocol |
 | SHS     | Slingshot Host Software (HPE) |
 | SIMD    | Single Instruction, Multiple Data |
@@ -109,7 +109,7 @@ plugin replacement: https://github.com/squidfunk/mkdocs-material/issues/6704-->
 | SYCL    | Single-source heterogeneous programming using C++ |
 | TCP     | Transmission Control Protocol |
 | TDP     | Thermal Design Power |
-| TOPS    | Tera Operations Per Second |
+| TOPS    | Trillion Operations Per Second |
 | UAN     | User Access Node |
 | UCX     | Unified Communication X |
 | UMD     | User Mode Driver |

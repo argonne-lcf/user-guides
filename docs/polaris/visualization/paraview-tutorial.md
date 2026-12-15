@@ -10,9 +10,9 @@ This tutorial is intended to be a hands-on resource for users interested in lear
 - Feel for ParaView "way"
 - Terminology and step-by-step process peculiar to ParaView, which may differ from other packages, e.g., VisIt
 
-![Bloodflow Visualization by Joe Insley, ALCF](images/img-01.jpg){ width="700" }
+![Blood Flow Visualization by Joe Insley, ALCF](images/img-01.jpg){ width="700" }
 /// caption
-Bloodflow Visualization by Joe Insley, ALCF
+Blood Flow Visualization by Joe Insley, ALCF
 ///
 
 ## Data
@@ -38,10 +38,10 @@ The data is available for download here (approximately 27MB compressed, 39MB unc
 - The files will then appear in the Pipeline Browser.
 - Click Apply in the Object Inspector.
 - You will need to do this one at a time:
-  - continuum...vtu
-  - particles...vtu
-  - rbc_...vtu
-  - bad_rbc...vtu
+  - `continuum...vtu`
+  - `particles...vtu`
+  - `rbc_...vtu`
+  - `bad_rbc...vtu`
 
 **Note:** The "..." in the name, and the arrow in the file browser, indicates that there are multiple time steps for each of these files.
 
@@ -200,10 +200,10 @@ Add the other data back into the scene. Start with the particle data.
 
 All of the particles are displayed as red points in the graphics window. There are approximately 39K particles in this particular data set, which makes the display a bit cluttered. To filter some of these out and create 3D representations, apply a glyph filter to this data.
 
-**Note:** that the particles.000* is still visible.
+**Note:** `particles.000*` is still visible.
 
-- Unhide the ```particles.000* data```: click Eye icon.
-- Select ```particles.000* data```: click on name.
+- Unhide the `particles.000*` data: click Eye icon.
+- Select the `particles.000*` data: click on name.
 - Filters->Alphabetical->Glyph or click on the Glyph icon from the menu bar.
 - Glyph Type: Sphere.
 - Radius: 0.15.
@@ -214,7 +214,7 @@ All of the particles are displayed as red points in the graphics window. There a
 - Mask Points: Checked.
 - Random Mode: Unchecked.
 - Click the Apply button.
-- To unclutter the display, hide the particles.000* by toggling them off, by clicking on the Eye icon next to it in the Pipeline Browser.
+- To unclutter the display, hide `particles.000*` by toggling them off, by clicking on the Eye icon next to it in the Pipeline Browser.
 - Switch to the Display tab in the Object Inspector, with Glyph1 selected, and change the Color by value to GlyphVector. Since the GlyphVector value is based on the velocity, we can Edit Color Map... and choose the same Blue to Red Rainbow preset that we previously chose for velocity.
 
 ![Particles as Glyphs](images/img-13.jpg){ width="700" }
@@ -226,9 +226,9 @@ Particles as Glyphs
 
 Add both of the other data sets, which are polygonal meshes that make up Red Blood Cells (RBCs).
 
-These two data sets are essentially the same kind of data, so we can apply the same filters and make the same types of representation changes to each of them. However, some of the RBCs are marked by the simulation that generated them as healthy (rbc.000*) and some of them are marked as diseased (bad_rbc.000*).
+These two data sets are essentially the same kind of data, so we can apply the same filters and make the same types of representation changes to each of them. However, some of the RBCs are marked by the simulation that generated them as healthy (`rbc.000*`) and some of them are marked as diseased (`bad_rbc.000*`).
 
-- Unhide the rbc.000* and bad_rbc.000* data sets by clicking the Eye icon next to each of them to make them visible.
+- Unhide the `rbc.000*` and `bad_rbc.000*` data sets by clicking the Eye icon next to each of them to make them visible.
 
 ![Enter: Red Blood Cells](images/img-14.jpg){ width="700" }
 /// caption
@@ -239,9 +239,9 @@ Enter: Red Blood Cells
 
 To enable us to distinguish these two types of data from one another, we can vary their representations.
 
-One way to do this is by setting the color of the two data sets to different colors. Repeat this process for each of rbc.000* and bad_rbc.000*, picking different colors.
+One way to do this is by setting the color of the two data sets to different colors. Repeat this process for each of `rbc.000*` and `bad_rbc.000*`, picking different colors.
 
-- Select one of the rbc data sets in the Pipeline Browser.
+- Select one of the RBC data sets in the Pipeline Browser.
 - Go to the Display tab in the Object Inspector.
 - In the Color by: dropdown select Solid Color.
 - Click on the Set Solid Color... button.
