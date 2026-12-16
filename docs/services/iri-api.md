@@ -10,42 +10,19 @@ The ALCF IRI API is available to all users who can authenticate with their ALCF 
 
 ### 1. Setup Your Environment
 
-/// tab | alcf-tokens
-
 Create a Python (>=3.10) environment with `uv`, `venv`, or `conda`. See [Python Environments](../dev-environment/python-environments.md) for the options. Then install [alcf-tokens](https://pypi.org/project/alcf-tokens/):
 
 ```bash
 pip install alcf-tokens
 ```
-///
-
-/// tab | Auth script (Deprecated)
-
-```bash
-pip install globus-sdk
-
-wget https://raw.githubusercontent.com/argonne-lcf/alcf-facility-api-token/refs/heads/main/alcf_facility_api_globus_token.py
-# If `wget` is unavailable on your system, try `curl -O` instead.
-```
-///
 
 ### 2. Authenticate
 
 Generate the authentication flow URL with the command below. Copy-paste the URL to your browser, authenticate with your ALCF credentials, and copy-paste the resulting authorization code in your terminal.
 
-/// tab | alcf-tokens
-
 ```bash
 alcf-tokens login iri
 ```
-///
-
-/// tab | Auth script (Deprecated)
-
-```bash
-python alcf_facility_api_globus_token.py authenticate
-```
-///
 
 Test your token with the following:
 ```bash
@@ -58,8 +35,6 @@ If your token is authorized to use the IRI API, you should see `"ready": true`. 
 
 You can programmatically retrieve your access token either from your terminal or from Python.
 
-/// tab | alcf-tokens
-
 ```bash
 # Shell
 access_token=$(alcf-tokens get-token iri)
@@ -70,21 +45,6 @@ access_token=$(alcf-tokens get-token iri)
 from alcf_tokens.auth import get_access_token
 access_token = get_access_token("iri")
 ```
-///
-
-/// tab | Auth script (Deprecated)
-
-```bash
-# Shell
-access_token=$(python alcf_facility_api_globus_token.py get_access_token)
-```
-
-```python
-# Python
-from alcf_facility_api_globus_token import get_access_token
-access_token = get_access_token()
-```
-///
 
 /// info | Token Validity
 - Access tokens are valid for **48 hours**. The token retrieval commands will automatically refresh your token if it has expired.
@@ -1551,7 +1511,7 @@ print(response.json())
 ## Troubleshooting
 
 - **Permission Denied:** Your token may have expired or you may not be authenticated with your ALCF credentials. Logout from Globus at [app.globus.org/logout](https://app.globus.org/logout), clear your browser cache or use an incognito window, and re-authenticate.
-- **IdentityMismatchError: Detected a change in identity:** This happens when trying to get an access token using a Globus identity that is not linked to the one you previously used. Locate your tokens file (typically at `~/.globus/app/7f3e61f5-e0de-4e8f-9150-0a62c65dda63/alcf_tokens/tokens.json` or `~/.globus/app/8b84fc2d-49e9-49ea-b54d-b3a29a70cf31/alcf_facility_api_app/tokens.json`), delete it, and restart the authentication process.
+- **IdentityMismatchError: Detected a change in identity:** This happens when trying to get an access token using a Globus identity that is not linked to the one you previously used. Locate your tokens file (typically at `~/.globus/app/7f3e61f5-e0de-4e8f-9150-0a62c65dda63/alcf_tokens/tokens.json`), delete it, and restart the authentication process.
 
 ## Further Information
 Further information on and examples for the IRI API may be found at [https://github.com/doe-iri](https://github.com/doe-iri)
