@@ -10,7 +10,7 @@ search:
 
 ## Queues: debug, debug-scaling, prod, capacity, visualization {#queues}
 
-There are five production queues you can target in your qsub (`-q <queue>`):
+There are four production queues you can target in your qsub (`-q <queue>`), plus the `visualization` queue, which is available by request only:
 
 | Queue Name    | Node Min | Node Max   | Time Min | Time Max         | Notes                                                                                                               |
 |---------------|----------|------------|----------|------------------|---------------------------------------------------------------------------------------------------------------------|
