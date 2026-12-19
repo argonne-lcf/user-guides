@@ -709,7 +709,7 @@ mpiexec -n 4 --ppn 4 --cpu-bind=list:9:10:11:12 ./hello_affinity &
 
 
 export ZE_AFFINITY_MASK=5.1
-mpiexec -n 4 --ppn 4 --cpu-bind=list:45:46:47:48 ./hello_affinity &
+mpiexec -n 4 --ppn 4 --cpu-bind=list:73:74:75:76 ./hello_affinity &
 
 wait
 ```
