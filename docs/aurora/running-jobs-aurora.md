@@ -10,7 +10,7 @@ search:
 
 ## Queues: debug, debug-scaling, prod, capacity, visualization {#queues}
 
-There are four production queues you can target in your qsub (`-q <queue>`):
+There are five production queues you can target in your qsub (`-q <queue>`):
 
 | Queue Name    | Node Min | Node Max   | Time Min | Time Max         | Notes                                                                                                               |
 |---------------|----------|------------|----------|------------------|---------------------------------------------------------------------------------------------------------------------|
@@ -384,7 +384,7 @@ MPI 003 - OMP 001 - HWT 4 (Running on: 004) - Node x4707c0s1b0n0 - RT_GPU_ID 0,1
 - `OMP_NUM_THREADS=2` launches two threads per MPI rank
 - `OMP_PLACES=threads` says to bind the OpenMP threads to logical processors
 
-This is the same as explicitly using the `--cpu-bind=list` argument. Each MPI rank is bound to the logical processors that are listed between `:`. Between :, the logical processors to bind to are listed in a comma-separated manner. So here, rank 0 is bound to logical processors 1 and 2, rank 2 to logical processors 3 and 4. `OMP_PLACES=threads` then binds the specific threads to the logical processors in the list.
+This is the same as explicitly using the `--cpu-bind=list` argument. Each MPI rank is bound to the logical processors that are listed between `:`. Between :, the logical processors to bind to are listed in a comma-separated manner. So here, rank 0 is bound to logical processors 1 and 2, rank 1 to logical processors 3 and 4. `OMP_PLACES=threads` then binds the specific threads to the logical processors in the list.
 
 ```bash
 OMP_PLACES=threads OMP_NUM_THREADS=2 mpiexec -n 4 -ppn 2 --cpu-bind=list:1,2:3,4 ./hello_affinity_aurora.out | sort
@@ -692,7 +692,7 @@ More information can be found on Intel's [documentation](https://www.intel.com/c
 
 ## Running Multiple MPI Applications on a node
 
-Multiple applications can be run simultaneously on a node by launching several `mpiexec` commands and backgrounding them. For performance, it will likely be necessary to ensure that each application runs on a distinct set of CPU resources and/or targets specific GPUs and tiles. One can provide a list of CPUs using the `--cpu-bind` option, which when combined with `ZE_AFFINITY_MASK` provides a user with specifying exactly which CPU and GPU resources to run each application on. In the simple example below, twelve instances of the application are simultaneously running on a single node. In the first instance, the application is spawning MPI ranks 0-3 on CPU cores 0-3 and using GPU 0 tile 0.
+Multiple applications can be run simultaneously on a node by launching several `mpiexec` commands and backgrounding them. For performance, it will likely be necessary to ensure that each application runs on a distinct set of CPU resources and/or targets specific GPUs and tiles. One can provide a list of CPUs using the `--cpu-bind` option, which when combined with `ZE_AFFINITY_MASK` provides a user with specifying exactly which CPU and GPU resources to run each application on. In the simple example below, twelve instances of the application are simultaneously running on a single node. In the first instance, the application is spawning MPI ranks 0-3 on CPU cores 1-4 and using GPU 0 tile 0.
 
 ```bash linenums="1"
 export OMP_NUM_THREADS=1
@@ -709,7 +709,7 @@ mpiexec -n 4 --ppn 4 --cpu-bind=list:9:10:11:12 ./hello_affinity &
 
 
 export ZE_AFFINITY_MASK=5.1
-mpiexec -n 4 --ppn 4 --cpu-bind=list:40:41:42:43 ./hello_affinity &
+mpiexec -n 4 --ppn 4 --cpu-bind=list:45:46:47:48 ./hello_affinity &
 
 wait
 ```
