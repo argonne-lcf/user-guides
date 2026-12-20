@@ -160,6 +160,14 @@ claude --model <model>
 Ollama listens on `localhost` by default. Do not expose it on a network interface: anyone who can reach the port can use it. Also note that Ollama "cloud" models (names ending in `:cloud`) run on Ollama's servers, not on your node, so your prompts and code leave ALCF.
 ///
 
+## Check a finished job against a reference the agent did not write
+
+The checks above cover where an agent may run, which account and node limits an IRI tool should enforce, and which commands on a login node need review. A job that submits, a PBS run that finishes, and a command that exits zero do not show that a numerical or scientific result is correct. A test written in the same session can repeat the same mistake. A statement from the model that the output looks right is not that check.
+
+Jobs the agent submits are charged to your project. Before a generated analysis is used at scale, compare the claim with a reference established outside that session. A reference stored on home or a project file system is not protected unless the agent is effectively blocked from writing it. Keep the reference where the agent cannot change it. A directory limit helps only when the permission mode and the approval settings actually block the write. If the agent can overwrite the expected value, the integrity of the independent check is not protected.
+
+Record the quantity, the input, the tolerance, how many cases were checked, and what was not checked.
+
 ## Related pages
 
 - [AI Guidance](ai-guidance.md): ALCF's best practices for AI agents
