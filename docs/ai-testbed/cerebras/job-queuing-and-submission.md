@@ -7,9 +7,6 @@ tags:
 
 The CS-3 cluster has its own **Kubernetes-based** system for job submission and queuing.
 
-Jobs are started automatically through the Python framework in `modelzoo.common.pytorch.run_utils`
-Continuous job status for a job is output to stdout/stderr; redirect the output, or consider using a persistent session started with **screen**, or **tmux**, or both.
-
 Jobs are queued and scheduled automatically based on resource availability and a user-level priority policy.
 The scheduling policy is designed to provide fair access to cluster resources and prevent individual users from monopolizing the queue.
 Key points:
@@ -18,6 +15,8 @@ Key points:
 * **Fair access**: Job prioritization takes into account each user’s currently running and queued workloads, allowing users to make progress without being disadvantaged by large submissions from others.
 * **Resource availability**: Job scheduling considers available systems and the resource requirements of queued jobs.
 * **Scheduler-managed priorities**: Priority assignments are handled automatically by the scheduler and cannot be overridden by users.
+
+Continuous job status for a job is output to stdout/stderr; redirect the output, or consider using a persistent session started with **screen**, or **tmux**, or both.
 
 Jobs that have not yet completed can be listed as shown.
 
