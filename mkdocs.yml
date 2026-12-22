@@ -338,6 +338,7 @@ plugins:
         'support/vscode.md': 'dev-environment/vscode.md'
         'running-jobs/job-and-queue-scheduling.md': 'running-jobs/working-with-pbs.md'
         'ai-testbed/sn40l_inference/using_an_inference_endpoint.md': 'services/inference-endpoints/index.md'
+        'services/inference-endpoints/batch.md': 'services/inference-endpoints/api.md'
         # 'data-management/filesystem-and-storage/file-systems.md': 'data-management/filesystem-and-storage/index.md'
 
 nav:
@@ -637,7 +638,6 @@ nav:
       - alcf-ai CLI and SDK: services/inference-endpoints/alcf-ai.md
       - Agents: services/inference-endpoints/agents.md
       - Available Models: services/inference-endpoints/models.md
-      - Batch Processing: services/inference-endpoints/batch.md
     - IRI API: services/iri-api.md
     - JupyterHub: services/jupyter-hub.md
     - Continuous Integration:

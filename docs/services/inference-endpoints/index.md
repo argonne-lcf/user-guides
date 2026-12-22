@@ -1,3 +1,7 @@
+---
+description: Use ALCF Inference Endpoints through the web UI or API, authenticate, and choose models or specific deployments.
+---
+
 # ALCF Inference Endpoints
 
 Unlock Powerful AI Inference at Argonne Leadership Computing Facility (ALCF). This service provides API access to a variety of state-of-the-art open-source models running on dedicated ALCF hardware. Join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/) to receive updates and maintenance notifications.
@@ -70,7 +74,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # Install necessary packages
-pip install globus-sdk
+pip install globus-sdk packaging
 
 # Download the deprecated authentication helper script
 wget https://raw.githubusercontent.com/argonne-lcf/inference-endpoints/refs/heads/main/inference_auth_token.py
@@ -118,7 +122,7 @@ Once authenticated, you can make a test call using `alcf-ai`, cURL, or Python:
 
 ```bash
 #!/bin/bash
-alcf-ai chat --model mistral-large-4 --cluster tara "Explain quantum computing in simple terms."
+alcf-ai chat --model mistral-large-4 "Explain quantum computing in simple terms."
 ```
 
 ///
@@ -131,7 +135,7 @@ alcf-ai chat --model mistral-large-4 --cluster tara "Explain quantum computing i
 # Get your access token
 access_token=$(alcf-tokens get-token inference)
 
-curl -X POST "https://inference-api.alcf.anl.gov/resource_server/tara/api/v1/chat/completions" \
+curl -X POST "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
      -H "Authorization: Bearer ${access_token}" \
      -H "Content-Type: application/json" \
      -d '{
@@ -152,7 +156,7 @@ access_token = get_access_token("inference")
 
 client = OpenAI(
     api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/tara/api/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
 )
 
 response = client.chat.completions.create(
@@ -179,7 +183,7 @@ headers = {
 }
 
 response = requests.post(
-    "https://inference-api.alcf.anl.gov/resource_server/tara/api/v1/chat/completions",
+    "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions",
     headers=headers,
     json={
         "model": "mistral-large-4",
@@ -195,14 +199,41 @@ print(response.json())
 
 ### Available Clusters
 
-Four clusters are currently available, with additional systems coming soon:
+For ordinary requests, use the [federated and deployment endpoints](api.md#federated-and-deployment-endpoints). The federated base URL is `https://inference-api.alcf.anl.gov/api/federated/v1`. The gateway selects an eligible deployment for the requested model. You do not need to choose a cluster.
 
-| Cluster | Status | Framework | Base URL | Supported Endpoints |
-| ------- | ------ | --------- | -------- | ------------------- |
-| **[NVIDIA A100 (Sophia)](../../sophia/getting-started.md)** | Active | vLLM | `/resource_server/sophia/vllm/v1` | `/chat/completions`<br>`/responses`<br>`/messages`<br>`/completions`<br>`/embeddings`<br>`/batches` |
-| **[SambaNova SN40L (Metis)](../../ai-testbed/sn40l_inference/index.md)** | Active | DirectAPI | `/resource_server/metis/api/v1` | `/chat/completions`<br>`/responses` |
-| **[NVIDIA B200 (Minerva)](https://www.alcf.anl.gov/minerva)** | Active | DirectAPI | `/resource_server/minerva/api/v1` | `/chat/completions`<br>`/responses`<br>`/messages`<br>`/completions` |
-| **[NVIDIA GH200 (Tara)](https://www.alcf.anl.gov/tara)** | Active | DirectAPI | `/resource_server/tara/api/v1` | `/chat/completions`<br>`/responses`<br>`/messages` |
+| Cluster | Status |
+| ------- | ------ |
+| **[NVIDIA A100 (Sophia)](../../sophia/getting-started.md)** | Active |
+| **[SambaNova SN40L (Metis)](../../ai-testbed/sn40l_inference/index.md)** | Active |
+| **[NVIDIA B200 (Minerva)](https://www.alcf.anl.gov/minerva)** | Active |
+| **[NVIDIA GH200 (Tara)](https://www.alcf.anl.gov/tara)** | Active |
+
+Discover the models you can access, their deployments, and cluster health with the catalog:
+
+```bash
+alcf-ai models ls
+alcf-ai models get <model>
+alcf-ai deployments ls
+alcf-ai clusters ls
+```
+
+To pin a request to one deployment, use its full deployment name for the URL slug and its logical `model_name` for the JSON `model` field. Copy the full name from `alcf-ai deployments ls`, then replace each `/` with `~` to form the deployment slug. For example, choose a deployment that supports Chat Completions and paste its full name when prompted. The `get` command reports its logical model name:
+
+```bash
+read -r -p "Deployment name: " deployment
+alcf-ai deployments get "${deployment}"
+base_url="https://inference-api.alcf.anl.gov/api/deployments/${deployment//\//\~}/v1"
+
+curl --fail-with-body "${base_url}/chat/completions" \
+    -H "Authorization: Bearer $(alcf-tokens get-token inference)" \
+    -H "Content-Type: application/json" \
+    -d '{
+            "model": "<model>",
+            "messages": [{"role": "user", "content": "Hello!"}]
+        }'
+```
+
+Replace `<model>` with the model name shown by `alcf-ai deployments get`. The deployment suffix and model name can be different, so do not copy the suffix into `<model>`. For example, `tara/mistral-5-nano-preview` is the deployment name, and `nemochonk-nano` is the model name.
 
 
 ## Important Notes
@@ -211,9 +242,8 @@ Four clusters are currently available, with additional systems coming soon:
 
 ## Troubleshooting
 
-- **Connection Timeout:** The model you are requesting may be queued as the cluster has too many pending jobs. You can check model status by querying the `/jobs` endpoint. See [Querying Endpoint Status](api.md#querying-endpoint-status) for an example.
+- **Model Unavailable or Connection Timeout:** The model may be starting or all its deployments may be busy. Check its deployment states with `alcf-ai models get <model>` or `alcf-ai deployments ls`. The catalog exposes pilot deployment states at `/api/catalog/v1/deployments/pilot` and static deployment health at `/api/catalog/v1/deployments/static`. `alcf-ai` waits through cold starts and retries automatically by default.
 - **Permission Denied:** Your token may have expired. Logout from Globus at [app.globus.org/logout](https://app.globus.org/logout) and re-authenticate. With `alcf-tokens`/`alcf-ai`, re-run `alcf-tokens login inference` (or `alcf-tokens login` to authorize all services). With the `inference_auth_token.py` helper, re-run `python inference_auth_token.py authenticate --force`.
-- **Batch Permission Error:** Ensure your input/output paths are in a readable location like `/eagle/argonne_tpc`. It is currently internal only to ALCF and will be made public in the future.
 - **IdentityMismatchError: Detected a change in identity:** This happens when trying to get an access token using a Globus identity that is not linked to the one you previously used to generate your access tokens. Delete the cached tokens file and restart the authentication process. The file depends on which client you use: the `inference_auth_token.py` helper stores tokens at `~/.globus/app/58fdd3bc-e1c3-4ce5-80ea-8d6b87cfb944/inference_app/tokens.json`, while `alcf-tokens` and `alcf-ai` store them at `~/.globus/app/7f3e61f5-e0de-4e8f-9150-0a62c65dda63/alcf_tokens/tokens.json` (or run `alcf-tokens clear-tokens`).
 - **Too Many Requests (429):** You have exceeded the per-second request limit or a tokens-per-minute limit. Wait for the window to reset, then retry with smaller requests. See [Rate Limits](api.md#rate-limits).
 

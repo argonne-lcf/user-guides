@@ -117,68 +117,73 @@ If this is your first time using `alcf-ai`, run `alcf-tokens login inference` fi
 
 ## Model Serving Configuration
 
-When available, model serving configuration details can be viewed for each cluster.
+The authenticated catalog lists logical models, their deployments, and cluster health. Model records include capabilities and the usage limits that apply to your identity. Pilot and static deployment records report serving state.
 
 ```bash linenums="1"
 #!/bin/bash
 
-# Get your access token
 access_token=$(alcf-tokens get-token inference)
 
-# Check serving configuration for all Sophia models
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/sophia/models" \
+# Models, capabilities, and caller-specific usage limits
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/models" \
     -H "Authorization: Bearer ${access_token}"
 
-# Check serving configuration for a specific model (e.g., openai/gpt-oss-120b)
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/sophia/models?model_id=openai/gpt-oss-120b" \
+# Gateway-managed and externally managed deployments
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/pilot" \
+    -H "Authorization: Bearer ${access_token}"
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/static" \
     -H "Authorization: Bearer ${access_token}"
 
-# Check serving configuration for another cluster (e.g., Tara)
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/tara/models" \
-    -H "Authorization: Bearer ${access_token}"
-
-# Check serving configuration for Minerva
-curl --fail-with-body "https://inference-api.alcf.anl.gov/resource_server/minerva/models" \
+# Cluster health and maintenance notices
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/clusters" \
     -H "Authorization: Bearer ${access_token}"
 ```
 
+Use `alcf-ai` commands to discover capabilities and deployment status without parsing the catalog JSON:
+
+```bash
+alcf-ai models ls
+alcf-ai models ls --endpoint responses
+alcf-ai models get openai/gpt-oss-120b
+alcf-ai deployments ls --model openai/gpt-oss-120b
+alcf-ai deployments get sophia/openai/gpt-oss-120b
+alcf-ai clusters ls
+```
+
+Every listing command accepts `--json` to print raw catalog records.
+
 ### Model Capabilities
 
-Each model includes a versioned `capabilities` object describing what the deployment supports. The current schema is version 1:
+Each V2 `/api/catalog/v1/models` record exposes endpoints and context limits at the top level, with optional descriptive metadata in a nested `capabilities` object:
 
 | Field | Description |
 | ----- | ----------- |
-| `schema_version` | Version of the capability object. |
-| `api_protocols` | API protocols the model accepts. |
-| `context_window_tokens` | Maximum context window, in tokens. |
-| `input_modalities` | Accepted input types. |
-| `streaming` | Whether streaming responses are supported. |
-| `reasoning.supported` | Whether the model supports reasoning. |
-| `reasoning.effort_levels` | Accepted reasoning effort values. |
-| `reasoning.default_effort` | Effort applied when a request omits one. |
-| `reasoning.separate_output` | Whether reasoning is returned separately from final content; the field or block type depends on the API protocol. |
-| `tool_calling.supported` | Whether the model supports tool calling. |
+| `supported_endpoints` | Gateway route suffixes the model accepts. |
+| `max_model_len` | Maximum context window for an LLM, in tokens. `null` means no limit is published. |
+| `capabilities.attribution` | Model attribution text, when provided. |
+| `capabilities.input_modalities` | Accepted input types: `text`, `image`, `video`, or `audio`. |
+| `capabilities.streaming` | Whether streaming responses are supported. |
+| `capabilities.reasoning.supported` | Whether the model supports reasoning. |
+| `capabilities.reasoning.effort_levels` | Accepted reasoning effort values. |
+| `capabilities.reasoning.default_effort` | Effort applied when a request omits one. |
+| `capabilities.reasoning.separate_output` | Whether reasoning is returned separately from final content. The field or block type depends on the API protocol. |
+| `capabilities.tool_calling.supported` | Whether the model supports tool calling. |
 
-Optional fields are omitted when they do not apply, so clients should fall back to conservative defaults. Models served by vLLM also report `max_model_len`, `max_num_seqs`, `tool_call_parser`, and `enable_auto_tool_choice` alongside `capabilities`.
+Context limits include input and generated output. Leave room for reasoning and the final answer. Accepted reasoning efforts are model-specific, not a universal set. Treat omitted optional capabilities as unknown rather than assuming support. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [agent configuration](agents.md) for how clients use these capabilities.
 
-Context limits include input and generated output; leave room for reasoning and the final answer. Accepted reasoning efforts are model-specific, not a universal set. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [agent configuration](agents.md) for how clients use these capabilities.
+#### Endpoint Values
 
-#### Possible Values
+Use route-form names exactly as they appear in `supported_endpoints` when filtering by endpoint:
 
-| Field | Values |
-| ----- | ------ |
-| `schema_version` | `1` |
-| `api_protocols` | `chat_completions`, `responses`, `messages` |
-| `context_window_tokens` | Any positive integer |
-| `input_modalities` | `text`, `image`, `video` |
-| `streaming` | `true`, `false` |
-| `reasoning.supported` | `true`, `false` |
-| `reasoning.effort_levels` | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` |
-| `reasoning.default_effort` | One of the model's `reasoning.effort_levels` |
-| `reasoning.separate_output` | `true`, `false` |
-| `tool_calling.supported` | `true`, `false` |
+| Model type | Current endpoint values |
+| ---------- | ----------------------- |
+| Chat and reasoning models | `chat/completions`, `responses`, `messages` |
+| Embedding and genomics embedding models | `embeddings` |
+| SAM 3 segmentation | `promptable-segmentation` |
+| DINOv3 segmentation | `segmentation` |
+| Triton models | `triton-rpc` |
 
-`alcf-ai ls-models <cluster>` returns the same objects and uses them to configure agent harnesses. See [alcf-ai CLI and SDK](alcf-ai.md).
+`alcf-ai models get <model>` displays the model's limits, capabilities, and deployments. `alcf-ai models ls --endpoint <endpoint>` filters the catalog to models supporting the selected endpoint. The same V2 catalog fields supply context limits and capabilities when `alcf-ai agent configure` configures an agent harness. See [alcf-ai CLI and SDK](alcf-ai.md).
 
 /// note | Want to add a model?
 To request a new model, please contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint%20Model%20Request).

@@ -1,64 +1,94 @@
 ---
-description: Call ALCF inference APIs for chat, Responses, Messages, streaming, reasoning, and image input.
+description: Call ALCF inference APIs for chat, Responses, Messages, streaming, reasoning, embeddings, and images.
 ---
 
 # API Usage Examples
 
-## Interactive API Reference
+## Federated and Deployment Endpoints
 
-The service publishes the schema for its own API, which is the authoritative reference for request and response fields:
+The gateway provides federated inference, deployment-pinned inference, and catalog APIs. Federated inference separates model selection from cluster selection: the gateway chooses among every deployment of the model named in the request. Use a deployment-pinned route only when the request must run on a specific deployment.
 
-- **Swagger UI:** [https://inference-api.alcf.anl.gov/resource_server/docs](https://inference-api.alcf.anl.gov/resource_server/docs)
-- **OpenAPI schema:** [https://inference-api.alcf.anl.gov/resource_server/openapi.json](https://inference-api.alcf.anl.gov/resource_server/openapi.json)
+| Purpose | Base URL or prefix |
+| --- | --- |
+| Federated inference (recommended) | `https://inference-api.alcf.anl.gov/api/federated/v1` |
+| Inference pinned to one deployment | `https://inference-api.alcf.anl.gov/api/deployments/` |
+| Model and deployment catalog | `https://inference-api.alcf.anl.gov/api/catalog/v1` |
+| Public service health | `https://inference-api.alcf.anl.gov/api/health` |
 
-Both are publicly readable. Most endpoints shown here require a bearer token. The public status endpoints, `/resource_server/health` and `/resource_server/status`, do not. Because the schema is generated from the running service, it also lists a few endpoints that are internal to the service and not intended for direct use.
+The catalog also provides `deployments/pilot`, `deployments/static`, `clusters`, and `access-groups`. Identity and staging use `/api/whoami` and `/api/data/v1/staging`, respectively.
+
+Unlike the catalog and inference APIs, `/api/health` is public and requires no authentication. It returns `200` with `{"status":"ok"}`. A degraded gateway returns `503` with `{"status":"degraded","detail":"..."}` describing the problem.
+
+Federated inference supports `/models`, `/chat/completions`, `/responses`, `/messages`, and `/embeddings`, plus task-model routes such as `/promptable-segmentation`. Each model supports only its published subset. See [Available Models](models.md) and [Model Capabilities](models.md#model-capabilities).
+
+The following example discovers catalog models and submits a federated request. Because `nemochonk-nano` has Minerva and Tara deployments, the gateway selects an eligible deployment without requiring a cluster-specific URL:
+
+```bash
+access_token=$(alcf-tokens get-token inference)
+
+# Discover models and their capabilities
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/models" \
+    -H "Authorization: Bearer ${access_token}"
+
+# Let the gateway choose a deployment
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
+    -H "Authorization: Bearer ${access_token}" \
+    -H "Content-Type: application/json" \
+    -d '{
+            "model": "nemochonk-nano",
+            "messages": [{"role": "user", "content": "Explain quantum computing in simple terms."}]
+        }'
+```
+
+To pin a request, replace each `/` in the deployment name with `~` in the URL. For example, deployment `minerva/nemochonk-nano` uses this base URL:
+
+```text
+https://inference-api.alcf.anl.gov/api/deployments/minerva~nemochonk-nano/v1
+```
+
+OpenAI-compatible SDKs use the inference base URLs exactly as shown above. The Anthropic SDK appends `/v1/messages` itself, so its federated `base_url` is `https://inference-api.alcf.anl.gov/api/federated`, without the trailing `/v1`.
 
 ## Querying Endpoint Status
 
 /// details | Querying Endpoint Status
 
-You can check the status of models on the cluster and list all available endpoints programmatically.
+The authenticated catalog reports the models you can use, the state of their pilot and static deployments, and cluster health. Model details include capabilities and your usage limits.
 
-//// tab | Check Job/Model Status
-This endpoint provides information about what is currently live or queued.
-```bash linenums="1"
-#!/bin/bash
+//// tab | alcf-ai CLI
 
-# Get your access token
-access_token=$(alcf-tokens get-token inference)
-
-# Check Sophia cluster status
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/sophia/jobs" \
- -H "Authorization: Bearer ${access_token}"
-
-# Check Metis cluster status
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/metis/jobs" \
- -H "Authorization: Bearer ${access_token}"
-
-# Check Minerva cluster status
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/minerva/jobs" \
- -H "Authorization: Bearer ${access_token}"
-
-# Check Tara cluster status
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/tara/jobs" \
- -H "Authorization: Bearer ${access_token}"
+```bash
+alcf-ai models ls
+alcf-ai models get nemochonk-nano
+alcf-ai deployments ls
+alcf-ai deployments get sophia/openai/gpt-oss-120b
+alcf-ai clusters ls
 ```
 
-///// tip | Switching Between Clusters
-Replace `/sophia/` with `/metis/`, `/minerva/`, or `/tara/` in the URL.
-/////
+Every listing command accepts `--json` to print the raw catalog records.
 ////
 
-//// tab | List All Available Endpoints
-This provides a list of all available endpoints.
+//// tab | cURL
+
 ```bash linenums="1"
 #!/bin/bash
 
-# Get your access token
 access_token=$(alcf-tokens get-token inference)
 
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/list-endpoints" \
- -H "Authorization: Bearer ${access_token}"
+# Models, including capabilities and your usage limits
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/models" \
+    -H "Authorization: Bearer ${access_token}"
+
+# Gateway-managed deployments and detailed replica counts for one deployment
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/pilot" \
+    -H "Authorization: Bearer ${access_token}"
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/pilot/sophia/openai/gpt-oss-120b" \
+    -H "Authorization: Bearer ${access_token}"
+
+# Externally managed deployments and cluster health
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/static" \
+    -H "Authorization: Bearer ${access_token}"
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/clusters" \
+    -H "Authorization: Bearer ${access_token}"
 ```
 ////
 ///
@@ -67,7 +97,7 @@ curl -X GET "https://inference-api.alcf.anl.gov/resource_server/list-endpoints" 
 
 /// details | Chat Completions
 
-This endpoint is used for conversational AI.
+Chat Completions provides conversational inference through an OpenAI-compatible API. These examples use federation to select any eligible deployment of `openai/gpt-oss-120b`.
 
 //// tab | cURL
 
@@ -75,50 +105,15 @@ This endpoint is used for conversational AI.
 #!/bin/bash
 access_token=$(alcf-tokens get-token inference)
 
-# Sophia cluster example
-curl -X POST "https://inference-api.alcf.anl.gov/resource_server/sophia/vllm/v1/chat/completions" \
-     -H "Authorization: Bearer ${access_token}" \
-     -H "Content-Type: application/json" \
-     -d '{
-            "model": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+curl --fail-with-body "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
+    -H "Authorization: Bearer ${access_token}" \
+    -H "Content-Type: application/json" \
+    -d '{
+            "model": "openai/gpt-oss-120b",
             "temperature": 0.2,
             "max_tokens": 150,
-            "messages":[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-         }'
-
-# Metis cluster example
-curl -X POST "https://inference-api.alcf.anl.gov/resource_server/metis/api/v1/chat/completions" \
-     -H "Authorization: Bearer ${access_token}" \
-     -H "Content-Type: application/json" \
-     -d '{
-            "model": "gpt-oss-120b",
-            "temperature": 0.2,
-            "max_tokens": 150,
-            "messages":[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-         }'
-
-# Minerva cluster example
-curl -X POST "https://inference-api.alcf.anl.gov/resource_server/minerva/api/v1/chat/completions" \
-     -H "Authorization: Bearer ${access_token}" \
-     -H "Content-Type: application/json" \
-     -d '{
-            "model": "mistral-large-4-nvfp4",
-            "reasoning_effort": "low",
-            "temperature": 1.0,
-            "max_tokens": 1024,
-            "messages":[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-         }'
-
-# Tara cluster example
-curl -X POST "https://inference-api.alcf.anl.gov/resource_server/tara/api/v1/chat/completions" \
-     -H "Authorization: Bearer ${access_token}" \
-     -H "Content-Type: application/json" \
-     -d '{
-            "model": "openai/gpt-oss-20b",
-            "temperature": 0.2,
-            "max_tokens": 150,
-            "messages":[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-         }'
+            "messages": [{"role": "user", "content": "What are the symptoms of diabetes?"}]
+        }'
 ```
 ////
 
@@ -129,80 +124,33 @@ from openai import OpenAI
 from alcf_tokens.auth import get_access_token
 
 access_token = get_access_token("inference")
-
-# Sophia cluster
 client = OpenAI(
     api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/sophia/vllm/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
 )
 
 response = client.chat.completions.create(
-    model="meta-llama/Meta-Llama-3.1-8B-Instruct",
-    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-)
-print(response.choices[0].message.content)
-
-# Metis cluster
-client_metis = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/metis/api/v1"
-)
-
-response = client_metis.chat.completions.create(
-    model="gpt-oss-120b",
-    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-)
-print(response.choices[0].message.content)
-
-# Minerva cluster
-client_minerva = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/minerva/api/v1"
-)
-
-response = client_minerva.chat.completions.create(
-    model="mistral-large-4-nvfp4",
-    reasoning_effort="low",
-    max_tokens=1024,
-    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}]
-)
-print(response.choices[0].message.content)
-
-# Tara cluster
-client_tara = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/tara/api/v1"
-)
-
-response = client_tara.chat.completions.create(
-    model="openai/gpt-oss-20b",
+    model="openai/gpt-oss-120b",
     messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}]
 )
 print(response.choices[0].message.content)
 ```
 ////
 
-//// tip | Switching Between Clusters
-To target a different cluster, simply replace the cluster/framework portion of the URL:
-
-- **Sophia**: `/resource_server/sophia/vllm/v1`
-- **Metis**: `/resource_server/metis/api/v1`
-- **Minerva**: `/resource_server/minerva/api/v1`
-- **Tara**: `/resource_server/tara/api/v1`
-////
+To require a specific cluster, use the appropriate deployment from `alcf-ai deployments ls --model openai/gpt-oss-120b` and change the base URL as described under [Federated and Deployment Endpoints](#federated-and-deployment-endpoints).
 ///
 
 ## Reasoning and API Protocols
 
-For Direct API models advertising all three protocols, use the appropriate native endpoint and request fields. Examples below use `low`; check the model's published [capabilities](models.md#model-capabilities) for accepted efforts and the default. Controls are model/backend-specific, so do not copy one protocol's payload unchanged to another.
+For models advertising all three protocols, use the appropriate native federated endpoint and request fields. `openai/gpt-oss-120b` supports all three protocols and accepts the `low` effort used below. Check each model's published [capabilities](models.md#model-capabilities) for its accepted efforts and default. Controls are model- and backend-specific, so do not copy one protocol's payload unchanged to another.
 
-| Protocol | Minerva endpoint suffix | Effort request fields | Separate reasoning and final output |
+| Protocol | Federated endpoint suffix | Effort request fields | Separate reasoning and final output |
 | --- | --- | --- | --- |
-| Chat Completions | `/minerva/api/v1/chat/completions` | `"reasoning_effort": "low"` | Reasoning alongside `choices[0].message.content`; streaming uses reasoning and content deltas. |
-| Responses | `/minerva/api/v1/responses` | `"reasoning": {"effort": "low"}` | Reasoning items and message items in `output`; final text blocks have type `output_text`. |
-| Messages | `/minerva/api/v1/messages` | `"thinking": {"type": "adaptive"}, "output_config": {"effort": "low"}` | `thinking` and `text` blocks in `content`. |
+| Chat Completions | `/chat/completions` | `"reasoning_effort": "low"` | Reasoning appears alongside `choices[0].message.content`. Streaming uses reasoning and content deltas. |
+| Responses | `/responses` | `"reasoning": {"effort": "low"}` | Reasoning items and message items appear in `output`. Final text blocks have type `output_text`. |
+| Messages | `/messages` | `"thinking": {"type": "adaptive"}, "output_config": {"effort": "low"}` | `thinking` and `text` blocks in `content`. |
 
-When `reasoning.separate_output` is true, read final content separately from reasoning. The output-token budget includes reasoning; a very small budget can end before any final text appears. Responses uses `input` and `max_output_tokens`, rather than Chat Completions' `messages` and `max_tokens`. Messages requires `max_tokens` and uses its own message and tool schemas.
+When `reasoning.separate_output` is true, read final content separately from reasoning. The output-token budget includes reasoning. A very small budget can end before any final text appears. Responses uses `input` and `max_output_tokens`, rather than Chat Completions' `messages` and `max_tokens`. Messages requires `max_tokens` and uses its own message and tool schemas.
 
 Add `"stream": true` to request server-sent events when streaming is advertised, and use `curl --no-buffer` when inspecting them. Consume the protocol's completion event rather than stopping after the first text or reasoning chunk. For tool calling, use each API's native tool schema and return tool results using that same protocol. Model tool calling does not imply support for provider-specific built-in tools such as web search.
 
@@ -210,7 +158,7 @@ Add `"stream": true` to request server-sent events when streaming is advertised,
 
 /// details | Vision Language Models
 
-Use this endpoint to analyze images with text prompts.
+Use Chat Completions with a model whose catalog capabilities include image input. This example uses `mistral-large-4-nvfp4` through federation.
 
 //// tab | Python (OpenAI SDK)
 
@@ -222,7 +170,7 @@ from alcf_tokens.auth import get_access_token
 access_token = get_access_token("inference")
 client = OpenAI(
     api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/sophia/vllm/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
 )
 
 def encode_image(image_path):
@@ -233,7 +181,7 @@ image_path = "scientific_diagram.png" # Replace with your image
 base64_image = encode_image(image_path)
 
 response = client.chat.completions.create(
-    model="meta-llama/Llama-3.2-90B-Vision-Instruct",
+    model="mistral-large-4-nvfp4",
     messages=[
         {
             "role": "user",
@@ -254,7 +202,7 @@ print(response.choices[0].message.content)
 
 /// details | Embeddings
 
-This endpoint generates vector embeddings from text, currently supported by the `vLLM` framework.
+This endpoint generates vector embeddings from text. Choose a model whose catalog entry lists `embeddings`.
 
 //// tab | Python (OpenAI SDK)
 
@@ -265,7 +213,7 @@ from alcf_tokens.auth import get_access_token
 access_token = get_access_token("inference")
 client = OpenAI(
     api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/resource_server/sophia/vllm/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
 )
 
 response = client.embeddings.create(
@@ -280,73 +228,43 @@ print(response.data[0].embedding)
 
 ## Rate Limits
 
-The service enforces two global request limits. Exceeding either of them returns `429 Too Many Requests`.
+FIRST applies per-model usage limits to each caller for token rate, request rate, and concurrent requests. The catalog returns the limits that apply to your identity:
 
-| Limit | Value |
-| ----- | ----- |
-| Requests per second (per IP address) | 50 req/s |
-| Requests per second (per caller) | 20 req/s |
-
-The per-IP limit applies before the per-caller one, and each returns its own body:
-
-```json
-{
-  "error": "Rate limit exceeded",
-  "message": "Too many requests from your IP address. Please try again later.",
-  "retry_after": "1 second"
-}
+```bash
+alcf-ai models get <model>
 ```
 
-```json
-{
-  "detail": "Too many requests."
-}
+Temporary token-rate, request-rate, and concurrency rejections return `429 Too Many Requests`, normally with a `Retry-After` header. By contrast, a request whose estimated tokens exceed the per-request burst allowance returns `400` with error code `request_too_large` and no `Retry-After` header. Waiting cannot make that unchanged request admissible. A separate site-wide request-rate limit applies per IP address. If a `429` reports too many requests from your address, slow down your requests.
+
+## On-Demand Starts and 503 Responses
+
+Models running in HPC jobs can start on demand. A cold start or fully busy model returns `503 Service Unavailable` with `Retry-After`. During a cold start, the error can include an optional startup estimate in `error.info.startup_eta_sec`. Stock OpenAI and Anthropic SDKs honor `Retry-After` automatically.
+
+The `alcf-ai` CLI displays a countdown and retries when the response carries cold-start information. It does not wait through a fully busy response without that information. Use `alcf-ai chat --no-wait` to disable cold-start retries. A `503` without `Retry-After` or with a `startup_blocked` reason will not improve on an immediate retry. Use `alcf-ai models warmup <model>` to request a cold start and wait for it explicitly.
+
+```bash
+alcf-ai models warmup <model>
 ```
 
-A request that exceeds a limit is rejected with `429` and a `Retry-After` header giving the number of seconds to wait.
+## Error Handling and Retries
 
-<!-- Per-model token limits are not currently enabled.
+| Status | Meaning | Action |
+| --- | --- | --- |
+| `400` | Invalid request, or `request_too_large` above the per-request burst allowance | Correct or reduce the request. For `request_too_large`, reduce prompt or maximum output tokens. Do not retry the unchanged request. |
+| `401` / `403` | Missing or expired token, or no access to the model | Refresh your login and check `alcf-ai access-groups ls`. |
+| `404` | Unknown model or deployment, or an endpoint the model does not support | Check `alcf-ai models ls` and the model's supported endpoints. |
+| `410` | The model or deployment was retired | Check `error.info` for a replacement model or base URL. |
+| `413` | Request body exceeds 20 MB | Use data staging instead of sending large inputs inline. |
+| `429` | Metered rate or concurrency limit, including the site-wide per-IP limit | Honor `Retry-After` when present. Slow down or reduce concurrency. |
+| `500` | Gateway error | Report it with `error.error_id` from the response. |
+| `502` | Every attempted backend failed | Retry later. Report persistent failures. |
+| `503` | Cold start, busy capacity, maintenance, blocked startup, or degraded service health | Follow the [503 guidance](#on-demand-starts-and-503-responses). `alcf-ai clusters ls` reports cluster maintenance. |
+| `504` | Every attempted backend timed out | Retry later. Report persistent failures. |
 
-Each model additionally applies tokens-per-minute limits, per model and per user, with a burst allowance and a cap on concurrent requests per user:
+For more examples and SDK error-handling details, see the [FIRST client guide](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md).
 
-| Cluster | Model | Tokens/minute | Requests/minute | Burst tokens | Burst requests | Concurrent requests per user |
-| ------- | ----- | -------------- | --------------- | ------------ | -------------- | --------------------------- |
-| Sophia | `openai/gpt-oss-120b` | 64,000 | 120 | 128,000 | 10 | 5 |
-| Metis | `openai/gpt-oss-120b` | 64,000 | 120 | 128,000 | 10 | 5 |
-| Tara | `nemotron-3-ultra` | 262,144 | 30 | 262,144 | 2 | 1 |
-| Tara | `inkling-bf16` | 262,144 | 30 | 262,144 | 2 | 1 |
+## Migrating from FIRST V1
 
-Models with no entry in the table above have no token or request limit of their own. However, the global limits still apply. Token limits count the actual prompt and completion tokens of each response.
+FIRST V2 retains deprecated `/resource_server/...` compatibility routes so existing V1 clients can continue temporarily. New code should use the `/api` routes documented above. See the [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) for route mappings.
 
-The values in effect are available per model:
-
-```bash linenums="1"
-#!/bin/bash
-
-# Get your access token
-access_token=$(alcf-tokens get-token inference)
-
-# Check the limits published for each Sophia model
-curl -X GET "https://inference-api.alcf.anl.gov/resource_server/sophia/models" \
-    -H "Authorization: Bearer ${access_token}"
-```
-
-A model reports `rate_limit_token_per_minute` and `rate_limit_token_per_minute_per_user` when that limit is enabled. Exceeding a token limit returns the current usage alongside the error:
-
-```json
-{
-  "error": {
-    "code": "too_many_requests",
-    "message": "Tokens/minute limit exceeded",
-    "info": {
-      "global_model_usage": 100000,
-      "user_model_usage": 60000
-    }
-  }
-}
-```
-
-Wait for the one-minute window to reset before retrying, and reduce the request size if a single request exceeds the per-user limit.
--->
-
-For more examples, please see the [inference-endpoints GitHub repository](https://github.com/argonne-lcf/inference-endpoints).
+The V1 general JSONL batch service is retired and is not offered as a V2 endpoint. The [SAM3 task workflow](alcf-ai.md#sam-3) includes `submit-batch` for WebDataset image shards. It is not a general-purpose replacement for JSONL batch inference.

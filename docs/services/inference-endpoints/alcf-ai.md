@@ -1,10 +1,16 @@
+---
+description: Use the ALCF AI CLI and Python SDK for model discovery, inference, deployment selection, and segmentation data staging.
+---
+
 # alcf-ai CLI and SDK
 
-[`alcf-ai`](https://pypi.org/project/alcf-ai/) is the ALCF AI Inference Services SDK. Its command line interface supports authentication, chat, endpoint discovery, and image segmentation. It also configures and launches coding agents. The Python client (`alcf_ai.InferenceClient`) talks to the same endpoints using the same cached credentials.
+[`alcf-ai`](https://pypi.org/project/alcf-ai/) is the ALCF AI Inference Service CLI and SDK. Its command line interface supports authentication, chat, model and deployment discovery, data staging, and image segmentation. It also configures and launches coding agents. The Python client (`alcf_ai.InferenceClient`) uses the same cached credentials.
+
+The client defaults to `https://inference-api.alcf.anl.gov/api`. Its federated inference interface lets the gateway choose a deployment of the requested model. Its deployment interface pins a request to one deployment.
 
 ## Installation
 
-`alcf-ai` requires Python 3.10+ and is published on [PyPI](https://pypi.org/project/alcf-ai/). Install both CLIs with any Python package manager:
+`alcf-ai` requires Python 3.11+ and is published on [PyPI](https://pypi.org/project/alcf-ai/). Install both CLIs with any Python package manager:
 
 ```bash
 uv tool install alcf-ai          # uv: one package per command, linked into ~/.local/bin
@@ -21,11 +27,15 @@ pipx run alcf-ai version     # pipx
 uvx alcf-ai@latest version   # bypass the uv cache to force the latest version
 ```
 
+/// note | Client Help
+`alcf-ai --help` lists the available commands. For a command group's subcommands and options, use its own help, such as `alcf-ai models --help`.
+///
+
 See [Python Environments](../../dev-environment/python-environments.md) for the full comparison of package managers, and for using the [Python SDK](#python-sdk) in your own project.
 
 ## Authentication
 
-`alcf-ai` reads the tokens cached by the shared [`alcf-tokens`](https://pypi.org/project/alcf-tokens/) CLI which can be installed by ```pip install alcf-tokens```.   Use this command to login to the inference service:
+`alcf-ai` reads the tokens cached by the shared [`alcf-tokens`](https://pypi.org/project/alcf-tokens/) CLI. Log in with Globus, then verify that the gateway accepts your inference token:
 
 ```bash
 alcf-tokens login inference
@@ -35,21 +45,35 @@ alcf-tokens test-token inference
 
 # Print an access token for use with curl or another client:
 token=$(alcf-tokens get-token inference)
+
+# Show the identity the gateway sees:
+alcf-ai whoami
 ```
 
-`alcf-tokens login inference` requests the inference scopes only, so it does not ask you to authorize IRI, Globus Compute, or Globus Flows. Access tokens are refreshed automatically when they expire.
+`alcf-tokens login inference` requests the inference scopes only, so it does not ask you to authorize IRI, Globus Compute, or Globus Flows. Access tokens are refreshed automatically when they expire. The same token commands and cache are available through `alcf-ai auth`.
 
 Running `alcf-tokens login` without a service name authorizes all supported ALCF services instead. `alcf-tokens list-services` lists them (`globus-transfer`, `globus-compute`, `globus-flows`, and `iri`), and `alcf-tokens clear-tokens` removes the cached tokens.
 
 ### Authorizing ALCF Data Transfer
 
-Batch inference and the image segmentation models that stage data in or out read and write ALCF file systems on your behalf, so they need your Globus collections authorized in the *same* login with `--authorize-transfer`. The flag accepts a collection UUID or a known alias (`home`, `eagle`, `flare`). Append `:data_access` for collections that require that scope for Transfer, or `:https` for direct HTTPS reads and writes:
+SAM 3 and DINOv3 read inputs from and write results to your private staging area on the inference data-staging Globus collection. The `staging`, `sam3 submit-batch`, and `dinov3 submit` commands use HTTPS by default or Globus Transfer when you name a collection. `sam3 submit-image` uploads a local file over HTTPS or accepts the absolute cluster path or `file://` URI of an image already in your staging area. Use `staging` commands to bring collection-hosted input into that area first.
+
+Always authorize the staging collection for HTTPS. If you use Globus Transfer, keep `inference` as the service name and authorize every source and destination collection in the **same** login:
 
 ```bash
+STAGING=96c7390b-a3e8-4dd4-a327-1af7d143283e
+MY_COLLECTION=eagle
+
+# HTTPS uploads and downloads from this machine:
+alcf-tokens login inference --authorize-transfer "$STAGING:https"
+
+# Also transfer data from an ALCF or other Globus collection:
 alcf-tokens login inference \
-    --authorize-transfer eagle \
-    --authorize-transfer 96c7390b-a3e8-4dd4-a327-1af7d143283e:https
+    --authorize-transfer "$STAGING:https" \
+    --authorize-transfer "$MY_COLLECTION"
 ```
+
+This example uses the ALCF `eagle` collection alias. Set `MY_COLLECTION` to a different alias or to your collection UUID as needed. Append `:data_access` to collections that require that scope for Transfer, which includes most institutional collections. The ALCF aliases `home`, `eagle`, and `flare` already include it. Repeat `--authorize-transfer` for every collection you use.
 
 /// warning | Collection access requires an ALCF account
 Globus maps these transfers to your ALCF account, so an active ALCF account must be linked to your Globus identity. Globus prompts you to link it, or to re-authenticate if you have not recently, when you consent to the transfer scopes.
@@ -59,25 +83,22 @@ Globus maps these transfers to your ALCF account, so an active ALCF account must
 Re-running `alcf-tokens login` with a different set of `--authorize-transfer` collections re-consents with the wider set, so pass every collection you want authorized in the same command.
 ///
 
-/// note | alcf-ai and alcf-tokens
-`alcf-tokens` is the shared ALCF token CLI. The same commands are available as `alcf-ai auth <command>` and read the same token cache.
-///
+## Discovering Models and Deployments
 
-## Discovering Models and Endpoints
+The catalog shows only resources available to you:
 
 | Command | Description |
 | ------- | ----------- |
-| `alcf-ai ls-endpoints` | List all endpoints available across clusters (raw API response). |
-| `alcf-ai ls-models <cluster>` | List the models available on a cluster, with [capabilities](models.md#model-capabilities) (raw API response). |
-| `alcf-ai ls-jobs <cluster>` | List the ongoing jobs (running and queued models) for a cluster. |
+| `alcf-ai models ls` | List models with endpoints, context windows, and live state. Use `--endpoint <endpoint>` to filter by endpoint. |
+| `alcf-ai models get <model>` | Show a model's endpoints, limits, capabilities, and deployments. |
+| `alcf-ai deployments ls` | List pilot and static deployments with live state. Use `--model <model>` to filter by model. |
+| `alcf-ai deployments get <deployment>` | Show deployment details, including replica counts for pilot deployments. Pass a full deployment name from `alcf-ai deployments ls`. |
+| `alcf-ai clusters ls` | List clusters with health and maintenance notices. |
+| `alcf-ai access-groups ls` | List the access groups you qualify for. |
 
-```bash
-alcf-ai ls-endpoints
-alcf-ai ls-models sophia
-alcf-ai ls-jobs sophia
-```
+Model and deployment names include the full name shown by these commands. A deployment name identifies its cluster and model.
 
-These mirror the REST calls in [Querying Endpoint Status](api.md#querying-endpoint-status) and [Model Serving Configuration](models.md#model-serving-configuration).
+Use `--json` to print catalog records instead of a table. The catalog commands use the catalog API. See the [REST API](api.md) and [available models](models.md) for more detail.
 
 ## Chat from the Command Line
 
@@ -87,130 +108,246 @@ alcf-ai chat "How do I know Pi is irrational? Be concise."
 
 | Option | Description |
 | ------ | ----------- |
-| `-m`, `--model` | Model to use. Takes precedence over `$ALCF_AI_MODEL`. Without either, it defaults to `mistral-large-4`. |
-| `-c`, `--cluster` | Cluster serving the model. Default: `tara`. |
-| `-s`, `--system` | System prompt to apply to the input. |
-| `--stream` / `--no-stream` | Stream the response as it is generated. Default: `--no-stream`. |
+| `-m`, `--model` | Model name or alias. Takes precedence over `$ALCF_AI_MODEL`. Without either, the client selects `mistral-large-4`, or the first chat-capable catalog model if that default is unavailable. |
+| `-d`, `--deployment` | Pin the request to one deployment, such as `sophia/openai/gpt-oss-120b`. If `--model` is omitted, its model is inferred from the deployment. |
+| `--api` | Select `chat`, `responses`, or `messages`. The default is `auto`. The client chooses the first dialect supported by the model in Chat Completions, Responses, Messages order. |
+| `-s`, `--system` | System prompt or instruction to apply to the input. |
+| `--stream` / `--no-stream` | Stream the response as it is generated. Default: `--stream`. Non-streaming responses render as Markdown. |
 | `-t`, `--temp` | Sampling temperature. |
 | `-n`, `--max-tokens` | Maximum number of tokens to generate. |
 | `-i`, `--input-file` | Read additional user input from this file. |
+| `--show-reasoning` | Print reasoning or thinking output when the model provides it separately. |
+| `--json` | Print the raw response and disable streaming. |
 
 The user message is built by joining, in order: piped stdin (if any), the contents of `--input-file` (if any), and the positional prompt:
 
 ```bash
 cat report.md | alcf-ai chat \
-    --model mistral-large-4 \
-    --cluster tara \
+    --model openai/gpt-oss-120b \
+    --api responses \
     "Summarize this report in three bullets."
+
+# Omit --model when the deployment identifies the model:
+alcf-ai chat --deployment sophia/openai/gpt-oss-120b "Hello there!"
 ```
 
-/// note | Cluster Selection
-Cluster selection is independent of model selection. `--cluster` defaults to `tara`. If `$ALCF_AI_MODEL` or `--model` names a model served elsewhere, set `--cluster` to its serving cluster. See [Available Models](models.md).
-///
+### Embeddings from the Command Line
+
+`alcf-ai embed` accepts one or more texts and prints the OpenAI-format embeddings response as JSON. Use `--deployment`/`-d` to pin a specific deployment. When `--model` is omitted, the deployment identifies the embedding model:
+
+```bash
+alcf-ai embed --model mistralai/Mistral-7B-Instruct-v0.3-embed \
+    "first text" "second text"
+
+alcf-ai embed --deployment sophia/mistralai/Mistral-7B-Instruct-v0.3-embed \
+    "text for this deployment"
+```
+
+### Cold Starts and Troubleshooting
+
+Models that run in HPC jobs can start on demand. Chat waits through a cold start by default and displays an estimated startup time when one is available. Use `--no-wait` to fail fast, `--timeout` to change the maximum wait, or `alcf-ai models warmup <model>` to start a model explicitly.
+
+| Symptom | What to check |
+| ------- | ------------- |
+| `401` or `403` | Run `alcf-tokens test-token inference` and log in again if needed. Check your visible groups with `alcf-ai access-groups ls`. |
+| `404` for a model or deployment | Check the full name and your access with `alcf-ai models ls` or `alcf-ai deployments ls`. |
+| `400` with `request_too_large` | Reduce the prompt size or maximum output tokens to fit the model's per-request limit. |
+| `429` with `Retry-After` | Wait for the specified delay. Check your per-model limits with `alcf-ai models get <model>`. |
+| `503` during startup | Wait for the cold start, or use `alcf-ai models warmup <model>`. |
+| `503` with a maintenance message | Run `alcf-ai clusters ls`. Federated requests can still use healthy deployments on other clusters. |
+
+See the [REST API](api.md) for the complete response-code table and guidance on bounded SDK retries.
+
+## Data Staging
+
+Task models read only from your staging area. The `sam3` and `dinov3` commands stage inputs and retrieve results automatically. Use the standalone staging commands to inspect the staging area or to prepare inputs for the Python SDK:
+
+```bash
+alcf-ai staging info
+alcf-ai staging upload hello.txt
+alcf-ai staging upload -r images inputs/images
+alcf-ai staging ls inputs
+alcf-ai staging download hello.txt hello-copy.txt
+```
+
+Paths within the staging area are relative to it. Directories require `--recursive` or `-r`. The local examples use HTTPS and need no Globus software on your machine. For large or many-file datasets, use Globus Transfer instead:
+
+```bash
+alcf-ai staging upload -r /data/images inputs/images \
+    --from-collection-id "$MY_COLLECTION"
+alcf-ai staging download -r inputs/images /data/images-copy \
+    --to-collection-id "$MY_COLLECTION"
+```
+
+With a collection, paths are interpreted as that collection sees them. `--to-collection-id` defaults to the input collection on the task-model commands, and otherwise results download over HTTPS beside the input.
 
 ## Image Segmentation
 
-`alcf-ai` drives the SAM 3 and DINOv3 image segmentation services on Sophia.
+`alcf-ai` supports the SAM 3 and DINOv3 task models through their catalog names and native endpoints.
 
 ### SAM 3
 
-Segment a single image by passing an image URI (or a local path) and a text prompt, optionally rendering a preview PNG of the results:
+Download an image, then segment the local file with a text prompt. The CLI uploads the file over HTTPS and returns the segmentation result directly:
 
 ```bash
-alcf-ai sam3 submit-image \
+curl --fail-with-body \
     https://raw.githubusercontent.com/masalim2/sam3-service/refs/heads/main/examples/images/groceries.jpg \
-    "Baguette" \
-    --save-preview ~/test-baguettes.png
+    --output groceries.jpg
+alcf-ai sam3 submit-image groceries.jpg "Baguette" \
+    --output result.json \
+    --save-labelmap labels.npy
 ```
 
-For high-throughput workloads, bundle images and prompts into [WebDataset](https://github.com/webdataset/webdataset) tar archives and submit them for batch inference:
+To segment an image that is already in your staging area, run:
 
 ```bash
-# Bundle the .tiff images in a directory with three prompts, 100 images per tar:
-alcf-ai sam3 create-webdataset \
+alcf-ai staging info
+alcf-ai sam3 submit-image <path> "Baguette" \
+    --output result.json
+```
+
+Replace `<path>` with the image's absolute cluster path or equivalent `file://` URI, not a staging-relative path. `alcf-ai staging info` prints the cluster path for your staging area. Append the image's staging-relative name to that path to construct its full path.
+
+For high-throughput workloads, bundle images and prompts into [WebDataset](https://github.com/webdataset/webdataset) tar archives. The FIRST repository provides [`sam3_create_webdataset.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_create_webdataset.py) and [`sam3_preview.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_preview.py) helper scripts. From a FIRST source checkout, install `numpy`, `pillow`, and `tifffile` with your package manager in a Python 3.12+ environment, then run:
+
+```bash
+# Bundle .tiff images with three prompts, 100 images per tar:
+python scripts/sam3_create_webdataset.py \
     /path/to/tiff-stack \
     .tiff \
     "Phloem Fibers" "Hydrated Xylem vessels" "Air-based Pith cells" \
     --output-dir test-wds --shard-size 100 --num-workers 4
 
-# Submit a shard for inference:
+# These SYNAPS-I images use the SYNAPS-I fine-tuned model.
+# The results tar downloads beside the input shard:
 alcf-ai sam3 submit-batch test-wds/shard-00000.tar \
-    --from-collection-id "$SOURCE_COLLECTION"
-
-# Preview the results against the input shard:
-alcf-ai sam3 preview-batch-results \
-    test-wds/shard-00000.tar \
-    test-wds/shard-00000.results.tar
+    --model sam3-synaps-i
 ```
 
-/// note | Data staging
-`--from-collection-id` stages the dataset in with Globus Transfer and requires that collection to be authorized with `--authorize-transfer` at login (see [Authorizing ALCF Data Transfer](#authorizing-alcf-data-transfer)). `--weights-dir-override` overrides the server's default weights directory.
-///
+Shard numbering starts at `00000`. For a dataset that fits in one shard, `test-wds/shard-00000.tar` is the only tar file the script creates.
+
+`sam3 submit-batch` and `dinov3 submit` accept `--from-collection-id` and `--to-collection-id` for Globus Transfer. Stage collection-hosted images separately before `sam3 submit-image`, which has no collection options. Use `alcf-ai models ls --endpoint promptable-segmentation` to list available SAM 3 models and fine-tunes.
 
 ### DINOv3
 
-DINOv3 segments a whole folder at once: the GPU dataloader batches over every image in the folder, and a results folder (semantic masks, plus color overlays with `--save-overlay`) is written back. One folder is the unit of parallelism, so shard a large dataset into subfolders and submit the shards concurrently for higher throughput.
-
-Folder transfers use Globus Transfer (the HTTPS path handles only single files), so `--origin-collection-id` is required:
+DINOv3 segments a whole folder at once. The GPU dataloader batches over every image in the folder, and the results folder contains semantic masks and, with `--save-overlay`, color overlays:
 
 ```bash
-alcf-ai dinov3 submit \
-    /path/to/image-folder \
-    --origin-collection-id "$SOURCE_COLLECTION" \
+alcf-ai dinov3 submit /path/to/image-folder \
     --output-dir ./results \
+    --save-overlay
+
+# Move a large folder with Globus Transfer instead:
+alcf-ai dinov3 submit /path/to/image-folder \
+    --from-collection-id "$MY_COLLECTION" \
     --save-overlay
 ```
 
+One folder is one inference request. Shard a large dataset into subfolders and submit them concurrently for higher throughput. Both task-model commands accept `--model` to choose another catalog entry. DINOv3 also accepts `--checkpoint` to select one of the checkpoints its server launched with, by name rather than path.
+
 ## Python SDK
 
-The same functionality is available from Python through `alcf_ai.InferenceClient`, which reuses the tokens cached by `alcf-tokens login inference` and resolves the correct URL for each cluster:
+`InferenceClient` reuses the tokens cached by `alcf-tokens`. Use `client.catalog` for discovery and `client.inference` for federated inference. `client.deployment(name)` returns the same inference interface pinned to one deployment:
 
 ```python linenums="1"
 from alcf_ai import InferenceClient
 
 client = InferenceClient()
 
-# Discover endpoints and models:
-print(client.list_endpoints()["clusters"]["tara"])
-print(client.list_models("tara"))
+# Discover models and deployments available to you:
+for model in client.catalog.models():
+    print(model.name, model.supported_endpoints, model.max_model_len)
 
-# Get an OpenAI client for a cluster:
-oai = client.clusters("tara").openai
-print(
-    oai.chat.completions.create(
-        model="mistral-large-4",
-        messages=[{"role": "user", "content": "Hello there!"}],
-    )
+pilot_deployments = client.catalog.pilot_deployments()
+static_deployments = client.catalog.static_deployments()
+clusters = client.catalog.clusters()
+
+# Let the gateway choose a deployment of the requested model:
+body = client.inference.chat_completions(
+    "openai/gpt-oss-120b",
+    [{"role": "user", "content": "Hello there!"}],
 )
+print(body)
+
+# Pin inference to one deployment. The request still names its model:
+pinned = client.deployment("sophia/openai/gpt-oss-120b")
+body = pinned.messages(
+    "openai/gpt-oss-120b",
+    [{"role": "user", "content": "Hello there!"}],
+    max_tokens=64,
+)
+print(body)
 ```
 
-The client also exposes the segmentation services (`client.sam3`, `client.dinov3`), cluster job status (`client.clusters("tara").get_jobs()`), and Globus data staging. Staged data lives in an ephemeral subdirectory of the service's guest collection, with ACLs that grant only your Globus identity read/write access:
+The federated client also provides `responses()` and `messages()`, which accept `stream=True` for server-sent events, and `embeddings()`, which is unary. `client.inference.post(endpoint, payload)` sends a non-LLM request or backend-specific fields directly. The convenience methods `client.catalog.get_model(name)`, `client.catalog.get_pilot_deployment(name)`, and `client.inference.warmup(model)` provide detailed lookups and cold-start handling.
+
+### Official OpenAI and Anthropic Clients
+
+`client.openai` targets the federated `/api/federated/v1` endpoint and refreshes its access token on every request. `client.anthropic` provides an equivalent federated Anthropic client and requires the `anthropic` package. It captures the current token when the property is accessed, so access `client.anthropic` again after the token expires to create a client with a fresh token:
+
+```python linenums="1"
+from alcf_ai import InferenceClient
+
+client = InferenceClient()
+oai = client.openai
+response = oai.chat.completions.create(
+    model="openai/gpt-oss-120b",
+    messages=[{"role": "user", "content": "Hello there!"}],
+)
+print(response)
+```
+
+### Staging and Task Models
+
+Use `client.staging.stage_in()` and `client.staging.stage_out()` to move data. `client.staging.remote_path()` converts a staging result to the cluster path expected by a task model. Without a collection ID, these methods use HTTPS. Pass `from_collection_id=` or `to_collection_id=` for Globus Transfer and `recursive=True` for directories:
 
 ```python linenums="1"
 from pathlib import Path
 
 from alcf_ai import InferenceClient
-from alcf_ai.transfer import STAGING_COLLECTION_ROOT
 
 client = InferenceClient()
-collection_id = "your-globus-collection-uuid"
-dataset = Path("/path/to/my-dataset.tar")
+staging = client.staging
 
-# Stage the dataset into your private staging area:
-stagein = client.stage_in(dataset, Path(dataset.name), from_collection_id=collection_id)
+# Upload a local WebDataset shard into your private staging area:
+stagein = staging.stage_in(Path("shard.tar"), Path("shard.tar"))
 
-# Submit SAM 3 batch inference on the staged copy:
-resp = client.sam3.submit_batch(STAGING_COLLECTION_ROOT + str(stagein.destination_path))
-result = client.sam3.poll_task_result(resp.task_id)
+# SAM 3 batch inference is synchronous, so there is no task ID to poll:
+result = client.sam3.submit_batch(staging.remote_path(stagein))
+print(result.result_path)
 
-# Copy the results back to your collection:
-client.stage_out(collection_id, Path(result.result_path).name, dataset.with_suffix(".results.tar"))
+# Download the results tar beside the local input:
+staging.stage_out(
+    Path(Path(result.result_path).name),
+    Path("shard.results.tar"),
+)
 ```
 
-## Alternate Service URL
+For a single SAM 3 image, set `stagein` to that image's staging result, then call `client.sam3.submit_image(staging.remote_path(stagein), "Baguette")`. The returned result can save its label map with `save_labelmap()`. For DINOv3, stage a folder recursively, pass its remote path to `client.dinov3.submit(..., save_overlay=True)`, and stage out the results directory recursively. Staged data lives in a private subdirectory of the service's staging collection, with access restricted to your Globus identity.
 
-The CLI and SDK default to the production base URL, `https://inference-api.alcf.anl.gov/resource_server/`. To target a different deployment, export the `inference_base_url` environment variable, pass `--base-url` to the CLI, or pass `base_url=` to `InferenceClient`:
+### Timeouts
+
+The CLI's `--timeout` limits only how long it waits through a cold start. It does not change HTTP request timeouts. `InferenceClient` uses `httpx` timeouts instead. By default, connect, write, and pool operations time out after 10 seconds, while each response read allows 900 seconds of inactivity. The read timeout is not a limit on the whole request, so a stream that continues producing data can run longer.
+
+To change these HTTP timeouts, pass an `httpx.Timeout`. For example, allow up to 1,800 seconds of inactivity per response read:
+
+```python
+import httpx
+from alcf_ai import InferenceClient
+
+client = InferenceClient(timeout=httpx.Timeout(10.0, read=1800.0))
+```
+
+## Alternate Service URLs
+
+The CLI and SDK default to the production base URL, `https://inference-api.alcf.anl.gov/api`. To target a different deployment of the service, export the `inference_base_url` environment variable, pass `--base-url` before the CLI command, or pass `base_url=` to `InferenceClient`. Include the `/api` prefix in the override:
 
 ```bash
-alcf-ai --base-url https://example.anl.gov/resource_server ls-endpoints
+alcf-ai --base-url http://localhost:8000/api models ls
+```
+
+```python
+from alcf_ai import InferenceClient
+
+client = InferenceClient(base_url="http://localhost:8000/api")
 ```
