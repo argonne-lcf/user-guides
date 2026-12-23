@@ -95,12 +95,13 @@ claude --settings ~/.claude/profiles/alcf.json
 
 Codex profiles are stored at `$CODEX_HOME/alcf.config.toml` (usually `~/.codex/alcf.config.toml`) and require Codex 0.134.0 or newer. Claude Code profiles are stored at `~/.claude/profiles/alcf.json` and loaded with Claude's `--settings` option. Unspecified settings continue to inherit from the normal configuration.
 
-Use `--profile <name>` with both `configure` and `run` to create and load another profile. Select the model with `-m` when running `agent configure`. `agent run --profile` cannot be combined with `--default-model`. Use `agent configure --no-profile` to update `$CODEX_HOME/config.toml` or `~/.claude/settings.json` directly instead. OpenCode and Pi always update their normal configuration files and do not support profiles.
+Use `--profile <name>` with both `configure` and `run` to create and load another profile. Select the model with `-m` when running `agent configure`. `agent run --profile` cannot be combined with `--default-model` or `--deployment`. Use `agent configure --no-profile` to update `$CODEX_HOME/config.toml` or `~/.claude/settings.json` directly instead. OpenCode and Pi always update their normal configuration files and do not support profiles.
 
 | Option | Description |
 | ------ | ----------- |
-| `agent configure -m`, `--model` | Repeat to limit the generated entries. The first selected model becomes the default. Without `-m`, every compatible model is included, prioritizing `$ALCF_AI_MODEL` or `mistral-large-4` when available. |
-| `agent run -m`, `--default-model` | Selects one model for a launch without `--profile`, defaulting to `$ALCF_AI_MODEL` or `mistral-large-4`. |
+| `agent configure -m`, `--model` | Repeat to limit the generated entries. The first selected model becomes the default. Without `-m`, every compatible model is included, prioritizing `$ALCF_AI_MODEL` or `nemochonk-flash` when available. |
+| `agent run -m`, `--default-model` | Selects one model for a launch without `--profile`, defaulting to `$ALCF_AI_MODEL` or `nemochonk-flash`. |
+| `agent run -d`, `--deployment` | Pins the launch to one full deployment name from `alcf-ai deployments ls`, inferring the model when `-m` is omitted. Cannot be combined with `--profile`. |
 | `--profile <name>` | Settings profile for `codex` and `claude`. Default: `alcf`. |
 | `--no-profile` | Update the base configuration instead of creating a Codex or Claude Code profile. |
 | `-y`, `--yes` | Approve all configuration file overwrites without prompting. |
@@ -135,11 +136,11 @@ Without `--model`, configuration discovers every compatible model in the federat
 | Agent | API selection | Reasoning controls |
 | --- | --- | --- |
 | OpenCode | Chat Completions | Variants from the model's published effort levels. |
-| Pi | Responses when advertised, otherwise Chat Completions | Thinking levels mapped to the model's published effort levels. |
+| Pi | Responses when advertised with Pi 0.80.7 or newer. Older versions use Chat Completions when available because their Responses requests lack a session ID the gateway can use. | Thinking levels mapped to the model's published effort levels. |
 | Codex | Responses with current Codex versions | Generated catalogs retain conservative reasoning and tool settings appropriate to the model and backend. |
 | Claude Code | Messages | Client-dependent effort controls. Requests must use the model's accepted values. |
 
-`mistral-large-4` is the default across agent configurations and one-off launches, selected through federation rather than a cluster-specific provider. Automatic configuration uses each model's published capabilities and keeps model identity separate from provider routing. Override the default by choosing a model in the harness configuration or by setting `$ALCF_AI_MODEL`. Protocol, reasoning, and tool controls remain model-specific. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [Available Models](models.md) for details.
+`nemochonk-flash` is the default across agent configurations and one-off launches, selected through federation rather than a cluster-specific provider. Automatic configuration uses each model's published capabilities and keeps model identity separate from provider routing. Override the default by choosing a model in the harness configuration or by setting `$ALCF_AI_MODEL`. Protocol, reasoning, and tool controls remain model-specific. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [Available Models](models.md) for details.
 
 ## Manual Configuration
 

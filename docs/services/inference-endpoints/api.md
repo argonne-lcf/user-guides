@@ -268,3 +268,15 @@ For more examples and SDK error-handling details, see the [FIRST client guide](h
 FIRST V2 retains deprecated `/resource_server/...` compatibility routes so existing V1 clients can continue temporarily. New code should use the `/api` routes documented above. See the [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) for route mappings.
 
 The V1 general JSONL batch service is retired and is not offered as a V2 endpoint. The [SAM3 task workflow](alcf-ai.md#sam-3) includes `submit-batch` for WebDataset image shards. It is not a general-purpose replacement for JSONL batch inference.
+
+### Upgrading from alcf-ai 0.x
+
+Run the current client's configuration command again for each agent you configured with 0.x:
+
+```bash
+uvx alcf-ai@latest agent configure <agent>
+```
+
+For OpenCode, Pi, and Codex, this replaces per-cluster `/resource_server` providers with a federated provider and carries default model selections over. Other providers and settings are preserved. For OpenCode and Pi, a legacy provider is kept with a warning if a setting names a model that is not being configured. Old per-cluster Codex profiles are listed for you to delete rather than removed automatically.
+
+The `--default-cluster` option was removed in alcf-ai 1.0. Use `agent run --deployment` with a full deployment name from `alcf-ai deployments ls` to pin one deployment, or omit it to let the gateway choose.

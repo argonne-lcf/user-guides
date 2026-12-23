@@ -28,7 +28,7 @@ uvx alcf-ai@latest version   # bypass the uv cache to force the latest version
 ```
 
 /// note | Client Help
-`alcf-ai --help` lists the available commands. For a command group's subcommands and options, use its own help, such as `alcf-ai models --help`.
+`alcf-ai --help` lists the available commands. For a command group's subcommands and options, use its own help, such as `alcf-ai models --help`. Use `alcf-ai --version` or `alcf-ai version` to print the installed version.
 ///
 
 See [Python Environments](../../dev-environment/python-environments.md) for the full comparison of package managers, and for using the [Python SDK](#python-sdk) in your own project.
@@ -89,7 +89,7 @@ The catalog shows only resources available to you:
 
 | Command | Description |
 | ------- | ----------- |
-| `alcf-ai models ls` | List models with endpoints, context windows, and live state. Use `--endpoint <endpoint>` to filter by endpoint. |
+| `alcf-ai models ls` | List models with live status and catalog details, ready models first. Use `--endpoint <endpoint>` to filter by endpoint. |
 | `alcf-ai models get <model>` | Show a model's endpoints, limits, capabilities, and deployments. |
 | `alcf-ai deployments ls` | List pilot and static deployments with live state. Use `--model <model>` to filter by model. |
 | `alcf-ai deployments get <deployment>` | Show deployment details, including replica counts for pilot deployments. Pass a full deployment name from `alcf-ai deployments ls`. |
@@ -108,7 +108,7 @@ alcf-ai chat "How do I know Pi is irrational? Be concise."
 
 | Option | Description |
 | ------ | ----------- |
-| `-m`, `--model` | Model name or alias. Takes precedence over `$ALCF_AI_MODEL`. Without either, the client selects `mistral-large-4`, or the first chat-capable catalog model if that default is unavailable. |
+| `-m`, `--model` | Model name or alias. Takes precedence over `$ALCF_AI_MODEL`. Without either, the client selects `nemochonk-flash`, or the first chat-capable catalog model if that default is unavailable. |
 | `-d`, `--deployment` | Pin the request to one deployment, such as `sophia/openai/gpt-oss-120b`. If `--model` is omitted, its model is inferred from the deployment. |
 | `--api` | Select `chat`, `responses`, or `messages`. The default is `auto`. The client chooses the first dialect supported by the model in Chat Completions, Responses, Messages order. |
 | `-s`, `--system` | System prompt or instruction to apply to the input. |
