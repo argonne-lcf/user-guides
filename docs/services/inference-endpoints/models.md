@@ -151,7 +151,7 @@ Tool calling is advertised by the API, but SambaNova's sanitization of tool call
 ///
 
 /// info | Promptable Image Segmentation Models
-The [SAM 3](https://huggingface.co/facebook/sam3) and [DINOv3](https://github.com/facebookresearch/dinov3) models are deployed on Sophia. Install the [alcf-ai](https://pypi.org/project/alcf-ai/) package for the command line and Python toolkit. See [alcf-ai CLI and SDK](alcf-ai.md) for worked examples, including batch and DINOv3 segmentation.
+The [SAM 3](https://huggingface.co/facebook/sam3) and [DINOv3](https://github.com/facebookresearch/dinov3) models are deployed on Sophia. Use them with the [`alcf-ai`](https://pypi.org/project/alcf-ai/) command line tool and Python SDK. Its README has worked examples for [SAM 3](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#segment-images-with-sam3) and [DINOv3](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#segment-images-with-dinov3), including batches of images.
 
 If this is your first time using `alcf-ai`, run `alcf-tokens login inference` first. Without a valid token, `alcf-ai` exits with an authentication error naming that command.
 ///
@@ -214,7 +214,7 @@ Use route-form names exactly as they appear in `supported_endpoints` when filter
 | DINOv3 segmentation | `segmentation` |
 | Triton models | `triton-rpc` |
 
-The same catalog fields supply context limits and capabilities when `alcf-ai agent configure` configures an agent harness. See [alcf-ai CLI and SDK](alcf-ai.md).
+The same catalog fields supply context limits and capabilities when `alcf-ai agent configure` configures an agent harness. See [Agents](agents.md#persistent-configuration).
 
 /// note | Want to add a model?
 To request a new model, please contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint%20Model%20Request).

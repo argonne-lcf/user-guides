@@ -6,7 +6,7 @@ tags:
 
 # Agents
 
-This page shows how to run AI coding agents on models from the [ALCF Inference Service](index.md) with the [`alcf-ai`](alcf-ai.md) tool. It works with Claude Code, OpenCode, Codex, Pi, and Aider.
+This page shows how to run AI coding agents on models from the [ALCF Inference Service](index.md) with the [`alcf-ai`](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md) tool. It works with Claude Code, OpenCode, Codex, Pi, and Aider.
 
 ## Quick Start
 
@@ -53,7 +53,7 @@ Use Codex 0.134.0 or newer, which supports the profiles that `agent configure` c
 
 ## Automatic Configuration w/ alcf-ai
 
-You can quick-configure most agents to use the ALCF Inference Service endpoints with `alcf-ai`. See [alcf-ai CLI and SDK](alcf-ai.md#installation) for installation and interface details. Automatic configuration handles authentication and retrieves an access token using your cached ALCF credentials.
+You can quick-configure most agents to use the ALCF Inference Service endpoints with `alcf-ai`. See the [`alcf-ai` README](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#installation) for installation and other commands. Automatic configuration handles authentication and retrieves an access token using your cached ALCF credentials.
 
 ### Run Without Changing Configuration
 

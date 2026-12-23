@@ -32,7 +32,7 @@ Models marked `ready` answer right away. Most `offline` models start when you se
 uvx alcf-ai chat "Explain quantum computing in simple terms."
 ```
 
-This uses the default model, `nemochonk-flash`. Add `-m <model>` to choose another. See [alcf-ai CLI and SDK](alcf-ai.md) for all options.
+This uses the default model, `nemochonk-flash`. Add `-m <model>` to choose another. The [`alcf-ai` README](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md) documents every command and the Python SDK.
 
 ### 4. Start a Coding Agent
 

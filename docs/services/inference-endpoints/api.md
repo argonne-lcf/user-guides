@@ -307,7 +307,7 @@ Do not rely on these retries for a model that is starting, because startup takes
 | `401` / `403` | Your token is missing or expired, or you do not have access. | Run `alcf-tokens login inference`, and check `alcf-ai access-groups ls`. |
 | `404` | No such model or deployment, or the model does not support this endpoint. | Check `alcf-ai models ls` and `alcf-ai models get <model>`. |
 | `410` | The model or deployment was retired. | Check `error.info` for a replacement model or URL. |
-| `413` | The request is over 20 MB. | Send less data in one request. For segmentation models, use [data staging](alcf-ai.md#data-staging). |
+| `413` | The request is over 20 MB. | Send less data in one request. For segmentation models, use [data staging](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#data-staging). |
 | `502` / `504` | The model failed or timed out on every attempt. | Retry later, and [stream the response](#stream-responses). |
 | `500` | An error in the service. | Contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint) with the `error.error_id` from the response. |
 
@@ -324,6 +324,6 @@ The old URLs contain `/resource_server/` and name a cluster. They still work for
 | `/resource_server/<system>/jobs` | `/api/catalog/v1/deployments/pilot` |
 | `/resource_server/list-endpoints` | `/api/catalog/v1/models` |
 
-The [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) maps every route. For the command line tool, see [Upgrading from 0.x](alcf-ai.md#upgrading-from-0x). For coding agents, see [Upgrading from alcf-ai 0.x](agents.md#upgrading-from-alcf-ai-0x).
+The [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) maps every route. For the command line tool and Python SDK, see [Upgrading from alcf-ai 0.x](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#upgrading-from-alcf-ai-0x) in the `alcf-ai` README. For coding agents, see [Agents](agents.md#upgrading-from-alcf-ai-0x).
 
-The JSONL batch service (`/batches`) is retired. Send concurrent requests to the Federated API instead, up to your limit for the model. `alcf-ai sam3 submit-batch` is a separate workflow for [SAM 3 image shards](alcf-ai.md#sam-3).
+The JSONL batch service (`/batches`) is retired. Send concurrent requests to the Federated API instead, up to your limit for the model. `alcf-ai sam3 submit-batch` is a separate workflow for [SAM 3 image shards](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#segment-images-with-sam3).
