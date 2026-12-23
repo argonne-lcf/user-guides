@@ -1,8 +1,49 @@
 ---
-description: Find ALCF inference models, supported APIs, context limits, input types, reasoning, and tool-calling capabilities.
+description: "Find ALCF inference models and check their status, your limits, context window, input types, and features."
 ---
 
 # Available Models
+
+This page shows how to look up models on the ALCF Inference Service and lists the public ones. The catalog changes often. For the current list, including models restricted to your groups, use the `alcf-ai` command.
+
+## Browse the Catalog
+
+```bash
+alcf-ai models ls
+```
+
+![Terminal listing of chat models with their status, context window, features, and clusters](images/alcf-ai-models-ls.png)
+
+| Status | Meaning |
+| ------ | ------- |
+| `ready` | Running. Requests are answered right away. |
+| `starting` | Being started. Requests get a `503`, with an estimate when one is available, until it is ready. |
+| `offline` | Not running. Most of these start when you send a request. |
+| `unavailable` | Not running, and cannot start now. |
+
+To see one model in detail, including **your own limits** and each cluster that serves it:
+
+```bash
+alcf-ai models get openai/gpt-oss-120b
+```
+
+![Model details showing limits, endpoints, context window, and three deployments](images/alcf-ai-models-get.png)
+
+"Usual startup" is how long the deployment took to start last time. Deployments marked `always on` do not need to start.
+
+```bash
+alcf-ai models ls --endpoint embeddings  # filter by endpoint
+alcf-ai models warmup <model>            # start a model and wait for it
+alcf-ai deployments ls --model <model>   # where a model runs
+alcf-ai deployments get <name>           # one deployment and its replicas
+alcf-ai clusters ls                      # health and maintenance notices
+```
+
+Add `--json` to a listing command to print the raw catalog records.
+
+## Models by Cluster
+
+You do not need to choose a cluster: name a model, and the [Federated API](api.md#how-the-federated-api-works) uses any cluster that serves it.
 
 Models are organized by cluster and marked with the following capabilities:
 
@@ -91,7 +132,7 @@ Use the tables below to check each model's supported APIs, context window, input
 | Genomics | genslm | genslm-test/genslm-esmc-600M-contrastive-2026-10-step-200000 | embeddings | — | — | — | — | — |
 | Genomics | genslm | genslm-test/genslm-esmc-6B-contrastive-2026-10-step-200000 | embeddings | — | — | — | — | — |
 | Segmentation | Meta | dinov3 | segmentation | — | — | — | — | — |
-| Segmentation | Meta | facebook/sam3 | promptable-segmentation | — | — | — | — | — |
+| Segmentation | Meta | sam3 | promptable-segmentation | — | — | — | — | — |
 | Segmentation | Meta | sam3-synaps-i | promptable-segmentation | — | — | — | — | — |
 | Triton | — | amsc-d3/DoubleMetricLearning | KServe gRPC | — | — | — | — | — |
 | Triton | — | amsc-d3/higgsInteractionNet | KServe gRPC | — | — | — | — | — |
@@ -139,27 +180,17 @@ curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/cluster
     -H "Authorization: Bearer ${access_token}"
 ```
 
-Use `alcf-ai` commands to discover capabilities and deployment status without parsing the catalog JSON:
-
-```bash
-alcf-ai models ls
-alcf-ai models ls --endpoint responses
-alcf-ai models get openai/gpt-oss-120b
-alcf-ai deployments ls --model openai/gpt-oss-120b
-alcf-ai deployments get sophia/openai/gpt-oss-120b
-alcf-ai clusters ls
-```
-
-Every listing command accepts `--json` to print raw catalog records.
-
 ### Model Capabilities
 
 Each V2 `/api/catalog/v1/models` record exposes endpoints and context limits at the top level, with optional descriptive metadata in a nested `capabilities` object:
 
 | Field | Description |
 | ----- | ----------- |
+| `name`, `aliases` | Names you can use as `model` in a request. |
 | `supported_endpoints` | Gateway route suffixes the model accepts. |
 | `max_model_len` | Maximum context window for an LLM, in tokens. `null` means no limit is published. |
+| `limits` | Your limits: `max_user_concurrency` (concurrent requests), `rpm` (requests per minute), and `tpm` (tokens per minute). For `rpm` and `tpm`, `0` means no limit. |
+| `pilot_deployments`, `static_deployments` | Where the model runs, and the state of each deployment. |
 | `capabilities.attribution` | Model attribution text, when provided. |
 | `capabilities.input_modalities` | Accepted input types: `text`, `image`, `video`, or `audio`. |
 | `capabilities.streaming` | Whether streaming responses are supported. |
@@ -183,7 +214,7 @@ Use route-form names exactly as they appear in `supported_endpoints` when filter
 | DINOv3 segmentation | `segmentation` |
 | Triton models | `triton-rpc` |
 
-`alcf-ai models get <model>` displays the model's limits, capabilities, and deployments. `alcf-ai models ls --endpoint <endpoint>` filters the catalog to models supporting the selected endpoint. The same V2 catalog fields supply context limits and capabilities when `alcf-ai agent configure` configures an agent harness. See [alcf-ai CLI and SDK](alcf-ai.md).
+The same catalog fields supply context limits and capabilities when `alcf-ai agent configure` configures an agent harness. See [alcf-ai CLI and SDK](alcf-ai.md).
 
 /// note | Want to add a model?
 To request a new model, please contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint%20Model%20Request).

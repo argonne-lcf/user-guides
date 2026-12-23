@@ -1,143 +1,169 @@
 ---
-description: Call ALCF inference APIs for chat, Responses, Messages, streaming, reasoning, embeddings, and images.
+description: "Call ALCF inference APIs for streaming chat, Responses, Messages, embeddings, and images, and handle errors."
 ---
 
 # API Usage Examples
 
-## Federated and Deployment Endpoints
+This page covers calling the ALCF Inference Service over HTTP: base URLs, streaming, each API, and what to do when a request is rejected. For the shortest working example, see the [Quick Start](index.md#api-access).
 
-The gateway provides federated inference, deployment-pinned inference, and catalog APIs. Federated inference separates model selection from cluster selection: the gateway chooses among every deployment of the model named in the request. Use a deployment-pinned route only when the request must run on a specific deployment.
+## Base URLs
 
-| Purpose | Base URL or prefix |
-| --- | --- |
-| Federated inference (recommended) | `https://inference-api.alcf.anl.gov/api/federated/v1` |
-| Inference pinned to one deployment | `https://inference-api.alcf.anl.gov/api/deployments/` |
-| Model and deployment catalog | `https://inference-api.alcf.anl.gov/api/catalog/v1` |
-| Public service health | `https://inference-api.alcf.anl.gov/api/health` |
+All paths are under `https://inference-api.alcf.anl.gov`.
 
-The catalog also provides `deployments/pilot`, `deployments/static`, `clusters`, and `access-groups`. Identity and staging use `/api/whoami` and `/api/data/v1/staging`, respectively.
+| Path | Use |
+| ---- | --- |
+| `/api/federated/v1` | Inference. The service chooses a cluster that serves the model. **Use this by default.** |
+| `/api/federated/v1/models` | Models you can use, in the OpenAI format. |
+| `/api/deployments/sophia~openai~gpt-oss-120b/v1` | Inference on [one specific deployment](#use-a-specific-deployment), here `sophia/openai/gpt-oss-120b`. |
+| `/api/catalog/v1` | The [catalog](models.md#model-serving-configuration): model status, your limits, capabilities, deployments, and clusters. |
+| `/api/health` | Public service health, without a token. Returns `200` with `{"status":"ok"}`, or `503` with a `detail` message when the service is degraded. |
+| `/api/whoami` | The identity the service sees for your token. |
 
-Unlike the catalog and inference APIs, `/api/health` is public and requires no authentication. It returns `200` with `{"status":"ok"}`. A degraded gateway returns `503` with `{"status":"degraded","detail":"..."}` describing the problem.
+The inference endpoints are `chat/completions`, `responses`, `messages`, and `embeddings`, plus task-model endpoints such as `promptable-segmentation`. `alcf-ai models get <model>` shows which of them a model supports.
 
-Federated inference supports `/models`, `/chat/completions`, `/responses`, `/messages`, and `/embeddings`, plus task-model routes such as `/promptable-segmentation`. Each model supports only its published subset. See [Available Models](models.md) and [Model Capabilities](models.md#model-capabilities).
-
-The following example discovers catalog models and submits a federated request. Because `nemochonk-nano` has Minerva and Tara deployments, the gateway selects an eligible deployment without requiring a cluster-specific URL:
+Every request needs an access token:
 
 ```bash
 access_token=$(alcf-tokens get-token inference)
-
-# Discover models and their capabilities
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/models" \
-    -H "Authorization: Bearer ${access_token}"
-
-# Let the gateway choose a deployment
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
-    -H "Authorization: Bearer ${access_token}" \
-    -H "Content-Type: application/json" \
-    -d '{
-            "model": "nemochonk-nano",
-            "messages": [{"role": "user", "content": "Explain quantum computing in simple terms."}]
-        }'
 ```
 
-To pin a request, replace each `/` in the deployment name with `~` in the URL. For example, deployment `minerva/nemochonk-nano` uses this base URL:
-
-```text
-https://inference-api.alcf.anl.gov/api/deployments/minerva~nemochonk-nano/v1
-```
-
-OpenAI-compatible SDKs use the inference base URLs exactly as shown above. The Anthropic SDK appends `/v1/messages` itself, so its federated `base_url` is `https://inference-api.alcf.anl.gov/api/federated`, without the trailing `/v1`.
-
-## Querying Endpoint Status
-
-/// details | Querying Endpoint Status
-
-The authenticated catalog reports the models you can use, the state of their pilot and static deployments, and cluster health. Model details include capabilities and your usage limits.
-
-//// tab | alcf-ai CLI
-
-```bash
-alcf-ai models ls
-alcf-ai models get nemochonk-nano
-alcf-ai deployments ls
-alcf-ai deployments get sophia/openai/gpt-oss-120b
-alcf-ai clusters ls
-```
-
-Every listing command accepts `--json` to print the raw catalog records.
-////
-
-//// tab | cURL
-
-```bash linenums="1"
-#!/bin/bash
-
-access_token=$(alcf-tokens get-token inference)
-
-# Models, including capabilities and your usage limits
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/models" \
-    -H "Authorization: Bearer ${access_token}"
-
-# Gateway-managed deployments and detailed replica counts for one deployment
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/pilot" \
-    -H "Authorization: Bearer ${access_token}"
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/pilot/sophia/openai/gpt-oss-120b" \
-    -H "Authorization: Bearer ${access_token}"
-
-# Externally managed deployments and cluster health
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/deployments/static" \
-    -H "Authorization: Bearer ${access_token}"
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/catalog/v1/clusters" \
-    -H "Authorization: Bearer ${access_token}"
-```
-////
+/// note | Token validity
+Access tokens are valid for 48 hours. `alcf-tokens get-token inference` returns a new one when the old one has expired, so call it when you need a token instead of saving its output. You must log in again every 30 days.
 ///
 
-## Chat Completions
+## How the Federated API Works
 
-/// details | Chat Completions
+A model can run on several clusters. Each running copy is a *deployment*, such as `sophia/openai/gpt-oss-120b`. When you send a request to the Federated API, the service:
 
-Chat Completions provides conversational inference through an OpenAI-compatible API. These examples use federation to select any eligible deployment of `openai/gpt-oss-120b`.
+- sends it to a deployment of the model that is healthy and has capacity
+- balances load between deployments
+- tries another deployment if one fails before the response starts
+- leaves out clusters that are down for maintenance
 
-//// tab | cURL
+You name only the model. Some models have more than one name; for example, `gpt-oss-120b` also works for `openai/gpt-oss-120b`.
 
-```bash linenums="1"
-#!/bin/bash
-access_token=$(alcf-tokens get-token inference)
+## Stream Responses
 
-curl --fail-with-body "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
-    -H "Authorization: Bearer ${access_token}" \
-    -H "Content-Type: application/json" \
-    -d '{
-            "model": "openai/gpt-oss-120b",
-            "temperature": 0.2,
-            "max_tokens": 150,
-            "messages": [{"role": "user", "content": "What are the symptoms of diabetes?"}]
-        }'
-```
-////
+Set `"stream": true` on requests to the Federated API. A request without streaming sends nothing back until the whole answer is ready. A long answer, or a long reasoning phase, can then exceed a timeout in your client or in a proxy along the way, and the work is lost. A streamed response starts sooner and keeps the connection active.
 
-//// tab | Python (OpenAI SDK)
+/// tab | Python (OpenAI SDK)
 
 ```python linenums="1"
 from openai import OpenAI
 from alcf_tokens.auth import get_access_token
 
-access_token = get_access_token("inference")
 client = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1",
+    api_key=get_access_token("inference"),
 )
 
-response = client.chat.completions.create(
+stream = client.chat.completions.create(
     model="openai/gpt-oss-120b",
-    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}]
+    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}],
+    stream=True,
+    stream_options={"include_usage": True},  # token counts in the last chunk
 )
-print(response.choices[0].message.content)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
+    if chunk.usage:
+        print("\n", chunk.usage)
 ```
-////
 
-To require a specific cluster, use the appropriate deployment from `alcf-ai deployments ls --model openai/gpt-oss-120b` and change the base URL as described under [Federated and Deployment Endpoints](#federated-and-deployment-endpoints).
+///
+
+/// tab | Python (Anthropic SDK)
+
+```python linenums="1"
+from anthropic import Anthropic
+from alcf_tokens.auth import get_access_token
+
+# The Anthropic SDK adds /v1/messages itself, so leave out /v1 here.
+client = Anthropic(
+    base_url="https://inference-api.alcf.anl.gov/api/federated",
+    auth_token=get_access_token("inference"),
+)
+
+with client.messages.stream(
+    model="openai/gpt-oss-120b",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "What are the symptoms of diabetes?"}],
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+```
+
+///
+
+/// tab | cURL
+
+```bash linenums="1"
+access_token=$(alcf-tokens get-token inference)
+
+curl --no-buffer https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions \
+    -H "Authorization: Bearer ${access_token}" \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "openai/gpt-oss-120b",
+        "messages": [{"role": "user", "content": "What are the symptoms of diabetes?"}],
+        "stream": true
+    }'
+```
+
+///
+
+/// tab | alcf-ai
+
+```bash
+alcf-ai chat -m openai/gpt-oss-120b "What are the symptoms of diabetes?"
+```
+
+///
+
+Read the stream until its completion event rather than stopping at the first text. If you must send a request without streaming, set your client's read timeout to several minutes.
+
+## Use a Specific Deployment
+
+Send requests to one deployment when you need results from the same hardware each time, or want to compare clusters. There is no failover: if the deployment is down, the request fails.
+
+List the deployments of a model with `alcf-ai models get <model>`:
+
+![Model details showing limits, endpoints, context window, and three deployments](images/alcf-ai-models-get.png)
+
+Then use one of them:
+
+/// tab | alcf-ai
+
+```bash
+alcf-ai chat -d sophia/openai/gpt-oss-120b "Hello!"
+alcf-ai agent run claude -d tara/nemochonk-flash
+```
+
+///
+
+/// tab | URL
+
+Copy the full name from `alcf-ai deployments ls` and replace each `/` with `~`. `sophia/openai/gpt-oss-120b` becomes:
+
+```text
+https://inference-api.alcf.anl.gov/api/deployments/sophia~openai~gpt-oss-120b/v1
+```
+
+The `model` in the request is still the model's name, not the deployment's. The two can differ: `alcf-ai deployments get <name>` shows the model of a deployment.
+
+///
+
+/// tab | Python (alcf-ai)
+
+```python
+from alcf_ai import InferenceClient
+
+client = InferenceClient()
+client.deployment("sophia/openai/gpt-oss-120b").chat_completions(
+    "openai/gpt-oss-120b", [{"role": "user", "content": "Hello!"}]
+)
+```
+
 ///
 
 ## Reasoning and API Protocols
@@ -152,131 +178,149 @@ For models advertising all three protocols, use the appropriate native federated
 
 When `reasoning.separate_output` is true, read final content separately from reasoning. The output-token budget includes reasoning. A very small budget can end before any final text appears. Responses uses `input` and `max_output_tokens`, rather than Chat Completions' `messages` and `max_tokens`. Messages requires `max_tokens` and uses its own message and tool schemas.
 
-Add `"stream": true` to request server-sent events when streaming is advertised, and use `curl --no-buffer` when inspecting them. Consume the protocol's completion event rather than stopping after the first text or reasoning chunk. For tool calling, use each API's native tool schema and return tool results using that same protocol. Model tool calling does not imply support for provider-specific built-in tools such as web search.
+For tool calling, use each API's native tool schema and return tool results using that same protocol. Model tool calling does not imply support for provider-specific built-in tools such as web search.
 
 ## Vision Language Models
 
-/// details | Vision Language Models
-
-Use Chat Completions with a model whose catalog capabilities include image input. This example uses `nemochonk-flash` through federation.
-
-//// tab | Python (OpenAI SDK)
+Send images to a model whose features include `image` in `alcf-ai models ls`:
 
 ```python linenums="1"
-from openai import OpenAI
 import base64
+from pathlib import Path
+
+from openai import OpenAI
 from alcf_tokens.auth import get_access_token
 
-access_token = get_access_token("inference")
 client = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1",
+    api_key=get_access_token("inference"),
 )
+image = base64.b64encode(Path("scientific_diagram.png").read_bytes()).decode()
 
-def encode_image(image_path):
-    with open(image_path, "rb") as image_file:
-        return base64.b64encode(image_file.read()).decode('utf-8')
-
-image_path = "scientific_diagram.png" # Replace with your image
-base64_image = encode_image(image_path)
-
-response = client.chat.completions.create(
+stream = client.chat.completions.create(
     model="nemochonk-flash",
     messages=[
         {
             "role": "user",
             "content": [
                 {"type": "text", "text": "Describe the key components in this scientific diagram"},
-                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{base64_image}"}}
-            ]
+                {"type": "image_url", "image_url": {"url": f"data:image/png;base64,{image}"}},
+            ],
         }
     ],
-    max_tokens=300
+    stream=True,
 )
-print(response.choices[0].message.content)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
-////
-///
+
+A request can be at most 20 MB.
 
 ## Embeddings
 
-/// details | Embeddings
-
-This endpoint generates vector embeddings from text. Choose a model whose catalog entry lists `embeddings`.
-
-//// tab | Python (OpenAI SDK)
+List the embedding models with `alcf-ai models ls --endpoint embeddings`. Embedding requests do not stream.
 
 ```python linenums="1"
 from openai import OpenAI
 from alcf_tokens.auth import get_access_token
 
-access_token = get_access_token("inference")
 client = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1",
+    api_key=get_access_token("inference"),
 )
 
 response = client.embeddings.create(
-  model="mistralai/Mistral-7B-Instruct-v0.3-embed",
-  input="The food was delicious and the waiter...",
-  encoding_format="float"
+    model="google/embeddinggemma-300m",
+    input=["The food was delicious.", "The waiter was friendly."],
 )
-print(response.data[0].embedding)
-```
-////
-///
-
-## Rate Limits
-
-FIRST applies per-model usage limits to each caller for token rate, request rate, and concurrent requests. The catalog returns the limits that apply to your identity:
-
-```bash
-alcf-ai models get <model>
+print(len(response.data), "vectors of length", len(response.data[0].embedding))
 ```
 
-Temporary token-rate, request-rate, and concurrency rejections return `429 Too Many Requests`, normally with a `Retry-After` header. By contrast, a request whose estimated tokens exceed the per-request burst allowance returns `400` with error code `request_too_large` and no `Retry-After` header. Waiting cannot make that unchanged request admissible. A separate site-wide request-rate limit applies per IP address. If a `429` reports too many requests from your address, slow down your requests.
+## Prompt Caching
 
-## On-Demand Starts and 503 Responses
+When requests share a long beginning, such as the turns of one conversation, a model server can reuse its work on that part. To help the service send related requests to the same server, give them the same `X-ALCF-Session-ID` header, and use a different value for each conversation:
 
-Models running in HPC jobs can start on demand. A cold start or fully busy model returns `503 Service Unavailable` with `Retry-After`. During a cold start, the error can include an optional startup estimate in `error.info.startup_eta_sec`. Stock OpenAI and Anthropic SDKs honor `Retry-After` automatically.
+```python
+client.chat.completions.create(..., extra_headers={"X-ALCF-Session-ID": "<value>"})
+```
 
-The `alcf-ai` CLI displays a countdown and retries when the response carries cold-start information. It does not wait through a fully busy response without that information. Use `alcf-ai chat --no-wait` to disable cold-start retries. A `503` without `Retry-After` or with a `startup_blocked` reason will not improve on an immediate retry. Use `alcf-ai models warmup <model>` to request a cold start and wait for it explicitly.
+Models with session affinity enabled then prefer the server that handled that session last. If it is unavailable or full, the service chooses another one. This is best effort, not a guarantee.
+
+[Coding agents](agents.md) and Open WebUI send their own session headers, which also work. The service uses the first of these that has a value: `X-ALCF-Session-ID`, `X-Claude-Code-Session-Id`, `session-id`, `thread-id`, `X-Session-Id`, `x-session-affinity`, `x-opencode-session`, `X-OpenWebUI-Chat-Id`.
+
+## Limits and Errors
+
+### 429: You Reached a Limit {#rate-limits}
+
+Limits apply to each user and model. See yours under "Your limits" in `alcf-ai models get <model>`. A model can limit your concurrent requests, requests per minute, and tokens per minute.
+
+| Message | What to do |
+| ------- | ---------- |
+| `Concurrent requests above ...` | Wait for earlier requests to finish. Send fewer at once. |
+| `Requests per minute above ...` | Wait for the number of seconds in `Retry-After`. |
+| `Tokens per minute above ...` | Wait for the number of seconds in `Retry-After`. Shorten prompts, or lower the output token limit. |
+| `Too many requests from your IP address` | Slow down. This limit counts all requests from one network address, for all models. |
+
+A single request that is larger than your token limit allows returns `400` with the code `request_too_large` instead. Retrying it does not help. Shorten the prompt or lower the output token limit.
+
+### 503: No Capacity Right Now {#on-demand-starts-and-503-responses}
+
+Some models run all the time. Others start when there is demand and stop when idle, and busy models may add copies. A `503` tells you which situation applies:
+
+| Situation | `Retry-After` | What to do |
+| --------- | ------------- | ---------- |
+| **Starting.** The message says the model is starting, or that a replica will be started. | Yes | Retry until it is ready. `error.info.startup_eta_sec` estimates the remaining seconds. Startup can take from a few minutes to half an hour, or longer if the cluster is full. |
+| **Busy.** `Backend saturated` | Yes | Retry after the delay, or use another model. |
+| **Recovering.** `Backend in cooldown phase` | Yes | Retry after the delay. The service paused a deployment that was returning errors. |
+| **Maintenance.** The message contains a maintenance notice. | Yes | Check `alcf-ai clusters ls`, and use another model until the work is finished. |
+| **Cannot start.** `Model ... cannot start` (code `startup_blocked`) | No | Use another model. This one is turned off, does not start on demand, or does not fit on the cluster now. |
+
+To start a model ahead of time and wait until it is ready:
 
 ```bash
 alcf-ai models warmup <model>
 ```
 
-## Error Handling and Retries
+### Retry Automatically
 
-| Status | Meaning | Action |
-| --- | --- | --- |
-| `400` | Invalid request, or `request_too_large` above the per-request burst allowance | Correct or reduce the request. For `request_too_large`, reduce prompt or maximum output tokens. Do not retry the unchanged request. |
-| `401` / `403` | Missing or expired token, or no access to the model | Refresh your login and check `alcf-ai access-groups ls`. |
-| `404` | Unknown model or deployment, or an endpoint the model does not support | Check `alcf-ai models ls` and the model's supported endpoints. |
-| `410` | The model or deployment was retired | Check `error.info` for a replacement model or base URL. |
-| `413` | Request body exceeds 20 MB | Use data staging instead of sending large inputs inline. |
-| `429` | Metered rate or concurrency limit, including the site-wide per-IP limit | Honor `Retry-After` when present. Slow down or reduce concurrency. |
-| `500` | Gateway error | Report it with `error.error_id` from the response. |
-| `502` | Every attempted backend failed | Retry later. Report persistent failures. |
-| `503` | Cold start, busy capacity, maintenance, blocked startup, or degraded service health | Follow the [503 guidance](#on-demand-starts-and-503-responses). `alcf-ai clusters ls` reports cluster maintenance. |
-| `504` | Every attempted backend timed out | Retry later. Report persistent failures. |
+The OpenAI and Anthropic SDKs retry on their own, and follow `Retry-After` when the delay is short. By default they give up after two retries. For busy models, set a higher number:
 
-For more examples and SDK error-handling details, see the [FIRST client guide](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md).
+```python
+client = OpenAI(
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1",
+    api_key=get_access_token("inference"),
+    max_retries=6,
+)
+```
+
+Do not rely on these retries for a model that is starting, because startup takes much longer. Run `alcf-ai models warmup <model>` first. `alcf-ai chat` waits for a starting model and shows a countdown, but does not retry when a model is busy. Pass `--no-wait` to stop right away instead.
+
+### Other Status Codes
+
+| Status | Meaning | What to do |
+| ------ | ------- | ---------- |
+| `400` | The request is invalid or too large. | Correct or shorten it. Do not retry it unchanged. |
+| `401` / `403` | Your token is missing or expired, or you do not have access. | Run `alcf-tokens login inference`, and check `alcf-ai access-groups ls`. |
+| `404` | No such model or deployment, or the model does not support this endpoint. | Check `alcf-ai models ls` and `alcf-ai models get <model>`. |
+| `410` | The model or deployment was retired. | Check `error.info` for a replacement model or URL. |
+| `413` | The request is over 20 MB. | Send less data in one request. For segmentation models, use [data staging](alcf-ai.md#data-staging). |
+| `502` / `504` | The model failed or timed out on every attempt. | Retry later, and [stream the response](#stream-responses). |
+| `500` | An error in the service. | Contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint) with the `error.error_id` from the response. |
+
+Other `4xx` errors come from the model server, for example when a prompt is longer than the context window.
 
 ## Migrating from FIRST V1
 
-FIRST V2 retains deprecated `/resource_server/...` compatibility routes so existing V1 clients can continue temporarily. New code should use the `/api` routes documented above. See the [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) for route mappings.
+The old URLs contain `/resource_server/` and name a cluster. They still work for now, without failover, but are deprecated and will be removed. For most code, the base URL is the only change:
 
-The V1 general JSONL batch service is retired and is not offered as a V2 endpoint. The [SAM3 task workflow](alcf-ai.md#sam-3) includes `submit-batch` for WebDataset image shards. It is not a general-purpose replacement for JSONL batch inference.
+| Old | New |
+| --- | --- |
+| `/resource_server/<system>/vllm/v1/...` or `/resource_server/<system>/api/v1/...` | `/api/federated/v1/...` |
+| `/resource_server/<system>/models` | `/api/catalog/v1/models` |
+| `/resource_server/<system>/jobs` | `/api/catalog/v1/deployments/pilot` |
+| `/resource_server/list-endpoints` | `/api/catalog/v1/models` |
 
-### Upgrading from alcf-ai 0.x
+The [FIRST V1 migration guide](https://github.com/argonne-lcf/FIRST/blob/main/docs/appendix-v1-migration.md) maps every route. For the command line tool, see [Upgrading from 0.x](alcf-ai.md#upgrading-from-0x). For coding agents, see [Upgrading from alcf-ai 0.x](agents.md#upgrading-from-alcf-ai-0x).
 
-Run the current client's configuration command again for each agent you configured with 0.x:
-
-```bash
-uvx alcf-ai@latest agent configure <agent>
-```
-
-For OpenCode, Pi, and Codex, this replaces per-cluster `/resource_server` providers with a federated provider and carries default model selections over. Other providers and settings are preserved. For OpenCode and Pi, a legacy provider is kept with a warning if a setting names a model that is not being configured. Old per-cluster Codex profiles are listed for you to delete rather than removed automatically.
-
-The `--default-cluster` option was removed in alcf-ai 1.0. Use `agent run --deployment` with a full deployment name from `alcf-ai deployments ls` to pin one deployment, or omit it to let the gateway choose.
+The JSONL batch service (`/batches`) is retired. Send concurrent requests to the Federated API instead, up to your limit for the model. `alcf-ai sam3 submit-batch` is a separate workflow for [SAM 3 image shards](alcf-ai.md#sam-3).

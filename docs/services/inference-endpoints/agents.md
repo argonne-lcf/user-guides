@@ -6,7 +6,28 @@ tags:
 
 # Agents
 
-If your agent harness supports *external endpoint providers*, you can configure your agent to utilize the ALCF Inference Service endpoints as a backend.
+This page shows how to run AI coding agents on models from the [ALCF Inference Service](index.md) with the [`alcf-ai`](alcf-ai.md) tool. It works with Claude Code, OpenCode, Codex, Pi, and Aider.
+
+## Quick Start
+
+[Install an agent](#installation), log in, and start it:
+
+```bash
+uvx alcf-tokens login inference
+uvx alcf-ai agent run claude    # or: opencode, codex, aider
+```
+
+![Claude Code session running on the nemochonk-flash model](images/alcf-ai-agent.png)
+
+There are two ways to connect an agent:
+
+| | `agent run` | `agent configure` |
+| --- | --- | --- |
+| Use it to | Try a model, or change models per session | Start the agent with its own command from now on |
+| Changes the agent's settings files | No | Yes, after asking you and making a backup |
+| Agents | `claude`, `opencode`, `codex`, `aider` | `claude`, `opencode`, `codex`, `pi` |
+
+Both use the [Federated API](api.md#how-the-federated-api-works), which chooses a cluster for each request and fails over between clusters.
 
 ## Installation
 
@@ -26,10 +47,8 @@ Most scripts will require you to reload your environment with `source ~/.bashrc`
 
 Alternatively, you can also install via your system package manager (i.e. `brew`, `apt`, etc.).
 
-/// warning | Codex Version Requirements
-Codex 0.95 and later require a model and endpoint with Responses API support. For Chat Completions-only endpoints, use [`0.94`](https://github.com/openai/codex/releases/tag/rust-v0.94.0) or lower. If you use Nix, you can use this command to pull that version into an ephemeral shell: `nix-shell -p codex -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/cc4bd5f859cdf01153d999995c20c9a457045bd6.tar.gz`.
-
-Helper-based token refresh requires Codex 0.118.0 or newer. Reusable external profiles require Codex 0.134.0 or newer. With older versions, use `alcf-ai agent run codex` for a one-off launch or `alcf-ai agent configure codex --no-profile` to update the base configuration.
+/// note | Codex versions
+Use Codex 0.134.0 or newer, which supports the profiles that `agent configure` creates. With older versions, use `alcf-ai agent run codex`, or `alcf-ai agent configure codex --no-profile` to update the base configuration. Automatic token refresh requires 0.118.0 or newer.
 ///
 
 ## Automatic Configuration w/ alcf-ai
@@ -43,13 +62,6 @@ You can quick-configure most agents to use the ALCF Inference Service endpoints 
 ```bash
 alcf-ai agent run <agent>
 ```
-
-Supported `agent`s include:
-
-- `claude`
-- `opencode`
-- `codex`
-- `aider`
 
 Specify the model with `-m`. The gateway selects an eligible deployment for that model through federation. Arguments after `--` are forwarded to the agent:
 
@@ -69,58 +81,30 @@ To write a reusable configuration instead, run:
 alcf-ai agent configure <agent>
 ```
 
-Supported `agent`s include:
+The command prints what it wrote and how to start the agent:
 
-- `opencode`
-- `pi`
-- `codex`
-- `claude`
+| Agent | What is written | Start it with |
+| --- | --- | --- |
+| Claude Code | `~/.claude/profiles/alcf.json` | `claude --settings ~/.claude/profiles/alcf.json` |
+| Codex | `~/.codex/alcf.config.toml` | `codex --profile alcf` |
+| OpenCode | A provider in your OpenCode configuration | `opencode -m alcf-inference-service-federated/<model>` |
+| Pi | A provider in `~/.pi/agent/models.json` | `pi --provider alcf-inference-service --model <model>` |
 
-Codex and Claude Code create a reusable profile named `alcf` by default, without changing their normal base settings:
-
-```bash
-alcf-ai agent configure codex
-alcf-ai agent run codex --profile alcf
-
-alcf-ai agent configure claude
-alcf-ai agent run claude --profile alcf
-```
-
-After creating a profile, you can also launch it directly without `alcf-ai`:
-
-```bash
-codex --profile alcf
-claude --settings ~/.claude/profiles/alcf.json
-```
-
-Codex profiles are stored at `$CODEX_HOME/alcf.config.toml` (usually `~/.codex/alcf.config.toml`) and require Codex 0.134.0 or newer. Claude Code profiles are stored at `~/.claude/profiles/alcf.json` and loaded with Claude's `--settings` option. Unspecified settings continue to inherit from the normal configuration.
+Claude Code and Codex get a reusable profile named `alcf`, and their normal settings do not change. Settings that the profile does not specify come from the normal configuration. If `$CODEX_HOME` is set, Codex files are written there instead of `~/.codex`. You can also start a profile with `alcf-ai agent run claude --profile alcf`.
 
 Use `--profile <name>` with both `configure` and `run` to create and load another profile. Select the model with `-m` when running `agent configure`. `agent run --profile` cannot be combined with `--default-model` or `--deployment`. Use `agent configure --no-profile` to update `$CODEX_HOME/config.toml` or `~/.claude/settings.json` directly instead. OpenCode and Pi always update their normal configuration files and do not support profiles.
 
 | Option | Description |
 | ------ | ----------- |
-| `agent configure -m`, `--model` | Repeat to limit the generated entries. The first selected model becomes the default. Without `-m`, every compatible model is included, prioritizing `$ALCF_AI_MODEL` or `nemochonk-flash` when available. |
+| `agent configure -m`, `--model` | Repeat to limit the generated entries. The first selected model becomes the default. Without `-m`, every compatible model is included, and the agent keeps the default model it already has. If it has none, the default is `$ALCF_AI_MODEL` or `nemochonk-flash`. |
 | `agent run -m`, `--default-model` | Selects one model for a launch without `--profile`, defaulting to `$ALCF_AI_MODEL` or `nemochonk-flash`. |
 | `agent run -d`, `--deployment` | Pins the launch to one full deployment name from `alcf-ai deployments ls`, inferring the model when `-m` is omitted. Cannot be combined with `--profile`. |
 | `--profile <name>` | Settings profile for `codex` and `claude`. Default: `alcf`. |
 | `--no-profile` | Update the base configuration instead of creating a Codex or Claude Code profile. |
 | `-y`, `--yes` | Approve all configuration file overwrites without prompting. |
 
-/// note | Session affinity
-Supported versions of Claude Code, Codex, OpenCode, and Pi can send their native session-affinity headers automatically.
-
-Direct API clients can send `X-ALCF-Session-ID` themselves. The gateway selects the first non-empty value from the following headers and forwards it upstream as `X-ALCF-Session-ID`, in this order:
-
-1. `X-ALCF-Session-ID`
-2. `X-Claude-Code-Session-Id`
-3. `session-id`
-4. `thread-id`
-5. `X-Session-Id`
-6. `x-session-affinity`
-7. `x-opencode-session`
-8. `X-OpenWebUI-Chat-Id`
-
-For models with session affinity enabled, requests sharing an ID prefer the backend that served that session last, allowing prompt-cache reuse. If that backend is unavailable or full, the gateway selects another backend and re-pins the session. Affinity is best effort, not a guarantee.
+/// note | Prompt caching
+Claude Code, Codex, OpenCode, and Pi send a session ID with each request. The service uses it to prefer the server that already holds your conversation, which shortens the wait for each reply. Use Pi 0.80.7 or newer. For your own code, see [Prompt Caching](api.md#prompt-caching).
 ///
 
 /// note | Configuration Backups
@@ -142,7 +126,22 @@ Without `--model`, configuration discovers every compatible model in the federat
 
 `nemochonk-flash` is the default across agent configurations and one-off launches, selected through federation rather than a cluster-specific provider. Automatic configuration uses each model's published capabilities and keeps model identity separate from provider routing. Override the default by choosing a model in the harness configuration or by setting `$ALCF_AI_MODEL`. Protocol, reasoning, and tool controls remain model-specific. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [Available Models](models.md) for details.
 
+## Upgrading from alcf-ai 0.x
+
+Version 0.x set agents up with one provider for each cluster, using URLs that are now deprecated. Run the configuration command again for each agent:
+
+```bash
+uvx alcf-ai@latest agent configure <agent>
+```
+
+- For OpenCode, Pi, and Codex, the per-cluster providers are replaced with a federated one, and your default model moves to it. Other providers and settings stay as they are.
+- If a setting names a model that is not being configured, its old provider is kept and a warning names it. Choose another model in the agent, then run the command again.
+- Old per-cluster Codex profiles are listed for you to delete, not removed.
+- `--default-cluster` no longer exists. Omit it to let the service choose, or use `agent run --deployment` with a name from `alcf-ai deployments ls`.
+
 ## Manual Configuration
+
+Use these settings if you cannot use `alcf-ai`.
 
 ### OpenCode
 
@@ -257,7 +256,7 @@ env_key = "ALCF_AI_TOKEN"
 wire_api = "responses"
 ```
 
-In addition, you need to add a `model_catalog_json` for Codex to understand the model's capabilities. This script uses the exported `model` variable and reads the context limit and input types from the selected model's published capabilities in the catalog. Catalog filenames have `/` in model IDs replaced by `-`.
+In addition, add a `model_catalog_json` so that Codex knows the model's capabilities. Without it, Codex still works but warns that it has no metadata for the model. This script uses the exported `model` variable and reads the context limit and input types from the selected model's published capabilities in the catalog. Catalog filenames have `/` in model IDs replaced by `-`.
 
 The script requires Bash, `curl`, `jq`, and access to GitHub to fetch the catalog matching your Codex version. It creates files only under `~/.codex/catalogs`.
 
@@ -399,19 +398,25 @@ codex --profile "alcf-${model//\//-}" -c 'web_search="disabled"'
 
 ### Claude Code
 
-Add the following to `~/.claude/settings.json`.
+Save the following as `~/.claude/profiles/alcf-manual.json`, so that your normal settings do not change:
 
 ```json
 {
+  "apiKeyHelper": "alcf-tokens get-token inference",
   "env": {
     "ANTHROPIC_BASE_URL": "https://inference-api.alcf.anl.gov/api/federated",
-    "ANTHROPIC_AUTH_TOKEN": "<your-api-key-here>",
     "ANTHROPIC_MODEL": "nemochonk-flash",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "nemochonk-flash",
     "ANTHROPIC_DEFAULT_SONNET_MODEL": "nemochonk-flash",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "nemochonk-flash"
   }
 }
+```
+
+Then start Claude Code with it:
+
+```bash
+claude --settings ~/.claude/profiles/alcf-manual.json
 ```
 
 /// note | Base URL

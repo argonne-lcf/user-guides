@@ -33,6 +33,20 @@ uvx alcf-ai@latest version   # bypass the uv cache to force the latest version
 
 See [Python Environments](../../dev-environment/python-environments.md) for the full comparison of package managers, and for using the [Python SDK](#python-sdk) in your own project.
 
+### Upgrading from 0.x
+
+Version 1.0 uses the [Federated API](api.md#how-the-federated-api-works), so you no longer choose a cluster:
+
+| 0.x | 1.0 |
+| --- | --- |
+| `alcf-ai ls-models <system>`, `alcf-ai ls-endpoints` | `alcf-ai models ls` |
+| `alcf-ai ls-jobs <system>` | `alcf-ai deployments ls` |
+| `alcf-ai chat --cluster <system>` | `alcf-ai chat`, or add `--deployment` to choose one deployment |
+| `alcf-ai agent run --default-cluster <system>` | `alcf-ai agent run`, or add `--deployment` to choose one deployment |
+| `client.clusters("<system>").openai` | `client.openai` |
+
+Also run `alcf-ai agent configure` again for each coding agent you set up with 0.x. See [Upgrading from alcf-ai 0.x](agents.md#upgrading-from-alcf-ai-0x).
+
 ## Authentication
 
 `alcf-ai` reads the tokens cached by the shared [`alcf-tokens`](https://pypi.org/project/alcf-tokens/) CLI. Log in with Globus, then verify that the gateway accepts your inference token:
@@ -85,7 +99,7 @@ Re-running `alcf-tokens login` with a different set of `--authorize-transfer` co
 
 ## Discovering Models and Deployments
 
-The catalog shows only resources available to you:
+The catalog shows only resources available to you. [Available Models](models.md#browse-the-catalog) shows sample output and explains each status.
 
 | Command | Description |
 | ------- | ----------- |
@@ -143,20 +157,11 @@ alcf-ai embed --deployment sophia/mistralai/Mistral-7B-Instruct-v0.3-embed \
     "text for this deployment"
 ```
 
-### Cold Starts and Troubleshooting
+### Cold Starts
 
 Models that run in HPC jobs can start on demand. Chat waits through a cold start by default and displays an estimated startup time when one is available. Use `--no-wait` to fail fast, `--timeout` to change the maximum wait, or `alcf-ai models warmup <model>` to start a model explicitly.
 
-| Symptom | What to check |
-| ------- | ------------- |
-| `401` or `403` | Run `alcf-tokens test-token inference` and log in again if needed. Check your visible groups with `alcf-ai access-groups ls`. |
-| `404` for a model or deployment | Check the full name and your access with `alcf-ai models ls` or `alcf-ai deployments ls`. |
-| `400` with `request_too_large` | Reduce the prompt size or maximum output tokens to fit the model's per-request limit. |
-| `429` with `Retry-After` | Wait for the specified delay. Check your per-model limits with `alcf-ai models get <model>`. |
-| `503` during startup | Wait for the cold start, or use `alcf-ai models warmup <model>`. |
-| `503` with a maintenance message | Run `alcf-ai clusters ls`. Federated requests can still use healthy deployments on other clusters. |
-
-See the [REST API](api.md) for the complete response-code table and guidance on bounded SDK retries.
+For what each error means and what to do about it, see [Limits and Errors](api.md#limits-and-errors).
 
 ## Data Staging
 
@@ -263,11 +268,12 @@ static_deployments = client.catalog.static_deployments()
 clusters = client.catalog.clusters()
 
 # Let the gateway choose a deployment of the requested model:
-body = client.inference.chat_completions(
+for event in client.inference.chat_completions(
     "openai/gpt-oss-120b",
     [{"role": "user", "content": "Hello there!"}],
-)
-print(body)
+    stream=True,
+):
+    print(event.json())
 
 # Pin inference to one deployment. The request still names its model:
 pinned = client.deployment("sophia/openai/gpt-oss-120b")
@@ -279,7 +285,7 @@ body = pinned.messages(
 print(body)
 ```
 
-The federated client also provides `responses()` and `messages()`, which accept `stream=True` for server-sent events, and `embeddings()`, which is unary. `client.inference.post(endpoint, payload)` sends a non-LLM request or backend-specific fields directly. The convenience methods `client.catalog.get_model(name)`, `client.catalog.get_pilot_deployment(name)`, and `client.inference.warmup(model)` provide detailed lookups and cold-start handling.
+The federated client also provides `responses()` and `messages()`, which accept `stream=True` too, and `embeddings()`, which does not stream. [Streaming](api.md#stream-responses) avoids timeouts on long responses. `client.inference.post(endpoint, payload)` sends a non-LLM request or backend-specific fields directly. The convenience methods `client.catalog.get_model(name)`, `client.catalog.get_pilot_deployment(name)`, and `client.inference.warmup(model)` provide detailed lookups and cold-start handling.
 
 ### Official OpenAI and Anthropic Clients
 
@@ -290,11 +296,14 @@ from alcf_ai import InferenceClient
 
 client = InferenceClient()
 oai = client.openai
-response = oai.chat.completions.create(
+stream = oai.chat.completions.create(
     model="openai/gpt-oss-120b",
     messages=[{"role": "user", "content": "Hello there!"}],
+    stream=True,
 )
-print(response)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
 ```
 
 ### Staging and Task Models

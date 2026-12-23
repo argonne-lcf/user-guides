@@ -1,14 +1,148 @@
 ---
-description: Use ALCF Inference Endpoints through the web UI or API, authenticate, and choose models or specific deployments.
+description: "Get started with the ALCF Inference Service: log in, find a model, chat, start a coding agent, and call the API."
 ---
 
 # ALCF Inference Endpoints
 
-Unlock Powerful AI Inference at Argonne Leadership Computing Facility (ALCF). This service provides API access to a variety of state-of-the-art open-source models running on dedicated ALCF hardware. Join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/) to receive updates and maintenance notifications.
+The ALCF Inference Service gives you access to open models running on ALCF systems. It works from anywhere with an internet connection, including your own machine, through a command line tool, OpenAI- and Anthropic-compatible APIs, and a [web interface](#web-ui). Log in with an ALCF account or another [supported identity provider](#supported-identity-providers).
+
+## Quick Start
+
+The commands below use [`uv`](https://docs.astral.sh/uv/getting-started/installation/), which runs the tools without a separate install step. To install them instead, run `pip install alcf-ai alcf-tokens` and leave out `uvx`.
+
+### 1. Log In
+
+```bash
+uvx alcf-tokens login inference
+```
+
+### 2. Find a Model
+
+```bash
+uvx alcf-ai models ls
+```
+
+![Terminal listing of chat models with their status, context window, features, and clusters](images/alcf-ai-models-ls.png)
+
+Models marked `ready` answer right away. Most `offline` models start when you send them a request. See [Available Models](models.md).
+
+### 3. Chat
+
+```bash
+uvx alcf-ai chat "Explain quantum computing in simple terms."
+```
+
+This uses the default model, `nemochonk-flash`. Add `-m <model>` to choose another. See [alcf-ai CLI and SDK](alcf-ai.md) for all options.
+
+### 4. Start a Coding Agent
+
+Run Claude Code, OpenCode, Codex, or Aider on an ALCF model. The agent must already be [installed](agents.md#installation). Its own settings files are not changed.
+
+```bash
+uvx alcf-ai agent run claude
+```
+
+![Claude Code session running on the nemochonk-flash model](images/alcf-ai-agent.png)
+
+See [Agents](agents.md) to choose a model, set an agent up permanently, or use Pi.
+
+## API Access
+
+Any OpenAI- or Anthropic-compatible client works with the service. Set its base URL to the **Federated API** and use an access token as the API key:
+
+```text
+https://inference-api.alcf.anl.gov/api/federated/v1
+```
+
+/// tab | OpenAI SDK
+
+```python
+# pip install openai alcf-tokens
+from openai import OpenAI
+from alcf_tokens.auth import get_access_token
+
+client = OpenAI(
+    base_url="https://inference-api.alcf.anl.gov/api/federated/v1",
+    api_key=get_access_token("inference"),
+)
+
+stream = client.chat.completions.create(
+    model="nemochonk-flash",
+    messages=[{"role": "user", "content": "Explain quantum computing in simple terms."}],
+    stream=True,
+)
+for chunk in stream:
+    if chunk.choices:
+        print(chunk.choices[0].delta.content or "", end="", flush=True)
+```
+
+///
+
+/// tab | cURL
+
+```bash
+access_token=$(uvx alcf-tokens get-token inference)
+
+curl --no-buffer https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions \
+    -H "Authorization: Bearer ${access_token}" \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "nemochonk-flash",
+        "messages": [{"role": "user", "content": "Explain quantum computing in simple terms."}],
+        "stream": true
+    }'
+```
+
+///
+
+- **Name a model, not a cluster.** The Federated API sends each request to a cluster that serves the model, balances load between clusters, and fails over when one is unavailable. You can still [use one specific deployment](api.md#use-a-specific-deployment).
+- **Stream responses.** Set `stream` to `true`. Tokens arrive as they are generated, so a long answer does not end in a timeout with nothing to show for it.
+- **Existing code with `/resource_server/` URLs** still works, but those URLs are deprecated. See [Migrating from FIRST V1](api.md#migrating-from-first-v1).
+
+See [API Usage](api.md) for the Responses, Messages, and Embeddings APIs, image input, and reasoning.
+
+/// details | Deprecated: `inference_auth_token.py`
+
+Use `alcf-tokens` instead of this script. If existing code still depends on it, install `globus-sdk` and `packaging`, then run:
+
+```bash
+wget https://raw.githubusercontent.com/argonne-lcf/inference-endpoints/refs/heads/main/inference_auth_token.py
+python inference_auth_token.py authenticate
+python inference_auth_token.py get_access_token
+```
+
+If authentication fails, run `python inference_auth_token.py authenticate --force`. The script saves its tokens in `~/.globus/app/58fdd3bc-e1c3-4ce5-80ea-8d6b87cfb944/inference_app/tokens.json`.
+///
+
+## When a Request Is Rejected
+
+| Status | Meaning | What to do |
+| ------ | ------- | ---------- |
+| `429` | You reached one of your own limits for this model. | Wait for the time in the `Retry-After` header, or send fewer requests at once. `alcf-ai models get <model>` shows your limits. |
+| `503` with `Retry-After` | The model is starting, or every copy of it is busy. | Retry after that time. `alcf-ai chat` waits for a starting model for you. |
+| `503` without `Retry-After` | The model cannot start now. | Use another model from `alcf-ai models ls`. |
+
+See [Limits and Errors](api.md#limits-and-errors) for each case in detail.
+
+## Web UI
+
+Visit [https://inference.alcf.anl.gov/](https://inference.alcf.anl.gov/) and log in with a supported identity provider. Select a model from the dropdown menu and start a conversation.
+
+![Inference Endpoints Web UI](../files/openwebui.png)
+
+The model menu shows the status of each model:
+
+- **Live**: ready for immediate use.
+- **Starting**: nodes acquired, but the model is still loading.
+- **Queued**: nodes requested, and waiting in the queue for available resources.
+- **Offline**: queued when a user sends a request.
+- **All**: lists all models regardless of their status.
+
+For features such as RAG (Retrieval-Augmented Generation) and function calling, see the [Open WebUI documentation](https://docs.openwebui.com/).
 
 ## Supported Identity Providers
 
-To access the ALCF Inference Endpoints via the Web UI or API, you can log in using credentials from any of these institutional identity providers:
+You can log in to the Web UI and the API with credentials from any of these institutions:
 
 /// html | div
     attrs: {class: no-sort}
@@ -20,236 +154,31 @@ To access the ALCF Inference Endpoints via the Web UI or API, you can log in usi
 
 ///
 
-## Quick Start
-
-This guide will walk you through the fastest ways to start using the ALCF Inference Endpoints. The service can be access from anywhere with an internet connection, including your local machine and ALCF systems.
-
-### Web UI
-
-Visit the web interface at [https://inference.alcf.anl.gov/](https://inference.alcf.anl.gov/) and login in with an approved identity provider. Once authenticated, select a model from the dropdown menu and start a conversation.
-
-![Inference Endpoints Web UI](../files/openwebui.png)
-
-In the model selection dropdown, you can see the status of each model:
-
-- **Live**: "hot" and ready for immediate use.
-- **Starting**: node(s) acquired, but model not loaded ready yet.
-- **Queued**: node(s) requested, but in the queue waiting for available resources.
-- **Offline**: will be queued if a user sends a request.
-- **All**: lists all available models regardless of their status.
-
-/// note | For Advanced UI Features
-For details on advanced features like RAG (Retrieval-Augmented Generation) and function calling, please refer to the [Open WebUI documentation](https://docs.openwebui.com/).
-///
-
-### API Access
-
-For programmatic access, you can use the API endpoints directly (see [API Usage Examples](api.md) for more details). While we recommend to use the [alcf-ai](alcf-ai.md) package, which provides a CLI and a Python client for the Inference Service, other clients can be used.
-
-#### 1. Setup Your Environment
-
-Create a virtual environment and install the necessary packages (see [Python Environments](../../dev-environment/python-environments.md) for options including `uv`):
-
-/// tab | alcf-tokens
-
-```bash
-pip install alcf-ai alcf-tokens
-```
-
-///
-
-/// tab | OpenAI SDK
-
-```bash
-pip install openai alcf-tokens
-```
-
-///
-
-/// tab | Auth script (Deprecated)
-
-```bash
-# Create and activate a virtual environment
-python -m venv .venv
-source .venv/bin/activate
-
-# Install necessary packages
-pip install globus-sdk packaging
-
-# Download the deprecated authentication helper script
-wget https://raw.githubusercontent.com/argonne-lcf/inference-endpoints/refs/heads/main/inference_auth_token.py
-# If `wget` is unavailable on your system, try `curl -O` instead.
-```
-///
-
-#### 2. Authenticate
-
-Authenticate with an authorized identity provider to generate an access token:
-
-/// tab | alcf-tokens
-
-```bash
-# Authenticate with your Globus account
-alcf-tokens login inference
-
-# Print your token
-alcf-tokens get-token inference
-```
-
-///
-
-/// tab | Auth script (Deprecated)
-
-```bash
-# Authenticate with your Globus account
-python inference_auth_token.py authenticate
-
-# Print your token
-python inference_auth_token.py get_access_token
-```
-///
-
-/// note | Token Validity
-- Access tokens are valid for 48 hours. Both `alcf-tokens get-token inference` and `python inference_auth_token.py get_access_token` will automatically refresh your token if it has expired.
-- An internal policy requires re-authentication every 30 days. If you encounter permission errors, logout from Globus at [app.globus.org/logout](https://app.globus.org/logout) and re-run `alcf-tokens login inference`.
-///
-
-#### 3. Make a Test Call
-
-Once authenticated, you can make a test call using `alcf-ai`, cURL, or Python:
-
-/// tab | alcf-ai
-
-```bash
-#!/bin/bash
-alcf-ai chat --model nemochonk-flash "Explain quantum computing in simple terms."
-```
-
-///
-
-/// tab | cURL
-
-```bash
-#!/bin/bash
-
-# Get your access token
-access_token=$(alcf-tokens get-token inference)
-
-curl -X POST "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions" \
-     -H "Authorization: Bearer ${access_token}" \
-     -H "Content-Type: application/json" \
-     -d '{
-            "model": "nemochonk-flash",
-            "messages":[{"role": "user", "content": "Explain quantum computing in simple terms."}]
-         }'
-```
-///
-
-/// tab | OpenAI SDK
-
-```python
-from openai import OpenAI
-from alcf_tokens.auth import get_access_token
-
-# Get your access token
-access_token = get_access_token("inference")
-
-client = OpenAI(
-    api_key=access_token,
-    base_url="https://inference-api.alcf.anl.gov/api/federated/v1"
-)
-
-response = client.chat.completions.create(
-    model="nemochonk-flash",
-    messages=[{"role": "user", "content": "Explain quantum computing in simple terms."}]
-)
-
-print(response.choices[0].message.content)
-```
-///
-
-/// tab | Python
-
-```python
-import requests
-from alcf_tokens.auth import get_access_token
-
-# Get your access token
-access_token = get_access_token("inference")
-
-headers = {
-    'Authorization': f'Bearer {access_token}',
-    'Content-Type': 'application/json'
-}
-
-response = requests.post(
-    "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions",
-    headers=headers,
-    json={
-        "model": "nemochonk-flash",
-        "messages":[{"role": "user", "content": "Explain quantum computing in simple terms."}]
-    }
-)
-
-print(response.json())
-```
-///
-
 ## System Details
 
 ### Available Clusters
 
-For ordinary requests, use the [federated and deployment endpoints](api.md#federated-and-deployment-endpoints). The federated base URL is `https://inference-api.alcf.anl.gov/api/federated/v1`. The gateway selects an eligible deployment for the requested model. You do not need to choose a cluster.
+The Federated API uses all of these clusters. `alcf-ai clusters ls` shows their current health and any maintenance notices.
 
-| Cluster | Status |
-| ------- | ------ |
-| **[NVIDIA A100 (Sophia)](../../sophia/getting-started.md)** | Active |
-| **[SambaNova SN40L (Metis)](../../ai-testbed/sn40l_inference/index.md)** | Active |
-| **[NVIDIA B200 (Minerva)](https://www.alcf.anl.gov/minerva)** | Active |
-| **[NVIDIA GH200 (Tara)](https://www.alcf.anl.gov/tara)** | Active |
+| Cluster | Hardware |
+| ------- | -------- |
+| [Sophia](../../sophia/getting-started.md) | NVIDIA A100 |
+| [Metis](../../ai-testbed/sn40l_inference/index.md) | SambaNova SN40L |
+| [Minerva](https://www.alcf.anl.gov/minerva) | NVIDIA B200 |
+| [Tara](https://www.alcf.anl.gov/tara) | NVIDIA GH200 |
 
-Discover the models you can access, their deployments, and cluster health with the catalog:
-
-```bash
-alcf-ai models ls
-alcf-ai models get <model>
-alcf-ai deployments ls
-alcf-ai clusters ls
-```
-
-To pin a request to one deployment, use its full deployment name for the URL slug and its logical `model_name` for the JSON `model` field. Copy the full name from `alcf-ai deployments ls`, then replace each `/` with `~` to form the deployment slug. For example, choose a deployment that supports Chat Completions and paste its full name when prompted. The `get` command reports its logical model name:
-
-```bash
-read -r -p "Deployment name: " deployment
-alcf-ai deployments get "${deployment}"
-base_url="https://inference-api.alcf.anl.gov/api/deployments/${deployment//\//\~}/v1"
-
-curl --fail-with-body "${base_url}/chat/completions" \
-    -H "Authorization: Bearer $(alcf-tokens get-token inference)" \
-    -H "Content-Type: application/json" \
-    -d '{
-            "model": "<model>",
-            "messages": [{"role": "user", "content": "Hello!"}]
-        }'
-```
-
-Replace `<model>` with the model name shown by `alcf-ai deployments get`. The deployment suffix and model name can be different, so do not copy the suffix into `<model>`. For example, `tara/mistral-5-nano-preview` is the deployment name, and `nemochonk-nano` is the model name.
-
-
-## Important Notes
-
-- If you’re interested in extended model runtimes, reservations, or private model deployments, please contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint).
+For extended model runtimes, reservations, or private model deployments, contact [ALCF Support](mailto:support@alcf.anl.gov?subject=Inference%20Endpoint).
 
 ## Troubleshooting
 
-- **Model Unavailable or Connection Timeout:** The model may be starting or all its deployments may be busy. Check its deployment states with `alcf-ai models get <model>` or `alcf-ai deployments ls`. The catalog exposes pilot deployment states at `/api/catalog/v1/deployments/pilot` and static deployment health at `/api/catalog/v1/deployments/static`. `alcf-ai` waits through cold starts and retries automatically by default.
-- **Permission Denied:** Your token may have expired. Logout from Globus at [app.globus.org/logout](https://app.globus.org/logout) and re-authenticate. With `alcf-tokens`/`alcf-ai`, re-run `alcf-tokens login inference` (or `alcf-tokens login` to authorize all services). With the `inference_auth_token.py` helper, re-run `python inference_auth_token.py authenticate --force`.
-- **IdentityMismatchError: Detected a change in identity:** This happens when trying to get an access token using a Globus identity that is not linked to the one you previously used to generate your access tokens. Delete the cached tokens file and restart the authentication process. The file depends on which client you use: the `inference_auth_token.py` helper stores tokens at `~/.globus/app/58fdd3bc-e1c3-4ce5-80ea-8d6b87cfb944/inference_app/tokens.json`, while `alcf-tokens` and `alcf-ai` store them at `~/.globus/app/7f3e61f5-e0de-4e8f-9150-0a62c65dda63/alcf_tokens/tokens.json` (or run `alcf-tokens clear-tokens`).
-- **Too Many Requests (429):** You have exceeded the per-second request limit or a tokens-per-minute limit. Wait for the window to reset, then retry with smaller requests. See [Rate Limits](api.md#rate-limits).
+- **Permission denied, or an authentication error:** Your login may have expired. ALCF policy requires you to log in again every 30 days. Log out of Globus at [app.globus.org/logout](https://app.globus.org/logout), then run `alcf-tokens login inference`.
+- **`IdentityMismatchError: Detected a change in identity`:** You logged in with a Globus identity that is not linked to the one you used before. Run `alcf-tokens clear-tokens`, then log in again.
+- **`404` for a model:** Check the name with `alcf-ai models ls`. If the model is restricted to a group, `alcf-ai access-groups ls` lists the groups you belong to.
+- **A request times out:** [Stream the response](api.md#stream-responses).
 
 ## Notifications
 
-To receive notifications about new models, scheduled maintenance, and policy updates, please join our [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
+To receive notifications about new models, scheduled maintenance, and policy updates, join the [mailing list](https://mailman.cels.anl.gov/mailman3/lists/inference-service-notify.lists.alcf.anl.gov/).
 
 ## Acknowledgements
 
