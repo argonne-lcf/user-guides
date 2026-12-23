@@ -122,7 +122,7 @@ Once authenticated, you can make a test call using `alcf-ai`, cURL, or Python:
 
 ```bash
 #!/bin/bash
-alcf-ai chat --model mistral-large-4 "Explain quantum computing in simple terms."
+alcf-ai chat --model nemochonk-flash "Explain quantum computing in simple terms."
 ```
 
 ///
@@ -139,7 +139,7 @@ curl -X POST "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completio
      -H "Authorization: Bearer ${access_token}" \
      -H "Content-Type: application/json" \
      -d '{
-            "model": "mistral-large-4",
+            "model": "nemochonk-flash",
             "messages":[{"role": "user", "content": "Explain quantum computing in simple terms."}]
          }'
 ```
@@ -160,7 +160,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="mistral-large-4",
+    model="nemochonk-flash",
     messages=[{"role": "user", "content": "Explain quantum computing in simple terms."}]
 )
 
@@ -186,7 +186,7 @@ response = requests.post(
     "https://inference-api.alcf.anl.gov/api/federated/v1/chat/completions",
     headers=headers,
     json={
-        "model": "mistral-large-4",
+        "model": "nemochonk-flash",
         "messages":[{"role": "user", "content": "Explain quantum computing in simple terms."}]
     }
 )

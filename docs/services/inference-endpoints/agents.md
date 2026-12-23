@@ -55,11 +55,11 @@ Specify the model with `-m`. The gateway selects an eligible deployment for that
 
 ```bash
 alcf-ai agent run claude \
-    -m mistral-large-4 \
+    -m nemochonk-flash \
     -- --print "Hello"
 ```
 
-For launches without `--profile`, model selection uses `-m`, then `$ALCF_AI_MODEL`, then `mistral-large-4`. OpenCode receives an inline provider configuration with an explicit model selection, Codex receives one-off provider overrides, and Aider receives its model and credentials through environment variables.
+For launches without `--profile`, model selection uses `-m`, then `$ALCF_AI_MODEL`, then `nemochonk-flash`. OpenCode receives an inline provider configuration with an explicit model selection, Codex receives one-off provider overrides, and Aider receives its model and credentials through environment variables.
 
 ### Persistent Configuration
 
@@ -151,7 +151,7 @@ After installing `opencode`, place the following in your `~/.config/opencode/ope
 ```json
 {
     ...
-    "model": "alcf-inference-service-federated/mistral-large-4",
+    "model": "alcf-inference-service-federated/nemochonk-flash",
     "provider": {
         "alcf-inference-service-federated": {
             "name": "ALCF Inference Service",
@@ -161,8 +161,8 @@ After installing `opencode`, place the following in your `~/.config/opencode/ope
                 "apiKey": "{env:ALCF_AI_TOKEN}"
             },
             "models": {
-                "mistral-large-4": {
-                    "name": "mistral-large-4",
+                "nemochonk-flash": {
+                    "name": "nemochonk-flash",
                     "timeout": false,
                     "limit": {
                         "context": 1048576,
@@ -204,7 +204,7 @@ Add the following provider to your `~/.pi/agent/models.json`.
                 "models": [
                     { "id": "inkling-bf16" },
                     {
-                        "id": "mistral-large-4",
+                        "id": "nemochonk-flash",
                         "api": "openai-responses",
                         "contextWindow": 1048576,
                         "input": ["text", "image"],
@@ -212,10 +212,10 @@ Add the following provider to your `~/.pi/agent/models.json`.
                         "thinkingLevelMap": {
                             "minimal": null,
                             "low": "low",
-                            "medium": "medium",
+                            "medium": null,
                             "high": "high",
                             "xhigh": null,
-                            "max": null
+                            "max": "max"
                         },
                         "compat": { "supportsReasoningEffort": true }
                     }
@@ -231,7 +231,7 @@ Set the default provider and model in `~/.pi/agent/settings.json`:
 ```json
 {
     "defaultProvider": "alcf-inference-service",
-    "defaultModel": "mistral-large-4"
+    "defaultModel": "nemochonk-flash"
 }
 ```
 
@@ -240,14 +240,14 @@ Set the default provider and model in `~/.pi/agent/settings.json`:
 Choose a model from [Available Models](models.md) that publishes Responses and tool-calling support. Do not assume that OpenAI-specific built-in tools or reasoning-summary controls are supported by every model. Then set these variables in your terminal:
 
 ```bash
-export model="mistral-large-4"
+export model="nemochonk-flash"
 export ALCF_AI_TOKEN="$(alcf-tokens get-token inference)"
 ```
 
-This example uses `mistral-large-4` through federation. Merge the following template into your `~/.codex/config.toml`. If you select another model, update the model and profile name below together. The model ID is sent in requests, not appended to the federated URL.
+This example uses `nemochonk-flash` through federation. Merge the following template into your `~/.codex/config.toml`. If you select another model, update the model and profile name below together. The model ID is sent in requests, not appended to the federated URL.
 
 ```toml
-model = "mistral-large-4"
+model = "nemochonk-flash"
 model_provider = "alcf-inference-service"
 
 [model_providers.alcf-inference-service]
@@ -383,11 +383,11 @@ The catalog fields depend on your Codex version. If you upgrade Codex, re-run th
 ////
 ///
 
-Finally, add a profile named `alcf-mistral-large-4.config.toml` beside `config.toml` for the default example. Replace `<path>` below with the catalog's absolute path printed by the script. If you select another model, update the model and profile filename together, replacing `/` in the model ID with `-` in the filename so it matches the launch command below.
+Finally, add a profile named `alcf-nemochonk-flash.config.toml` beside `config.toml` for the default example. Replace `<path>` below with the catalog's absolute path printed by the script. If you select another model, update the model and profile filename together, replacing `/` in the model ID with `-` in the filename so it matches the launch command below.
 
 ```toml
 model_provider = "alcf-inference-service"
-model = "mistral-large-4"
+model = "nemochonk-flash"
 model_catalog_json = "<path>"
 ```
 
@@ -406,10 +406,10 @@ Add the following to `~/.claude/settings.json`.
   "env": {
     "ANTHROPIC_BASE_URL": "https://inference-api.alcf.anl.gov/api/federated",
     "ANTHROPIC_AUTH_TOKEN": "<your-api-key-here>",
-    "ANTHROPIC_MODEL": "mistral-large-4",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "mistral-large-4",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "mistral-large-4",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "mistral-large-4"
+    "ANTHROPIC_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "nemochonk-flash"
   }
 }
 ```

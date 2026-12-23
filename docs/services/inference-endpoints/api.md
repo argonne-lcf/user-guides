@@ -158,7 +158,7 @@ Add `"stream": true` to request server-sent events when streaming is advertised,
 
 /// details | Vision Language Models
 
-Use Chat Completions with a model whose catalog capabilities include image input. This example uses `mistral-large-4-nvfp4` through federation.
+Use Chat Completions with a model whose catalog capabilities include image input. This example uses `nemochonk-flash` through federation.
 
 //// tab | Python (OpenAI SDK)
 
@@ -181,7 +181,7 @@ image_path = "scientific_diagram.png" # Replace with your image
 base64_image = encode_image(image_path)
 
 response = client.chat.completions.create(
-    model="mistral-large-4-nvfp4",
+    model="nemochonk-flash",
     messages=[
         {
             "role": "user",
