@@ -213,7 +213,7 @@ alcf-ai sam3 submit-image <path> "Baguette" \
 
 Replace `<path>` with the image's absolute cluster path or equivalent `file://` URI, not a staging-relative path. `alcf-ai staging info` prints the cluster path for your staging area. Append the image's staging-relative name to that path to construct its full path.
 
-For high-throughput workloads, bundle images and prompts into [WebDataset](https://github.com/webdataset/webdataset) tar archives. The FIRST repository provides [`sam3_create_webdataset.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_create_webdataset.py) and [`sam3_preview.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_preview.py) helper scripts. From a FIRST source checkout, install `numpy`, `pillow`, and `tifffile` with your package manager in a Python 3.12+ environment, then run:
+For high-throughput workloads, bundle images and prompts into [WebDataset](https://github.com/webdataset/webdataset) tar archives. The FIRST repository provides [`sam3_create_webdataset.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_create_webdataset.py) and [`sam3_preview.py`](https://github.com/argonne-lcf/FIRST/blob/main/scripts/sam3_preview.py) helper scripts. From a FIRST source checkout, install `numpy`, `pillow`, and `tifffile` with your package manager in a Python 3.12+ environment. Use a fresh, empty `test-wds` directory. The helper does not remove old input shards or results on reruns. Then run:
 
 ```bash
 # Bundle .tiff images with three prompts, 100 images per tar:
@@ -224,12 +224,17 @@ python scripts/sam3_create_webdataset.py \
     --output-dir test-wds --shard-size 100 --num-workers 4
 
 # These SYNAPS-I images use the SYNAPS-I fine-tuned model.
-# The results tar downloads beside the input shard:
-alcf-ai sam3 submit-batch test-wds/shard-00000.tar \
-    --model sam3-synaps-i
+# Submit every input shard synchronously:
+(
+    set -e
+    for shard in test-wds/shard-[0-9][0-9][0-9][0-9][0-9].tar; do
+        alcf-ai sam3 submit-batch "$shard" \
+            --model sam3-synaps-i
+    done
+)
 ```
 
-Shard numbering starts at `00000`. For a dataset that fits in one shard, `test-wds/shard-00000.tar` is the only tar file the script creates.
+For local HTTPS inputs, each invocation accepts one tar, waits for inference, and downloads the result beside that input (for example, `shard-00000.tar` produces `shard-00000.results.tar`). Running the loop in a separate shell provides fail-fast behavior without changing your interactive shell settings, and the five-digit pattern excludes `.results.tar` files. Shard numbering starts at `00000`. For 101 images, the helper produces `shard-00000.tar` with 100 images and `shard-00001.tar` with 1 image.
 
 `sam3 submit-batch` and `dinov3 submit` accept `--from-collection-id` and `--to-collection-id` for Globus Transfer. Stage collection-hosted images separately before `sam3 submit-image`, which has no collection options. Use `alcf-ai models ls --endpoint promptable-segmentation` to list available SAM 3 models and fine-tunes.
 

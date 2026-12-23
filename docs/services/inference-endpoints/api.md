@@ -209,6 +209,7 @@ stream = client.chat.completions.create(
         }
     ],
     stream=True,
+    max_tokens=1024,
 )
 for chunk in stream:
     if chunk.choices:
@@ -216,6 +217,8 @@ for chunk in stream:
 ```
 
 A request can be at most 20 MB.
+
+`nemochonk-flash` defaults to high reasoning effort, which can consume much of the `max_tokens` budget before final content is generated. If the final content is empty, increase the budget and inspect reasoning and final content separately. An empty final response is not necessarily an API error.
 
 ## Embeddings
 
