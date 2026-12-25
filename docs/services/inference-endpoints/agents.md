@@ -6,7 +6,28 @@ tags:
 
 # Agents
 
-If your agent harness supports *external endpoint providers*, you can configure your agent to utilize the ALCF Inference Service endpoints as a backend.
+This page shows how to run AI coding agents on models from the [ALCF Inference Service](index.md) with the [`alcf-ai`](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md) tool. It works with Claude Code, OpenCode, Codex, Pi, and Aider.
+
+## Quick Start
+
+[Install an agent](#installation), log in, and start it:
+
+```bash
+uvx alcf-tokens login inference
+uvx alcf-ai agent run claude    # or: opencode, codex, aider
+```
+
+![Claude Code session running on the nemochonk-flash model](images/alcf-ai-agent.png)
+
+There are two ways to connect an agent:
+
+| | `agent run` | `agent configure` |
+| --- | --- | --- |
+| Use it to | Try a model, or change models per session | Start the agent with its own command from now on |
+| Changes the agent's settings files | No | Yes, after asking you and making a backup |
+| Agents | `claude`, `opencode`, `codex`, `aider` | `claude`, `opencode`, `codex`, `pi` |
+
+Both use the [Federated API](api.md#how-the-federated-api-works), which chooses a cluster for each request and fails over between clusters.
 
 ## Installation
 
@@ -26,15 +47,13 @@ Most scripts will require you to reload your environment with `source ~/.bashrc`
 
 Alternatively, you can also install via your system package manager (i.e. `brew`, `apt`, etc.).
 
-/// warning | Codex Version Requirements
-Codex 0.95 and later require a model and endpoint with Responses API support. For Chat Completions-only endpoints, use [`0.94`](https://github.com/openai/codex/releases/tag/rust-v0.94.0) or lower. If you use Nix, you can use this command to pull that version into an ephemeral shell: `nix-shell -p codex -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/cc4bd5f859cdf01153d999995c20c9a457045bd6.tar.gz`.
-
-Helper-based token refresh requires Codex 0.118.0 or newer. Reusable external profiles require Codex 0.134.0 or newer. With older versions, use `alcf-ai agent run codex` for a one-off launch or `alcf-ai agent configure codex --no-profile` to update the base configuration.
+/// note | Codex versions
+Use Codex 0.134.0 or newer, which supports the profiles that `agent configure` creates. With older versions, use `alcf-ai agent run codex`, or `alcf-ai agent configure codex --no-profile` to update the base configuration. Automatic token refresh requires 0.118.0 or newer.
 ///
 
 ## Automatic Configuration w/ alcf-ai
 
-You can quick-configure most agents to use the ALCF Inference Service endpoints with `alcf-ai` (installable with `pip install alcf-ai`). This also handles authentication and pulling an API key from the service. See [alcf-ai CLI and SDK](alcf-ai.md) for installation details and additional options.
+You can quick-configure most agents to use the ALCF Inference Service endpoints with `alcf-ai`. See the [`alcf-ai` README](https://github.com/argonne-lcf/FIRST/blob/main/packages/client/README.md#installation) for installation and other commands. Automatic configuration handles authentication and retrieves an access token using your cached ALCF credentials.
 
 ### Run Without Changing Configuration
 
@@ -44,23 +63,15 @@ You can quick-configure most agents to use the ALCF Inference Service endpoints 
 alcf-ai agent run <agent>
 ```
 
-Supported `agent`s include:
-
-- `claude`
-- `opencode`
-- `codex`
-- `aider`
-
-Specify the model and serving cluster with `--default-model` and `--default-cluster`. Arguments after `--` are forwarded to the agent:
+Specify the model with `-m`. The gateway selects an eligible deployment for that model through federation. Arguments after `--` are forwarded to the agent:
 
 ```bash
 alcf-ai agent run claude \
-    --default-model mistral-large-4 \
-    --default-cluster tara \
+    -m nemochonk-flash \
     -- --print "Hello"
 ```
 
-Model selection uses `--default-model`, then `$ALCF_AI_MODEL`, then `mistral-large-4`. Cluster selection is independent: `--default-cluster` defaults to `tara`, so set it to the selected model's serving cluster when overriding the default model. OpenCode receives an inline provider configuration, Codex receives one-off provider overrides, and Aider receives its model and credentials through environment variables.
+For launches without `--profile`, model selection uses `-m`, then `$ALCF_AI_MODEL`, then `nemochonk-flash`. OpenCode receives an inline provider configuration with an explicit model selection, Codex receives one-off provider overrides, and Aider receives its model and credentials through environment variables.
 
 ### Persistent Configuration
 
@@ -70,41 +81,31 @@ To write a reusable configuration instead, run:
 alcf-ai agent configure <agent>
 ```
 
-Supported `agent`s include:
+The command prints what it wrote and how to start the agent:
 
-- `opencode`
-- `pi`
-- `codex`
-- `claude`
+| Agent | What is written | Start it with |
+| --- | --- | --- |
+| Claude Code | `~/.claude/profiles/alcf.json` | `claude --settings ~/.claude/profiles/alcf.json` |
+| Codex | `~/.codex/alcf.config.toml` | `codex --profile alcf` |
+| OpenCode | A provider in your OpenCode configuration | `opencode -m alcf-inference-service-federated/<model>` |
+| Pi | A provider in `~/.pi/agent/models.json` | `pi --provider alcf-inference-service --model <model>` |
 
-Codex and Claude Code create a reusable profile named `alcf` by default, without changing their normal base settings:
+Claude Code and Codex get a reusable profile named `alcf`, and their normal settings do not change. Settings that the profile does not specify come from the normal configuration. If `$CODEX_HOME` is set, Codex files are written there instead of `~/.codex`. You can also start a profile with `alcf-ai agent run claude --profile alcf`.
 
-```bash
-alcf-ai agent configure codex
-alcf-ai agent run codex --profile alcf
-
-alcf-ai agent configure claude
-alcf-ai agent run claude --profile alcf
-```
-
-After creating a profile, you can also launch it directly without `alcf-ai`:
-
-```bash
-codex --profile alcf
-claude --settings ~/.claude/profiles/alcf.json
-```
-
-Codex profiles are stored at `$CODEX_HOME/alcf.config.toml` (usually `~/.codex/alcf.config.toml`) and require Codex 0.134.0 or newer. Claude Code profiles are stored at `~/.claude/profiles/alcf.json` and loaded with Claude's `--settings` option. Unspecified settings continue to inherit from the normal configuration.
-
-Use `--profile <name>` with both `configure` and `run` to create and load another profile. Select the model and cluster with `agent configure`. `agent run --profile` cannot be combined with `--default-model` or `--default-cluster`. Use `agent configure --no-profile` to update `$CODEX_HOME/config.toml` or `~/.claude/settings.json` directly instead. OpenCode and Pi always update their normal configuration files and do not support profiles.
+Use `--profile <name>` with both `configure` and `run` to create and load another profile. Select the model with `-m` when running `agent configure`. `agent run --profile` cannot be combined with `--default-model` or `--deployment`. Use `agent configure --no-profile` to update `$CODEX_HOME/config.toml` or `~/.claude/settings.json` directly instead. OpenCode and Pi always update their normal configuration files and do not support profiles.
 
 | Option | Description |
 | ------ | ----------- |
-| `-m`, `--default-model` | Default model for the agent configuration (`codex` and `claude`). Takes precedence over `$ALCF_AI_MODEL`. Without either, it defaults to `mistral-large-4`. |
-| `-c`, `--default-cluster` | Cluster serving the default model (`codex` and `claude`). Default: `tara`. |
+| `agent configure -m`, `--model` | Repeat to limit the generated entries. The first selected model becomes the default. Without `-m`, every compatible model is included, and the agent keeps the default model it already has. If it has none, the default is `$ALCF_AI_MODEL` or `nemochonk-flash`. |
+| `agent run -m`, `--default-model` | Selects one model for a launch without `--profile`, defaulting to `$ALCF_AI_MODEL` or `nemochonk-flash`. |
+| `agent run -d`, `--deployment` | Pins the launch to one full deployment name from `alcf-ai deployments ls`, inferring the model when `-m` is omitted. Cannot be combined with `--profile`. |
 | `--profile <name>` | Settings profile for `codex` and `claude`. Default: `alcf`. |
 | `--no-profile` | Update the base configuration instead of creating a Codex or Claude Code profile. |
 | `-y`, `--yes` | Approve all configuration file overwrites without prompting. |
+
+/// note | Prompt caching
+Claude Code, Codex, OpenCode, and Pi send a session ID with each request. The service uses it to prefer the server that already holds your conversation, which shortens the wait for each reply. Use Pi 0.80.7 or newer. For your own code, see [Prompt Caching](api.md#prompt-caching).
+///
 
 /// note | Configuration Backups
 Before replacing an existing configuration file with different contents, `agent configure` asks for confirmation and creates a timestamped backup after approval. Creating a new file or writing identical content does not prompt. Use `-y` or `--yes` to approve all overwrites non-interactively.
@@ -114,18 +115,33 @@ Before replacing an existing configuration file with different contents, `agent 
 `alcf-ai agent configure <agent>` is *idempotent*, so you can re-run it to reconfigure an agent at any time. When a token helper (`alcf-tokens` or `alcf-ai`) is on your `PATH`, the generated configuration refreshes access tokens automatically. Otherwise, `alcf-ai` embeds the current access token and warns you to re-run the command when it expires.
 ///
 
-Configuration discovers every authorized cluster and model exposed by the service and uses the [published model capabilities](models.md#model-capabilities), including context limits and supported input types. Re-run configuration to update the generated entries when model availability or permissions change. OpenCode and Pi expose configured models in their model pickers. Choose the appropriate cluster/provider, such as Tara Direct API (`alcf-inference-service-tara-api`).
+Without `--model`, configuration discovers every compatible model in the federated catalog and uses the [published model capabilities](models.md#model-capabilities), including context limits and supported input types. Re-run configuration to update the generated entries when model availability or permissions change. OpenCode and Pi expose configured models in their model pickers.
 
 | Agent | API selection | Reasoning controls |
 | --- | --- | --- |
 | OpenCode | Chat Completions | Variants from the model's published effort levels. |
-| Pi | Responses when advertised; otherwise Chat Completions | Thinking levels mapped to the model's published effort levels. |
-| Codex | Responses with current Codex versions | Generated catalogs retain conservative settings: OpenAI-specific reasoning summaries and built-in tools are disabled, with no effort selector. |
-| Claude Code | Messages | Client-dependent effort controls; requests must use the model's accepted values. |
+| Pi | Responses when advertised with Pi 0.80.7 or newer. Older versions use Chat Completions when available because their Responses requests lack a session ID the gateway can use. | Thinking levels mapped to the model's published effort levels. |
+| Codex | Responses with current Codex versions | Generated catalogs retain conservative reasoning and tool settings appropriate to the model and backend. |
+| Claude Code | Messages | Client-dependent effort controls. Requests must use the model's accepted values. |
 
-Mistral Large 4 on Tara is the CLI default. Codex preserves an existing model/provider selection in the target profile and generates a separate `alcf-<cluster>-<model>` profile for each configured model, replacing `/` in model IDs with `-` in the profile name. Select that profile with `alcf-ai agent run codex --profile <name>` to switch models, and regenerate its version-matched catalog after upgrading Codex. Claude Code's `--default-model` option sets its model and Opus/Sonnet/Haiku aliases. If the option is omitted, Claude Code uses `$ALCF_AI_MODEL`, if set, or Mistral Large 4. See [API reasoning fields](api.md#reasoning-and-api-protocols) for protocol-specific controls.
+`nemochonk-flash` is the default across agent configurations and one-off launches, selected through federation rather than a cluster-specific provider. Automatic configuration uses each model's published capabilities and keeps model identity separate from provider routing. Override the default by choosing a model in the harness configuration or by setting `$ALCF_AI_MODEL`. Protocol, reasoning, and tool controls remain model-specific. See [API reasoning fields](api.md#reasoning-and-api-protocols) and [Available Models](models.md) for details.
+
+## Upgrading from alcf-ai 0.x
+
+Version 0.x set agents up with one provider for each cluster, using URLs that are now deprecated. Run the configuration command again for each agent:
+
+```bash
+uvx alcf-ai@latest agent configure <agent>
+```
+
+- For OpenCode, Pi, and Codex, the per-cluster providers are replaced with a federated one, and your default model moves to it. Other providers and settings stay as they are.
+- If a setting names a model that is not being configured, its old provider is kept and a warning names it. Choose another model in the agent, then run the command again.
+- Old per-cluster Codex profiles are listed for you to delete, not removed.
+- `--default-cluster` no longer exists. Omit it to let the service choose, or use `agent run --deployment` with a name from `alcf-ai deployments ls`.
 
 ## Manual Configuration
+
+Use these settings if you cannot use `alcf-ai`.
 
 ### OpenCode
 
@@ -134,17 +150,18 @@ After installing `opencode`, place the following in your `~/.config/opencode/ope
 ```json
 {
     ...
+    "model": "alcf-inference-service-federated/nemochonk-flash",
     "provider": {
-        "alcf-inference-service-tara-api": {
-            "name": "ALCF Inference Service (Tara)",
+        "alcf-inference-service-federated": {
+            "name": "ALCF Inference Service",
             "npm": "@ai-sdk/openai-compatible",
             "options": {
-                "baseURL": "https://inference-api.alcf.anl.gov/resource_server/tara/api/v1",
+                "baseURL": "https://inference-api.alcf.anl.gov/api/federated/v1",
                 "apiKey": "{env:ALCF_AI_TOKEN}"
             },
             "models": {
-                "mistral-large-4": {
-                    "name": "mistral-large-4",
+                "nemochonk-flash": {
+                    "name": "nemochonk-flash",
                     "timeout": false,
                     "limit": {
                         "context": 1048576,
@@ -175,8 +192,8 @@ Add the following provider to your `~/.pi/agent/models.json`.
 {
     ...
     "providers": {
-        "alcf-tara": {
-            "baseUrl": "https://inference-api.alcf.anl.gov/resource_server/tara/api/v1",
+        "alcf-inference-service": {
+            "baseUrl": "https://inference-api.alcf.anl.gov/api/federated/v1",
                 "api": "openai-completions",
                 "apiKey": "!alcf-tokens get-token inference",
                 "compat": {
@@ -186,7 +203,7 @@ Add the following provider to your `~/.pi/agent/models.json`.
                 "models": [
                     { "id": "inkling-bf16" },
                     {
-                        "id": "mistral-large-4",
+                        "id": "nemochonk-flash",
                         "api": "openai-responses",
                         "contextWindow": 1048576,
                         "input": ["text", "image"],
@@ -194,10 +211,10 @@ Add the following provider to your `~/.pi/agent/models.json`.
                         "thinkingLevelMap": {
                             "minimal": null,
                             "low": "low",
-                            "medium": "medium",
+                            "medium": null,
                             "high": "high",
                             "xhigh": null,
-                            "max": null
+                            "max": "max"
                         },
                         "compat": { "supportsReasoningEffort": true }
                     }
@@ -208,30 +225,40 @@ Add the following provider to your `~/.pi/agent/models.json`.
 }
 ```
 
+Set the default provider and model in `~/.pi/agent/settings.json`:
+
+```json
+{
+    "defaultProvider": "alcf-inference-service",
+    "defaultModel": "nemochonk-flash"
+}
+```
+
 ### Codex
 
-Choose a model with Responses and tool-calling support, served by a Direct API cluster with Responses support, from [Available Models](models.md). Direct API endpoints with native Responses support need no Harmony-format translation proxy. Do not assume that OpenAI-specific built-in tools or reasoning-summary controls are supported by every model. Then set these variables in your terminal:
+Choose a model from [Available Models](models.md) that publishes Responses and tool-calling support. Do not assume that OpenAI-specific built-in tools or reasoning-summary controls are supported by every model. Then set these variables in your terminal:
 
 ```bash
-export model="<model>"
-export cluster="<cluster>"
+export model="nemochonk-flash"
 export ALCF_AI_TOKEN="$(alcf-tokens get-token inference)"
 ```
 
-In your `~/.codex/config.toml`, merge the following template with your existing settings. Replace `<model>` and `<cluster>` with the values selected above; TOML does not substitute these placeholders. The cluster selects the URL, while the model ID is sent in requests, not appended to the URL.
+This example uses `nemochonk-flash` through federation. Merge the following template into your `~/.codex/config.toml`. If you select another model, update the model and profile name below together. The model ID is sent in requests, not appended to the federated URL.
 
 ```toml
-model = "<model>"
-model_provider = "alcf-inference-service-<cluster>-api"
+model = "nemochonk-flash"
+model_provider = "alcf-inference-service"
 
-[model_providers."alcf-inference-service-<cluster>-api"]
-name = "ALCF Inference Service (<cluster>)"
-base_url = "https://inference-api.alcf.anl.gov/resource_server/<cluster>/api/v1"
+[model_providers.alcf-inference-service]
+name = "ALCF Inference Service"
+base_url = "https://inference-api.alcf.anl.gov/api/federated/v1"
 env_key = "ALCF_AI_TOKEN"
 wire_api = "responses"
 ```
 
-In addition, you need to add a `model_catalog_json` for Codex to understand the model's capabilities. This script uses the exported `model` and `cluster` variables and reads the context limit and input types from the selected model's published capabilities. Catalog filenames include the cluster, with `/` in model IDs replaced by `-`.
+In addition, add a `model_catalog_json` so that Codex knows the model's capabilities. Without it, Codex still works but warns that it has no metadata for the model. This script uses the exported `model` variable and reads the context limit and input types from the selected model's published capabilities in the catalog. Catalog filenames have `/` in model IDs replaced by `-`.
+
+The script requires Bash, `curl`, `jq`, and access to GitHub to fetch the catalog matching your Codex version. It creates files only under `~/.codex/catalogs`.
 
 /// details | Model Config Generation Script
 ```bash linenums="1"
@@ -239,7 +266,6 @@ In addition, you need to add a `model_catalog_json` for Codex to understand the 
 set -euo pipefail
 
 : "${model:?Set model to the served model ID}"
-: "${cluster:?Set cluster to the serving cluster}"
 : "${ALCF_AI_TOKEN:?Set ALCF_AI_TOKEN to a valid inference access token}"
 
 CODEX_VERSION="$(
@@ -251,16 +277,20 @@ CODEX_VERSION="$(
 CATALOG_DIR="$HOME/.codex/catalogs"
 UPSTREAM_CATALOG="$CATALOG_DIR/models-${CODEX_VERSION}.upstream.json"
 UPSTREAM_PROMPT="$CATALOG_DIR/prompt-${CODEX_VERSION}.md"
-MODEL_CATALOG="$CATALOG_DIR/${cluster}-${model//\//-}.json"
+MODEL_CATALOG="$CATALOG_DIR/${model//\//-}.json"
 
 capabilities="$(
-  curl -fsS --get \
+  curl -fsS \
     -H "Authorization: Bearer $ALCF_AI_TOKEN" \
-    --data-urlencode "model_id=$model" \
-    "https://inference-api.alcf.anl.gov/resource_server/${cluster}/models" |
+    "https://inference-api.alcf.anl.gov/api/catalog/v1/models" |
     jq -e --arg model "$model" '
-      .[] | select(.id == $model and .framework == "api")
-      | .capabilities | select(.api_protocols | index("responses"))
+      .[]
+      | select(.name == $model or (.aliases | index($model)))
+      | select(.supported_endpoints | index("responses"))
+      | {
+          context_window_tokens: .max_model_len,
+          input_modalities: .capabilities.input_modalities
+        }
     '
 )"
 CONTEXT_WINDOW="$(jq -er '.context_window_tokens' <<< "$capabilities")"
@@ -281,7 +311,6 @@ curl -fsSL \
 
 jq \
   --arg model "$model" \
-  --arg cluster "$cluster" \
   --arg version "$CODEX_VERSION" \
   --argjson context_window "$CONTEXT_WINDOW" \
   --argjson input_modalities "$INPUT_MODALITIES" \
@@ -289,7 +318,7 @@ jq \
     ([.models[] | select(.slug == "gpt-5.4")][0] // .models[0])
     | .slug = $model
     | .display_name = $model
-    | .description = ($model + " served through ALCF " + $cluster)
+    | .description = ($model + " served through ALCF Inference Service")
     | .visibility = "list"
     | .supported_in_api = true
     | .priority = 0
@@ -313,7 +342,7 @@ jq \
     | .support_verbosity = false
     | .default_verbosity = null
     | .shell_type = "shell_command"
-    | .apply_patch_tool_type = "freeform"
+    | .apply_patch_tool_type = null
     | .supports_search_tool = false
     | .web_search_tool_type = "text"
     | .experimental_supported_tools = []
@@ -353,34 +382,41 @@ The catalog fields depend on your Codex version. If you upgrade Codex, re-run th
 ////
 ///
 
-Finally, add a profile named `alcf-<cluster>-<model>.config.toml` beside `config.toml`, replacing `/` in the model ID with `-` in the filename. Replace `<path>` below with the catalog's absolute path printed by the script, and replace the model and cluster placeholders as above.
+Finally, add a profile named `alcf-nemochonk-flash.config.toml` beside `config.toml` for the default example. Replace `<path>` below with the catalog's absolute path printed by the script. If you select another model, update the model and profile filename together, replacing `/` in the model ID with `-` in the filename so it matches the launch command below.
 
 ```toml
-model_provider = "alcf-inference-service-<cluster>-api"
-model = "<model>"
+model_provider = "alcf-inference-service"
+model = "nemochonk-flash"
 model_catalog_json = "<path>"
 ```
 
-To run Codex, use the same `model` and `cluster` variables to select the profile. The manual configuration reads `ALCF_AI_TOKEN`; refresh that variable with `alcf-tokens get-token inference` when it expires. The automatic configuration above retains its token-helper refresh mechanism.
+To run Codex, use the same `model` variable to select the profile. The manual configuration reads `ALCF_AI_TOKEN`. Refresh that variable with `alcf-tokens get-token inference` when it expires. The automatic configuration above retains its token-helper refresh mechanism.
 
 ```bash
-codex --disable apps --strict-config --profile "alcf-${cluster}-${model//\//-}" -c 'web_search="disabled"'
+codex --profile "alcf-${model//\//-}" -c 'web_search="disabled"'
 ```
 
 ### Claude Code
 
-Add the following to `~/.claude/settings.json`.
+Save the following as `~/.claude/profiles/alcf-manual.json`, so that your normal settings do not change:
 
 ```json
 {
+  "apiKeyHelper": "alcf-tokens get-token inference",
   "env": {
-    "ANTHROPIC_BASE_URL": "https://inference-api.alcf.anl.gov/resource_server/tara/api",
-    "ANTHROPIC_AUTH_TOKEN": "<your-api-key-here>",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "mistral-large-4",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "mistral-large-4",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "mistral-large-4"
+    "ANTHROPIC_BASE_URL": "https://inference-api.alcf.anl.gov/api/federated",
+    "ANTHROPIC_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "nemochonk-flash",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "nemochonk-flash"
   }
 }
+```
+
+Then start Claude Code with it:
+
+```bash
+claude --settings ~/.claude/profiles/alcf-manual.json
 ```
 
 /// note | Base URL
@@ -392,12 +428,12 @@ Both `alcf-ai agent run claude` and `alcf-ai agent configure claude` set `CLAUDE
 ///
 
 /// note | Anthropic Messages Support
-You need to use a Direct API-backed endpoint that supports the Anthropic Messages API for Claude Code to function without shims or proxies (i.e. Minerva or Tara).
+Claude Code requires a model that supports the Anthropic Messages API. Check that `messages` appears in the model's supported endpoints with `alcf-ai models ls --endpoint messages` before selecting it.
 ///
 
 ### Other 3rd-Party Agents
 
-Other OpenAI-compatible agents can also be configured to use the service, albeit with varying degrees of support. After familiarizing yourself with your agent's configuration format, see [Available Clusters](index.md#available-clusters) for integration choices. The model can be specified by its fully qualified name (see [Available Models](models.md#available-models)).
+Other OpenAI-compatible agents can use `https://inference-api.alcf.anl.gov/api/federated/v1` as their provider base URL, with varying degrees of support. Choose a model by its fully qualified name and check its supported protocols in [Available Models](models.md#available-models). See [Available Clusters](index.md#available-clusters) for model and deployment discovery commands.
 
 #### Shims/Proxies
 
@@ -406,13 +442,15 @@ Some AI agents need to have their inference requests translated and sanitized pr
 1. [alcf-proxy](https://alcf-proxy.readthedocs.io/en/latest) - [Hongwei Jin](https://www.anl.gov/profile/hongwei-jin)
 2. [DIY w/ llm-rosetta](https://samf.sh/posts/2026/06/27) - [Sam Foreman](https://www.alcf.anl.gov/about/people/sam-foreman)
 
-/// warning | Responses API Streaming Support
-Streaming support is currently **disabled** for the OpenAI Responses API on *non-Direct API endpoints*. This means agents that rely on the Responses API as their default wire protocol will fail to send requests to clusters like Sophia. Either configure your agent to utilize the OpenAI Chat Completions API or switch clusters for compatibility.
-///
-
 /// warning | Metis Tool Calling
-There is a known issue related to SambaNova's sanitization of tool calls, leading to strange error responses like this when processing requests.
+There is a known issue related to SambaNova's sanitization of tool calls, leading to strange error responses like this when processing requests. In this sample, `<path>` is the source file path named in the failed tool call.
 ```json
-{\"error\":\"Model started a function call but did not complete it.\",\"error_code\":null,\"error_model_output\":\"\\u003c|channel|\\u003eanalysis\\u003c|message|\\u003eWe needto adjust imports and usage in main.rs.\\n\\nSearch for clear_lines usage. Already seen at line 327. Need to modify that block.\\n\\nOpen around lines 320-340.\\u003c|end|\\u003e\\u003c|start|\\u003eassistant\\u003c|channel|\\u003ecommentary to=functions.read\\u003c|message|\\u003e{\\\"filePath\\\":\\\"/Users/ewong/Documents/alcf/inference-service/vibecoding/rust_vibecoding/src/main.rs\\\",\\\"offset\\\":320,\\\"limit\\\":80}\",\"error_param\":null,\"error_type\":\"Invalid function calling output.\"}
+{
+  "error": "Model started a function call but did not complete it.",
+  "error_code": null,
+  "error_model_output": "<|channel|>analysis<|message|>We needto adjust imports and usage in main.rs.\n\nSearch for clear_lines usage. Already seen at line 327. Need to modify that block.\n\nOpen around lines 320-340.<|end|><|start|>assistant<|channel|>commentary to=functions.read<|message|>{\"filePath\":\"<path>\",\"offset\":320,\"limit\":80}",
+  "error_param": null,
+  "error_type": "Invalid function calling output."
+}
 ```
 ///
